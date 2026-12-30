@@ -1,75 +1,879 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestão de Estoque — Pequenos Negócios</title>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Estoque — ERP para Pequenos Negócios</title>
+<meta name="description" content="Sistema demonstrativo de gestão de estoque: produtos, movimentações, fornecedores, pedidos de compra, reposição inteligente e relatórios.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f8;color:#14202e}
-header{background:linear-gradient(135deg,#3b1d5e,#7b2d8b);color:#fff;padding:26px 20px}
-header .in{max-width:900px;margin:auto}header a{color:#f3d1ff;text-decoration:none;font-size:14px}
-h1{margin:8px 0 4px;font-size:28px}header p{margin:0;color:#e3d3f2}
-.wrap{max-width:900px;margin:auto;padding:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
-.card small{color:#6b7c8f;font-weight:600}.card b{display:block;font-size:26px;margin-top:6px}
-section{background:#fff;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
-h2{margin:0 0 14px;font-size:19px}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-input{padding:12px;border:1px solid #cfdae6;border-radius:10px;font-size:15px;width:100%}
-button{background:#7b2d8b;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
-.item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #e8eef4}
-.item:last-child{border:0}.item small{color:#6b7c8f;display:block}
-.badge{background:#fdecec;color:#c62828;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
-.ok{background:#e6f4ea;color:#12805c}
-.mov button{padding:9px 13px;margin-left:6px}.out{background:#d64545}.inb{background:#12805c}
-.qtd{font-size:20px;font-weight:800;min-width:56px;text-align:center}
-.note{color:#6b7c8f;font-size:13px;margin-top:14px}
-</style></head><body>
-<header><div class="in"><a href="../index.html">← Portfólio</a><h1>📦 Gestão de Estoque</h1><p>Controle simples para pequenos negócios, com alerta de estoque baixo.</p></div></header>
-<div class="wrap">
-<div class="cards">
-<div class="card"><small>Produtos cadastrados</small><b id="totProd">0</b></div>
-<div class="card"><small>Itens em estoque</small><b id="totItens">0</b></div>
-<div class="card"><small>Estoque baixo</small><b id="totBaixo" style="color:#d64545">0</b></div>
-</div>
-<section><h2>Novo produto</h2>
-<form id="form">
-<input id="nome" placeholder="Nome do produto" required>
-<input id="qtdIni" type="number" min="0" placeholder="Qtd. inicial" required>
-<input id="minimo" type="number" min="0" placeholder="Estoque mínimo" required>
-<input id="preco" type="number" step="0.01" min="0" placeholder="Preço R$">
-<button>Adicionar</button></form></section>
-<section><h2>Produtos</h2>
-<input id="busca" placeholder="🔎 Buscar produto..." style="margin-bottom:8px">
-<div id="lista"></div>
-<p class="note">Dados fictícios de exemplo. Entrada/saída de 1 unidade por clique; tudo salvo no navegador (localStorage).</p></section>
-</div>
-<script>
-const KEY='portfolio_estoque_v1';
-const seed=[
- {id:1,nome:'Camiseta básica P',qtd:24,min:10,preco:39.90},
- {id:2,nome:'Camiseta básica M',qtd:8,min:10,preco:39.90},
- {id:3,nome:'Boné preto',qtd:15,min:5,preco:49.90},
- {id:4,nome:'Meia cano alto (par)',qtd:3,min:12,preco:14.90},
- {id:5,nome:'Moletom cinza G',qtd:11,min:6,preco:119.90}];
-let dados=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
-const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function salvar(){localStorage.setItem(KEY,JSON.stringify(dados))}
-function mover(id,delta){const p=dados.find(x=>x.id===id);p.qtd=Math.max(0,p.qtd+delta);salvar();render()}
-function render(){
- totProd.textContent=dados.length;
- totItens.textContent=dados.reduce((s,p)=>s+p.qtd,0);
- totBaixo.textContent=dados.filter(p=>p.qtd<=p.min).length;
- const termo=busca.value.toLowerCase();
- const vis=dados.filter(p=>p.nome.toLowerCase().includes(termo));
- lista.innerHTML=vis.map(p=>`
-  <div class="item"><div><b>${p.nome}</b><small>${fmt(p.preco||0)} • mínimo ${p.min}</small></div>
-  <span class="badge ${p.qtd<=p.min?'':'ok'}">${p.qtd<=p.min?'⚠ Estoque baixo':'OK'}</span>
-  <span class="qtd">${p.qtd}</span>
-  <span class="mov"><button class="inb" onclick="mover(${p.id},1)">+ Entrada</button><button class="out" onclick="mover(${p.id},-1)">− Saída</button></span></div>`).join('')
-  ||'<p>Nenhum produto encontrado.</p>';
+:root{--navy:#0f2a4a;--navy2:#163a63;--teal:#0e9a8b;--teal-d:#0b7a6e;--orange:#f2762e;--bg:#eef3f7;--card:#fff;--ink:#17283b;--muted:#687b8e;--line:#dbe5ee;--red:#d64545;--amber:#d97706;--green:#12805c;--radius:14px;--shadow:0 4px 18px rgba(15,42,74,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--teal-d)}
+/* layout */
+.app{display:flex;min-height:100vh}
+.sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#dcebf7;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40;transition:transform .25s}
+.brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff}
+.brand .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--orange));display:grid;place-items:center;font-size:19px}
+.brand small{display:block;color:#9db8d2;margin-top:6px;font-size:12px}
+.nav{padding:12px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#cfe0ef;padding:11px 12px;border-radius:10px;font-weight:600;font-size:14.5px}
+.nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav button.active{background:var(--teal);color:#fff}
+.nav .count{margin-left:auto;background:var(--orange);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.sidebar .side-foot{padding:14px 18px;font-size:12px;color:#9db8d2;border-top:1px solid rgba(255,255,255,.12)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:14px}
+.topbar h1{font-size:20px;margin:0;color:var(--navy)}
+.topbar p{margin:0;color:var(--muted);font-size:13px}
+.topbar .spacer{flex:1}
+.hamb{display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:19px}
+.content{padding:20px 22px 10px;max-width:1280px;width:100%;margin:0 auto}
+footer{padding:18px 22px 28px;text-align:center;color:var(--muted);font-size:13px}
+.scrim{display:none}
+/* components */
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--teal-d)}
+.btn.navy{background:var(--navy)}.btn.navy:hover{background:var(--navy2)}
+.btn.orange{background:var(--orange)}.btn.orange:hover{filter:brightness(.94)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f2f7fb}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #f0c9c9}
+.btn.danger:hover{background:#fdf0f0}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;border-top:4px solid var(--teal)}
+.kpi.orange{border-top-color:var(--orange)}.kpi.navy{border-top-color:var(--navy)}.kpi.red{border-top-color:var(--red)}
+.kpi small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+.kpi b{display:block;font-size:25px;color:var(--navy);margin:5px 0 2px}
+.kpi span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.grid2eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar .grow{flex:1;min-width:180px}
+input,select,textarea{padding:10px 12px;border:1px solid #c8d6e4;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(14,154,139,.45);border-color:var(--teal)}
+.toolbar input,.toolbar select{width:auto}
+.toolbar .grow input{width:100%}
+label{font-weight:650;font-size:13.5px;color:var(--navy);display:block;margin-bottom:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
+th{background:#f2f7fb;color:var(--navy);text-align:left;padding:11px 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #e8eff5;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fbfd}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+.muted{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-weight:750;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e3f4ec;color:var(--green)}
+.badge.low{background:#fdf0dd;color:var(--amber)}
+.badge.zero{background:#fde8e8;color:var(--red)}
+.badge.info{background:#e2effa;color:var(--navy2)}
+.badge.teal{background:#dff5f1;color:var(--teal-d)}
+.badge.gray{background:#edf1f5;color:var(--muted)}
+.badge.orange{background:#fdeadd;color:#c2541a}
+.actions{display:flex;gap:6px;flex-wrap:wrap;white-space:nowrap}
+.empty{text-align:center;padding:38px 18px;color:var(--muted)}
+.empty .big{font-size:38px;display:block;margin-bottom:8px}
+.empty b{color:var(--navy);display:block;font-size:16px;margin-bottom:4px}
+.view{display:none}.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+canvas.chart{width:100%;height:280px;display:block}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rank .row{display:flex;align-items:center;gap:10px}
+.rank .pos{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#eef4fa;color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:13px}
+.rank .bar{height:8px;background:#edf2f7;border-radius:99px;overflow:hidden;margin-top:4px}
+.rank .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--orange));border-radius:99px}
+.forn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pedido{border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px;background:#fff}
+.pedido header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.pedido header b{color:var(--navy)}
+.pedido ul{margin:6px 0;padding-left:18px;color:#3c5068;font-size:14px}
+.alert{background:#fff7ec;border:1px solid #f5d9b8;color:#8a5a12;border-radius:12px;padding:13px 16px;margin-bottom:16px;font-size:14px}
+.alert b{color:#7a4d08}
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(10,28,48,.55);display:none;place-items:center;z-index:80;padding:16px}
+.overlay.open{display:grid}
+.modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal header{display:flex;align-items:center;justify-content:space-between;padding:17px 20px 0}
+.modal header h2{margin:0;font-size:18px;color:var(--navy)}
+.modal .x{background:#eef3f8;border:0;width:34px;height:34px;border-radius:9px;font-size:16px}
+.modal .body{padding:16px 20px}
+.modal footer{padding:0 20px 18px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;text-align:right}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.formgrid .full{grid-column:1/-1}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.erro{background:#fdecec;color:#a52a2a;border-radius:10px;padding:10px 13px;font-size:13.5px;margin-bottom:12px;display:none}
+.erro.show{display:block}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;gap:9px;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--navy);color:#fff;border-radius:12px;padding:13px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:14px;border-left:5px solid var(--teal);animation:fade .2s}
+.toast.warn{border-left-color:var(--orange)}
+.checkline{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #e8eff5}
+.checkline input[type=checkbox]{width:18px;height:18px;flex:0 0 18px}
+.checkline input[type=number]{width:84px;flex:0 0 84px}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid2eq{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);box-shadow:0 0 50px rgba(0,0,0,.35)}
+ .sidebar.open{transform:none}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(10,28,48,.5);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+ .scrim.show{opacity:1;pointer-events:auto}
+ .hamb{display:grid;place-items:center}
+ .content{padding:16px 14px 8px}.topbar{padding:11px 14px}
+ .topbar p{display:none}.topbar h1{font-size:17px}
+ .topbar .btn span{display:none}.topbar .btn{padding:9px 11px}
+ .formgrid{grid-template-columns:1fr}
+ .toolbar select,.toolbar input{flex:1;min-width:140px}
 }
-busca.addEventListener('input',render);
-form.addEventListener('submit',e=>{e.preventDefault();
- dados.push({id:Date.now(),nome:nome.value.trim(),qtd:+qtdIni.value,min:+minimo.value,preco:parseFloat(preco.value)||0});
- salvar();render();form.reset();});
-render();
-</script></body></html>
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:19px}.kpi{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="brand">
+      <div class="logo"><span class="mark">▦</span> EstoquePro</div>
+      <small>Gestão de estoque para pequenos negócios</small>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="dashboard" class="active">◈ Dashboard</button>
+      <button data-view="produtos">▦ Produtos</button>
+      <button data-view="movimentacoes">⇄ Movimentações</button>
+      <button data-view="fornecedores">⬢ Fornecedores</button>
+      <button data-view="pedidos">▤ Pedidos de compra</button>
+      <button data-view="reposicao">↻ Reposição inteligente <span class="count" id="navReposicao" hidden>0</span></button>
+      <button data-view="relatorios">▥ Relatórios</button>
+    </nav>
+    <div class="side-foot">Dados salvos neste navegador (localStorage).<br>Sem servidor, sem cadastro.</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="hamb" id="hamb" aria-label="Abrir menu">☰</button>
+      <div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Visão geral do seu estoque em tempo real</p></div>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="btnRestaurar" title="Voltar aos dados de exemplo">↺ <span>Restaurar exemplo</span></button>
+      <button class="btn orange" id="btnNovoProdutoTop">+ <span>Novo produto</span></button>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div id="dashAlert"></div>
+        <div class="kpis">
+          <div class="kpi navy"><small>Valor em estoque (custo)</small><b id="kpiCusto">R$ 0</b><span id="kpiVenda"></span></div>
+          <div class="kpi"><small>Produtos / unidades</small><b id="kpiProdutos">0</b><span id="kpiUnidades"></span></div>
+          <div class="kpi orange"><small>Estoque baixo</small><b id="kpiBaixo">0</b><span>abaixo ou no mínimo</span></div>
+          <div class="kpi red"><small>Estoque zerado</small><b id="kpiZerado">0</b><span>precisam de reposição urgente</span></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h2>Valor em estoque por categoria</h2><p class="sub">Custo total parado em cada categoria</p><canvas class="chart" id="chartCategorias" aria-label="Gráfico de barras do valor por categoria"></canvas></div>
+          <div class="card"><h2>Top produtos em estoque</h2><p class="sub">Maior valor de custo armazenado</p><div class="rank" id="topProdutos"></div></div>
+        </div>
+        <div class="card">
+          <h2>Movimentações recentes</h2><p class="sub">Últimas entradas, saídas e ajustes registrados</p>
+          <div class="tablewrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th class="num">Qtd.</th><th>Motivo</th></tr></thead><tbody id="dashMovs"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- PRODUTOS -->
+      <section class="view" id="view-produtos">
+        <div class="card">
+          <h2>Produtos</h2><p class="sub">Cadastro completo com custo, preço, margem e nível de estoque</p>
+          <div class="toolbar">
+            <div class="grow"><input id="buscaProduto" type="search" placeholder="🔎 Buscar por nome ou SKU…" aria-label="Buscar produto"></div>
+            <select id="filtroCategoria" aria-label="Filtrar por categoria"></select>
+            <select id="filtroFornecedor" aria-label="Filtrar por fornecedor"></select>
+            <select id="filtroStatus" aria-label="Filtrar por status">
+              <option value="">Todos os status</option><option value="normal">Normal</option><option value="baixo">Estoque baixo</option><option value="zerado">Zerado</option>
+            </select>
+            <select id="ordenarProduto" aria-label="Ordenar produtos">
+              <option value="nome">Ordenar: nome</option><option value="estoqueAsc">Menor estoque</option><option value="estoqueDesc">Maior estoque</option>
+              <option value="valorDesc">Maior valor em estoque</option><option value="margemDesc">Maior margem</option><option value="precoDesc">Maior preço</option>
+            </select>
+            <button class="btn" id="btnNovoProduto">+ Novo produto</button>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Produto</th><th>Categoria</th><th>Fornecedor</th><th class="num">Custo</th><th class="num">Venda</th><th class="num">Margem</th><th class="num">Estoque</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tbodyProdutos"></tbody>
+          </table></div>
+          <p class="muted" id="produtosResumo" style="margin:12px 2px 0"></p>
+        </div>
+      </section>
+
+      <!-- MOVIMENTAÇÕES -->
+      <section class="view" id="view-movimentacoes">
+        <div class="card">
+          <h2>Movimentações</h2><p class="sub">Entradas, saídas e ajustes atualizam o estoque na hora. Saída maior que o estoque é bloqueada.</p>
+          <div class="toolbar">
+            <div class="grow"><input id="buscaMov" type="search" placeholder="🔎 Buscar por produto ou motivo…" aria-label="Buscar movimentação"></div>
+            <select id="filtroTipoMov" aria-label="Filtrar por tipo">
+              <option value="">Todos os tipos</option><option value="entrada">Entradas</option><option value="saida">Saídas</option><option value="ajuste">Ajustes</option>
+            </select>
+            <button class="btn" id="btnNovaMov">+ Nova movimentação</button>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th class="num">Quantidade</th><th class="num">Estoque após</th><th>Motivo</th></tr></thead>
+            <tbody id="tbodyMovs"></tbody>
+          </table></div>
+          <p class="muted" id="movsResumo" style="margin:12px 2px 0"></p>
+        </div>
+      </section>
+
+      <!-- FORNECEDORES -->
+      <section class="view" id="view-fornecedores">
+        <div class="toolbar" style="margin-bottom:14px">
+          <div class="grow"><input id="buscaFornecedor" type="search" placeholder="🔎 Buscar fornecedor…" aria-label="Buscar fornecedor"></div>
+          <button class="btn" id="btnNovoFornecedor">+ Novo fornecedor</button>
+        </div>
+        <div class="forn-grid" id="listaFornecedores"></div>
+      </section>
+
+      <!-- PEDIDOS -->
+      <section class="view" id="view-pedidos">
+        <div class="card">
+          <h2>Pedidos de compra</h2>
+          <p class="sub">Monte o pedido a partir dos itens em reposição, envie ao fornecedor e, ao receber, o estoque entra automaticamente.</p>
+          <div class="toolbar">
+            <select id="filtroStatusPedido" aria-label="Filtrar pedidos por status">
+              <option value="">Todos os status</option><option value="rascunho">Rascunho</option><option value="enviado">Enviado</option><option value="recebido">Recebido</option>
+            </select>
+            <div class="spacer" style="flex:1"></div>
+            <button class="btn orange" id="btnNovoPedido">+ Novo pedido (itens em reposição)</button>
+          </div>
+          <div id="listaPedidos"></div>
+        </div>
+      </section>
+
+      <!-- REPOSIÇÃO -->
+      <section class="view" id="view-reposicao">
+        <div class="card">
+          <h2>Reposição inteligente</h2>
+          <p class="sub">Itens no estoque mínimo ou abaixo dele. Sugestão de compra: <b>2 × estoque mínimo − estoque atual</b> (você pode ajustar a quantidade no pedido).</p>
+          <div class="toolbar">
+            <span class="muted" id="reposicaoResumo"></span><div style="flex:1"></div>
+            <button class="btn orange" id="btnGerarTodos">Gerar pedidos por fornecedor</button>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Produto</th><th>Fornecedor</th><th class="num">Atual</th><th class="num">Mínimo</th><th class="num">Sugestão</th><th class="num">Custo estimado</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody id="tbodyReposicao"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section class="view" id="view-relatorios">
+        <div class="toolbar">
+          <button class="btn navy" id="btnCsvProdutos">⬇ Exportar produtos (CSV)</button>
+          <button class="btn navy" id="btnCsvMovs">⬇ Exportar movimentações (CSV)</button>
+          <span class="muted">Abre no Excel / Google Planilhas.</span>
+        </div>
+        <div class="grid2eq">
+          <div class="card"><h2>Curva ABC simplificada</h2><p class="sub">Por valor em estoque (custo): A = até 80% do valor, B = até 95%, C = restante</p>
+            <div class="tablewrap"><table><thead><tr><th>Classe</th><th>Produto</th><th class="num">Valor</th><th class="num">% acum.</th></tr></thead><tbody id="tbodyABC"></tbody></table></div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px"><h2>Margem por categoria</h2><p class="sub">Margem média sobre o preço de venda</p>
+              <div class="tablewrap"><table><thead><tr><th>Categoria</th><th class="num">Produtos</th><th class="num">Margem média</th><th class="num">Valor (custo)</th></tr></thead><tbody id="tbodyMargemCat"></tbody></table></div>
+            </div>
+            <div class="card"><h2>Melhores margens</h2><p class="sub">Produtos com maior margem sobre a venda</p>
+              <div class="tablewrap"><table><thead><tr><th>Produto</th><th class="num">Custo</th><th class="num">Venda</th><th class="num">Margem</th></tr></thead><tbody id="tbodyMargemProd"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>Projeto demonstrativo — dados fictícios. Feito como peça de portfólio; nenhum dado real de empresa ou cliente.</footer>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <header><h2 id="modalTitle">—</h2><button class="x" id="modalClose" aria-label="Fechar">✕</button></header>
+    <form id="modalForm" novalidate>
+      <div class="body"><div class="erro" id="modalErro"></div><div id="modalBody"></div></div>
+      <footer id="modalFoot"></footer>
+    </form>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+'use strict';
+/* ============ utilidades ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const fmt=v=>BRL.format(Number(v)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hojeISO=()=>new Date().toISOString().slice(0,10);
+const fmtData=iso=>{if(!iso)return'—';const[y,m,d]=iso.slice(0,10).split('-');return d+'/'+m+'/'+y;};
+const diasAtras=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10);};
+const margem=p=>p.preco>0?((p.preco-p.custo)/p.preco*100):0;
+const statusDe=p=>p.estoque<=0?'zerado':(p.estoque<=p.minimo?'baixo':'normal');
+const badgeStatus=p=>{const s=statusDe(p);return s==='zerado'?'<span class="badge zero">Zerado</span>':s==='baixo'?'<span class="badge low">Baixo</span>':'<span class="badge ok">Normal</span>';};
+const sugestao=p=>Math.max(1,2*p.minimo-p.estoque);
+
+/* ============ dados de exemplo (fictícios) ============ */
+function seed(){
+  const fornecedores=[
+    {id:'f1',nome:'Distribuidora Vale Azul',contato:'Marina Costa',telefone:'(11) 4000-1001',prazo:3},
+    {id:'f2',nome:'Papel & Cia Suprimentos',contato:'Roberto Lima',telefone:'(11) 4000-1002',prazo:5},
+    {id:'f3',nome:'Utilidades Brasil Atacado',contato:'Fernanda Alves',telefone:'(11) 4000-1003',prazo:7},
+    {id:'f4',nome:'Bebidas Horizonte',contato:'Carlos Mendes',telefone:'(11) 4000-1004',prazo:2},
+    {id:'f5',nome:'Limpeza Total Distribuidora',contato:'Juliana Prado',telefone:'(11) 4000-1005',prazo:4}
+  ];
+  /* nome, sku, categoria, fornecedor, custo, preço, estoque, mínimo, unidade */
+  const linhas=[
+    ['Arroz branco 5 kg','MER-001','Mercearia','f1',18.90,27.90,42,20,'un'],
+    ['Feijão carioca 1 kg','MER-002','Mercearia','f1',6.40,9.90,8,25,'un'],
+    ['Açúcar cristal 1 kg','MER-003','Mercearia','f1',3.80,5.90,65,30,'un'],
+    ['Óleo de soja 900 ml','MER-004','Mercearia','f1',5.60,8.49,0,24,'un'],
+    ['Macarrão espaguete 500 g','MER-005','Mercearia','f1',3.20,5.49,88,40,'un'],
+    ['Café torrado e moído 500 g','MER-006','Mercearia','f1',14.50,22.90,19,15,'un'],
+    ['Farinha de trigo 1 kg','MER-007','Mercearia','f1',4.10,6.90,12,20,'un'],
+    ['Leite integral 1 L','MER-008','Mercearia','f1',4.30,6.49,54,36,'un'],
+    ['Refrigerante cola 2 L','BEB-001','Bebidas','f4',6.20,9.99,36,24,'un'],
+    ['Suco de laranja 1 L','BEB-002','Bebidas','f4',5.10,8.90,6,18,'un'],
+    ['Água mineral 500 ml (fardo 12)','BEB-003','Bebidas','f4',9.80,16.90,22,10,'fardo'],
+    ['Caderno universitário 96 folhas','PAP-001','Papelaria','f2',9.70,18.90,47,20,'un'],
+    ['Caneta esferográfica azul (cx 50)','PAP-002','Papelaria','f2',21.00,39.90,14,8,'cx'],
+    ['Papel sulfite A4 (resma 500)','PAP-003','Papelaria','f2',19.90,32.90,9,12,'resma'],
+    ['Lápis grafite HB (cx 12)','PAP-004','Papelaria','f2',7.40,13.90,31,15,'cx'],
+    ['Cola branca 90 g','PAP-005','Papelaria','f2',2.60,5.50,0,20,'un'],
+    ['Detergente neutro 500 ml','LIM-001','Limpeza','f5',1.85,3.49,120,60,'un'],
+    ['Sabão em pó 1 kg','LIM-002','Limpeza','f5',8.90,14.90,27,20,'un'],
+    ['Água sanitária 1 L','LIM-003','Limpeza','f5',2.40,4.29,11,30,'un'],
+    ['Desinfetante lavanda 500 ml','LIM-004','Limpeza','f5',3.10,5.99,44,24,'un'],
+    ['Papel higiênico (pct 12 rolos)','LIM-005','Limpeza','f5',11.60,19.90,18,15,'pct'],
+    ['Garrafa térmica 1 L','UTI-001','Utilidades','f3',28.50,49.90,13,6,'un'],
+    ['Jogo de potes plásticos (5 peças)','UTI-002','Utilidades','f3',16.80,32.90,7,10,'jogo'],
+    ['Vassoura de nylon com cabo','UTI-003','Utilidades','f3',9.20,17.90,21,10,'un'],
+    ['Pilha alcalina AA (cartela 4)','UTI-004','Utilidades','f3',8.70,16.90,5,16,'cartela'],
+    ['Lâmpada LED 9 W','UTI-005','Utilidades','f3',6.90,13.90,58,30,'un']
+  ];
+  const produtos=linhas.map((l,i)=>({id:'p'+(i+1),nome:l[0],sku:l[1],categoria:l[2],fornecedorId:l[3],custo:l[4],preco:l[5],estoque:l[6],minimo:l[7],unidade:l[8]}));
+  /* histórico: entrada inicial + saídas que resultam exatamente no estoque atual */
+  const movimentacoes=[];let seq=1;
+  const motivosSaida=['Venda no balcão','Venda no balcão','Pedido de cliente','Venda no balcão','Consumo interno'];
+  produtos.forEach((p,i)=>{
+    const saidas=[4+(i%5)*3,3+(i%4)*2,5+(i%3)*4];
+    const totalSaidas=saidas.reduce((a,b)=>a+b,0);
+    let saldo=p.estoque+totalSaidas;
+    movimentacoes.push({id:'m'+(seq++),produtoId:p.id,tipo:'entrada',quantidade:saldo,data:diasAtras(28-(i%6)),motivo:'Compra inicial do fornecedor',estoqueApos:saldo});
+    saidas.forEach((q,j)=>{
+      saldo-=q;
+      movimentacoes.push({id:'m'+(seq++),produtoId:p.id,tipo:'saida',quantidade:q,data:diasAtras(20-j*6-(i%4)),motivo:motivosSaida[(i+j)%motivosSaida.length],estoqueApos:saldo});
+    });
+  });
+  movimentacoes.sort((a,b)=>a.data<b.data?-1:1);
+  const pedidos=[
+    {id:'ped1',numero:1,fornecedorId:'f1',status:'enviado',data:diasAtras(2),
+     itens:[{produtoId:'p2',quantidade:42,custo:6.40},{produtoId:'p4',quantidade:48,custo:5.60}]},
+    {id:'ped2',numero:2,fornecedorId:'f2',status:'rascunho',data:diasAtras(0),
+     itens:[{produtoId:'p14',quantidade:15,custo:19.90},{produtoId:'p16',quantidade:40,custo:2.60}]}
+  ];
+  return {produtos,fornecedores,movimentacoes,pedidos,proximoPedido:3};
+}
+
+/* ============ estado / persistência ============ */
+const KEY='estoquepro_demo_v1';
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){db=null;}
+if(!db||!Array.isArray(db.produtos)){db=seed();salvar();}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+const produto=id=>db.produtos.find(p=>p.id===id);
+const fornecedor=id=>db.fornecedores.find(f=>f.id===id);
+const nomeFornecedor=id=>(fornecedor(id)||{}).nome||'—';
+const categorias=()=>[...new Set(db.produtos.map(p=>p.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const emReposicao=()=>db.produtos.filter(p=>statusDe(p)!=='normal').sort((a,b)=>(a.estoque-a.minimo)-(b.estoque-b.minimo));
+
+/* ============ toast / modal / confirmação ============ */
+function toast(msg,tipo){
+  const t=document.createElement('div');t.className='toast'+(tipo==='warn'?' warn':'');t.textContent=msg;
+  $('#toasts').appendChild(t);setTimeout(()=>t.remove(),4200);
+}
+let modalSubmit=null;
+function abrirModal(titulo,corpoHTML,rodapeHTML,onSubmit){
+  $('#modalTitle').textContent=titulo;
+  $('#modalBody').innerHTML=corpoHTML;
+  $('#modalFoot').innerHTML=rodapeHTML||'<button type="button" class="btn ghost" data-fechar>Cancelar</button><button type="submit" class="btn">Salvar</button>';
+  $('#modalErro').className='erro';$('#modalErro').textContent='';
+  modalSubmit=onSubmit||null;
+  $('#overlay').classList.add('open');
+  const primeiro=$('#modalBody input,#modalBody select,#modalBody textarea');
+  if(primeiro)setTimeout(()=>primeiro.focus(),60);
+}
+function fecharModal(){$('#overlay').classList.remove('open');modalSubmit=null;}
+function erroModal(msg){const e=$('#modalErro');e.textContent=msg;e.classList.add('show');e.scrollIntoView({block:'nearest'});}
+$('#modalClose').addEventListener('click',fecharModal);
+$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay'||e.target.hasAttribute('data-fechar'))fecharModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharModal();});
+$('#modalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(modalSubmit)modalSubmit(new FormData(e.target));
+});
+function confirmar(titulo,texto,textoBotao,acao){
+  abrirModal(titulo,'<p style="margin:4px 0">'+esc(texto)+'</p>',
+    '<button type="button" class="btn ghost" data-fechar>Cancelar</button><button type="submit" class="btn orange">'+esc(textoBotao||'Confirmar')+'</button>',
+    ()=>{fecharModal();acao();});
+}
+
+/* ============ navegação ============ */
+const TITULOS={dashboard:['Dashboard','Visão geral do seu estoque em tempo real'],produtos:['Produtos','Cadastro, preços, margens e níveis de estoque'],
+ movimentacoes:['Movimentações','Entradas, saídas e ajustes de estoque'],fornecedores:['Fornecedores','Quem abastece sua loja e em quanto tempo'],
+ pedidos:['Pedidos de compra','Do rascunho ao recebimento no estoque'],reposicao:['Reposição inteligente','O que comprar antes de faltar'],
+ relatorios:['Relatórios','Curva ABC, margens e exportação em CSV']};
+function irPara(view){
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
+  $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  $('#pageTitle').textContent=TITULOS[view][0];$('#pageSub').textContent=TITULOS[view][1];
+  $('#sidebar').classList.remove('open');$('#scrim').classList.remove('show');
+  if(view==='dashboard')desenharGrafico();
+  window.scrollTo({top:0});
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)irPara(b.dataset.view);});
+$('#hamb').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#scrim').classList.add('show');});
+$('#scrim').addEventListener('click',()=>{$('#sidebar').classList.remove('open');$('#scrim').classList.remove('show');});
+
+/* ============ dashboard ============ */
+function renderDashboard(){
+  const custo=db.produtos.reduce((s,p)=>s+p.estoque*p.custo,0);
+  const venda=db.produtos.reduce((s,p)=>s+p.estoque*p.preco,0);
+  const unidades=db.produtos.reduce((s,p)=>s+p.estoque,0);
+  const baixo=db.produtos.filter(p=>statusDe(p)==='baixo').length;
+  const zerado=db.produtos.filter(p=>statusDe(p)==='zerado').length;
+  $('#kpiCusto').textContent=fmt(custo);
+  $('#kpiVenda').textContent='potencial de venda: '+fmt(venda);
+  $('#kpiProdutos').textContent=db.produtos.length+' produtos';
+  $('#kpiUnidades').textContent=unidades.toLocaleString('pt-BR')+' unidades em estoque';
+  $('#kpiBaixo').textContent=baixo;$('#kpiZerado').textContent=zerado;
+  const rep=emReposicao().length;
+  const badge=$('#navReposicao');badge.hidden=rep===0;badge.textContent=rep;
+  $('#dashAlert').innerHTML=rep?'<div class="alert">⚠ <b>'+rep+' '+(rep===1?'item precisa':'itens precisam')+' de reposição</b> ('+zerado+' zerado'+(zerado===1?'':'s')+', '+baixo+' em nível baixo). <a href="#" id="linkReposicao">Ver sugestões de compra →</a></div>':'';
+  const link=$('#linkReposicao');if(link)link.addEventListener('click',e=>{e.preventDefault();irPara('reposicao');});
+  const top=[...db.produtos].sort((a,b)=>b.estoque*b.custo-a.estoque*a.custo).slice(0,5);
+  const max=top.length?top[0].estoque*top[0].custo:1;
+  $('#topProdutos').innerHTML=top.length?top.map((p,i)=>
+    '<div class="row"><span class="pos">'+(i+1)+'</span><div style="flex:1;min-width:0"><b>'+esc(p.nome)+'</b> <span class="muted">· '+p.estoque+' '+esc(p.unidade)+'</span>'+
+    '<div class="bar"><i style="width:'+Math.max(3,(p.estoque*p.custo)/max*100)+'%"></i></div></div><b>'+fmt(p.estoque*p.custo)+'</b></div>').join('')
+    :'<div class="empty"><span class="big">▦</span><b>Nenhum produto ainda</b>Cadastre o primeiro produto para ver o ranking.</div>';
+  const recentes=[...db.movimentacoes].sort((a,b)=>a.data<b.data?1:-1).slice(0,8);
+  $('#dashMovs').innerHTML=recentes.length?recentes.map(m=>linhaMov(m)).join('')
+    :'<tr><td colspan="5"><div class="empty"><span class="big">⇄</span><b>Sem movimentações</b>Registre uma entrada ou saída.</div></td></tr>';
+  desenharGrafico();
+}
+function desenharGrafico(){
+  const cv=$('#chartCategorias');if(!cv||!$('#view-dashboard').classList.contains('active'))return;
+  const porCat={};
+  db.produtos.forEach(p=>{porCat[p.categoria]=(porCat[p.categoria]||0)+p.estoque*p.custo;});
+  const dados=Object.entries(porCat).sort((a,b)=>b[1]-a[1]);
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth||600,H=280;
+  cv.width=W*dpr;cv.height=H*dpr;
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  if(!dados.length){ctx.fillStyle='#687b8e';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('Sem produtos para exibir.',W/2,H/2);return;}
+  const cores=['#0f2a4a','#0e9a8b','#f2762e','#3d7ab8','#7a5ea8','#c2541a','#12805c'];
+  const max=Math.max(...dados.map(d=>d[1]),1);
+  const padL=8,padB=42,padT=26,areaH=H-padB-padT,slot=(W-padL*2)/dados.length,barW=Math.min(64,slot*0.58);
+  ctx.strokeStyle='#e2ebf3';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=padT+areaH*i/4;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padL,y);ctx.stroke();}
+  dados.forEach((d,i)=>{
+    const h=Math.max(2,d[1]/max*areaH),x=padL+slot*i+(slot-barW)/2,y=padT+areaH-h;
+    ctx.fillStyle=cores[i%cores.length];
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,barW,h,[6,6,0,0]);else ctx.rect(x,y,barW,h);
+    ctx.fill();
+    ctx.fillStyle='#0f2a4a';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+    ctx.fillText(fmt(d[1]).replace(',00',''),x+barW/2,y-7);
+    ctx.fillStyle='#687b8e';ctx.font='12.5px system-ui';
+    const rotulo=d[0].length>14?d[0].slice(0,13)+'…':d[0];
+    ctx.fillText(rotulo,x+barW/2,H-22);
+  });
+}
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(desenharGrafico,150);});
+
+/* ============ produtos ============ */
+function preencherFiltrosProdutos(){
+  const cat=$('#filtroCategoria'),forn=$('#filtroFornecedor');
+  const catAtual=cat.value,fornAtual=forn.value;
+  cat.innerHTML='<option value="">Todas as categorias</option>'+categorias().map(c=>'<option'+(c===catAtual?' selected':'')+'>'+esc(c)+'</option>').join('');
+  forn.innerHTML='<option value="">Todos os fornecedores</option>'+db.fornecedores.map(f=>'<option value="'+f.id+'"'+(f.id===fornAtual?' selected':'')+'>'+esc(f.nome)+'</option>').join('');
+}
+function renderProdutos(){
+  preencherFiltrosProdutos();
+  const termo=$('#buscaProduto').value.trim().toLowerCase();
+  const cat=$('#filtroCategoria').value,forn=$('#filtroFornecedor').value,st=$('#filtroStatus').value,ord=$('#ordenarProduto').value;
+  let lista=db.produtos.filter(p=>
+    (!termo||p.nome.toLowerCase().includes(termo)||p.sku.toLowerCase().includes(termo))&&
+    (!cat||p.categoria===cat)&&(!forn||p.fornecedorId===forn)&&(!st||statusDe(p)===st));
+  const ordens={nome:(a,b)=>a.nome.localeCompare(b.nome,'pt-BR'),estoqueAsc:(a,b)=>a.estoque-b.estoque,estoqueDesc:(a,b)=>b.estoque-a.estoque,
+    valorDesc:(a,b)=>b.estoque*b.custo-a.estoque*a.custo,margemDesc:(a,b)=>margem(b)-margem(a),precoDesc:(a,b)=>b.preco-a.preco};
+  lista.sort(ordens[ord]||ordens.nome);
+  $('#tbodyProdutos').innerHTML=lista.length?lista.map(p=>
+    '<tr><td><b>'+esc(p.nome)+'</b><br><span class="muted">SKU '+esc(p.sku)+'</span></td>'+
+    '<td>'+esc(p.categoria)+'</td><td>'+esc(nomeFornecedor(p.fornecedorId))+'</td>'+
+    '<td class="num">'+fmt(p.custo)+'</td><td class="num">'+fmt(p.preco)+'</td>'+
+    '<td class="num"><b style="color:'+(margem(p)>=30?'var(--green)':margem(p)>=15?'var(--amber)':'var(--red)')+'">'+margem(p).toFixed(1).replace('.',',')+'%</b></td>'+
+    '<td class="num"><b>'+p.estoque+'</b> '+esc(p.unidade)+'<br><span class="muted">mín. '+p.minimo+'</span></td>'+
+    '<td>'+badgeStatus(p)+'</td>'+
+    '<td><div class="actions"><button class="btn ghost sm" data-mov-produto="'+p.id+'">⇄ Mover</button>'+
+    '<button class="btn ghost sm" data-editar-produto="'+p.id+'">Editar</button>'+
+    '<button class="btn danger sm" data-excluir-produto="'+p.id+'">Excluir</button></div></td></tr>').join('')
+    :'<tr><td colspan="9"><div class="empty"><span class="big">🔎</span><b>Nenhum produto encontrado</b>Ajuste a busca/filtros ou cadastre um novo produto.</div></td></tr>';
+  const valor=lista.reduce((s,p)=>s+p.estoque*p.custo,0);
+  $('#produtosResumo').textContent='Mostrando '+lista.length+' de '+db.produtos.length+' produtos · valor em estoque (custo) dos itens exibidos: '+fmt(valor);
+}
+function formProduto(p){
+  const cats=categorias();
+  return '<div class="formgrid">'+
+  '<div class="full"><label for="f-nome">Nome do produto *</label><input id="f-nome" name="nome" required maxlength="80" value="'+esc(p?p.nome:'')+'" placeholder="Ex.: Arroz branco 5 kg"></div>'+
+  '<div><label for="f-sku">SKU (código único) *</label><input id="f-sku" name="sku" required maxlength="24" value="'+esc(p?p.sku:'')+'" placeholder="Ex.: MER-009"></div>'+
+  '<div><label for="f-cat">Categoria *</label><input id="f-cat" name="categoria" required maxlength="40" list="listaCats" value="'+esc(p?p.categoria:'')+'" placeholder="Ex.: Mercearia"><datalist id="listaCats">'+cats.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist></div>'+
+  '<div class="full"><label for="f-forn">Fornecedor *</label><select id="f-forn" name="fornecedorId" required>'+
+    db.fornecedores.map(f=>'<option value="'+f.id+'"'+(p&&p.fornecedorId===f.id?' selected':'')+'>'+esc(f.nome)+'</option>').join('')+'</select>'+
+    (db.fornecedores.length?'':'<div class="hint">Cadastre um fornecedor antes.</div>')+'</div>'+
+  '<div><label for="f-custo">Custo unitário (R$) *</label><input id="f-custo" name="custo" type="number" min="0" step="0.01" required value="'+(p?p.custo:'')+'" placeholder="0,00"></div>'+
+  '<div><label for="f-preco">Preço de venda (R$) *</label><input id="f-preco" name="preco" type="number" min="0" step="0.01" required value="'+(p?p.preco:'')+'" placeholder="0,00"><div class="hint" id="hintMargem"></div></div>'+
+  '<div><label for="f-estoque">Estoque atual *</label><input id="f-estoque" name="estoque" type="number" min="0" step="1" required value="'+(p?p.estoque:0)+'"></div>'+
+  '<div><label for="f-minimo">Estoque mínimo *</label><input id="f-minimo" name="minimo" type="number" min="0" step="1" required value="'+(p?p.minimo:10)+'"></div>'+
+  '<div><label for="f-unidade">Unidade *</label><select id="f-unidade" name="unidade">'+
+    ['un','cx','pct','fardo','resma','jogo','cartela','kg','L'].map(u=>'<option'+(p&&p.unidade===u?' selected':'')+'>'+u+'</option>').join('')+'</select></div>'+
+  '</div>';
+}
+function abrirProduto(id){
+  const p=id?produto(id):null;
+  abrirModal(p?'Editar produto':'Novo produto',formProduto(p),null,fd=>{
+    const dados={nome:String(fd.get('nome')||'').trim(),sku:String(fd.get('sku')||'').trim().toUpperCase(),
+      categoria:String(fd.get('categoria')||'').trim(),fornecedorId:String(fd.get('fornecedorId')||''),
+      custo:parseFloat(fd.get('custo')),preco:parseFloat(fd.get('preco')),
+      estoque:parseInt(fd.get('estoque'),10),minimo:parseInt(fd.get('minimo'),10),unidade:String(fd.get('unidade')||'un')};
+    if(!dados.nome||!dados.sku||!dados.categoria)return erroModal('Preencha nome, SKU e categoria.');
+    if(!dados.fornecedorId)return erroModal('Selecione um fornecedor (cadastre um na aba Fornecedores, se preciso).');
+    if([dados.custo,dados.preco].some(v=>isNaN(v)||v<0))return erroModal('Custo e preço devem ser valores válidos, maiores ou iguais a zero.');
+    if([dados.estoque,dados.minimo].some(v=>isNaN(v)||v<0))return erroModal('Estoque atual e mínimo devem ser números inteiros maiores ou iguais a zero.');
+    const dup=db.produtos.find(x=>x.sku.toLowerCase()===dados.sku.toLowerCase()&&(!p||x.id!==p.id));
+    if(dup)return erroModal('Já existe um produto com o SKU '+dados.sku+' ('+dup.nome+'). Use um código único.');
+    if(p){Object.assign(p,dados);toast('Produto "'+dados.nome+'" atualizado.');}
+    else{db.produtos.push(Object.assign({id:uid()},dados));toast('Produto "'+dados.nome+'" cadastrado.');}
+    salvar();fecharModal();renderTudo();
+  });
+  const atualizaMargem=()=>{
+    const c=parseFloat($('#f-custo').value),v=parseFloat($('#f-preco').value),h=$('#hintMargem');
+    h.textContent=(v>0&&!isNaN(c))?'Margem sobre a venda: '+((v-c)/v*100).toFixed(1).replace('.',',')+'%'+(v<c?' — atenção: preço abaixo do custo!':''):'';
+  };
+  $('#f-custo').addEventListener('input',atualizaMargem);$('#f-preco').addEventListener('input',atualizaMargem);atualizaMargem();
+}
+function excluirProduto(id){
+  const p=produto(id);if(!p)return;
+  const movs=db.movimentacoes.filter(m=>m.produtoId===id).length;
+  confirmar('Excluir produto','Excluir "'+p.nome+'" (SKU '+p.sku+')?'+(movs?' Ele tem '+movs+' movimentação(ões) no histórico, que também serão removidas.':'')+' Essa ação não pode ser desfeita.','Excluir',()=>{
+    db.produtos=db.produtos.filter(x=>x.id!==id);
+    db.movimentacoes=db.movimentacoes.filter(m=>m.produtoId!==id);
+    db.pedidos.forEach(ped=>{ped.itens=ped.itens.filter(i=>i.produtoId!==id);});
+    salvar();renderTudo();toast('Produto excluído.','warn');
+  });
+}
+
+/* ============ movimentações ============ */
+const ROTULO_TIPO={entrada:['Entrada','ok'],saida:['Saída','zero'],ajuste:['Ajuste','info']};
+function linhaMov(m,comEstoque){
+  const p=produto(m.produtoId),r=ROTULO_TIPO[m.tipo]||[m.tipo,'gray'];
+  const sinal=m.tipo==='saida'?'−':m.tipo==='entrada'?'+':'=';
+  return '<tr><td style="white-space:nowrap">'+fmtData(m.data)+'</td>'+
+    '<td><b>'+esc(p?p.nome:'(produto removido)')+'</b>'+(p?'<br><span class="muted">SKU '+esc(p.sku)+'</span>':'')+'</td>'+
+    '<td><span class="badge '+r[1]+'">'+r[0]+'</span></td>'+
+    '<td class="num"><b>'+sinal+' '+m.quantidade+'</b>'+(p?' '+esc(p.unidade):'')+'</td>'+
+    (comEstoque?'<td class="num">'+(m.estoqueApos??'—')+'</td>':'')+
+    '<td>'+esc(m.motivo||'—')+'</td></tr>';
+}
+function renderMovs(){
+  const termo=$('#buscaMov').value.trim().toLowerCase(),tipo=$('#filtroTipoMov').value;
+  const lista=[...db.movimentacoes].sort((a,b)=>a.data<b.data?1:-1).filter(m=>{
+    const p=produto(m.produtoId);
+    return(!tipo||m.tipo===tipo)&&(!termo||(p&&p.nome.toLowerCase().includes(termo))||(m.motivo||'').toLowerCase().includes(termo));
+  });
+  $('#tbodyMovs').innerHTML=lista.length?lista.map(m=>linhaMov(m,true)).join('')
+    :'<tr><td colspan="6"><div class="empty"><span class="big">⇄</span><b>Nenhuma movimentação encontrada</b>Ajuste os filtros ou registre uma nova movimentação.</div></td></tr>';
+  const entradas=lista.filter(m=>m.tipo==='entrada').reduce((s,m)=>s+m.quantidade,0);
+  const saidas=lista.filter(m=>m.tipo==='saida').reduce((s,m)=>s+m.quantidade,0);
+  $('#movsResumo').textContent=lista.length+' movimentação(ões) exibidas · entradas: '+entradas+' un. · saídas: '+saidas+' un.';
+}
+function registrarMov(produtoId,tipo,quantidade,motivo,data){
+  const p=produto(produtoId);if(!p)return{ok:false,erro:'Produto não encontrado.'};
+  if(tipo==='saida'&&quantidade>p.estoque)return{ok:false,erro:'Saída de '+quantidade+' maior que o estoque atual ('+p.estoque+' '+p.unidade+'). Reduza a quantidade.'};
+  if(tipo==='entrada')p.estoque+=quantidade;
+  else if(tipo==='saida')p.estoque-=quantidade;
+  else p.estoque=quantidade; /* ajuste: define o estoque final conferido */
+  db.movimentacoes.push({id:uid(),produtoId,tipo,quantidade,data:data||hojeISO(),motivo:motivo||'',estoqueApos:p.estoque});
+  return{ok:true};
+}
+function abrirMov(produtoIdPre){
+  if(!db.produtos.length){toast('Cadastre um produto antes de movimentar o estoque.','warn');return;}
+  const opcoes=[...db.produtos].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))
+    .map(p=>'<option value="'+p.id+'"'+(p.id===produtoIdPre?' selected':'')+'>'+esc(p.nome)+' — estoque: '+p.estoque+' '+esc(p.unidade)+'</option>').join('');
+  abrirModal('Nova movimentação',
+    '<div class="formgrid">'+
+    '<div class="full"><label for="m-produto">Produto *</label><select id="m-produto" name="produtoId" required>'+opcoes+'</select></div>'+
+    '<div><label for="m-tipo">Tipo *</label><select id="m-tipo" name="tipo"><option value="entrada">Entrada</option><option value="saida">Saída</option><option value="ajuste">Ajuste (estoque final)</option></select></div>'+
+    '<div><label for="m-qtd" id="m-qtd-label">Quantidade *</label><input id="m-qtd" name="quantidade" type="number" min="0" step="1" required placeholder="Ex.: 10"><div class="hint" id="m-hint"></div></div>'+
+    '<div><label for="m-data">Data *</label><input id="m-data" name="data" type="date" required value="'+hojeISO()+'"></div>'+
+    '<div><label for="m-motivo">Motivo *</label><input id="m-motivo" name="motivo" required maxlength="80" placeholder="Ex.: venda, compra, avaria, contagem"></div>'+
+    '</div>',
+    '<button type="button" class="btn ghost" data-fechar>Cancelar</button><button type="submit" class="btn">Registrar</button>',
+    fd=>{
+      const tipo=String(fd.get('tipo')),qtd=parseInt(fd.get('quantidade'),10);
+      const motivo=String(fd.get('motivo')||'').trim(),data=String(fd.get('data')||hojeISO());
+      if(isNaN(qtd)||qtd<0||(tipo!=='ajuste'&&qtd===0))return erroModal('Informe uma quantidade válida maior que zero'+(tipo==='ajuste'?' (no ajuste, zero é permitido)':'')+'.');
+      if(!motivo)return erroModal('Informe o motivo da movimentação.');
+      if(!data)return erroModal('Informe a data.');
+      const r=registrarMov(String(fd.get('produtoId')),tipo,qtd,motivo,data);
+      if(!r.ok)return erroModal(r.erro);
+      salvar();fecharModal();renderTudo();toast('Movimentação registrada e estoque atualizado.');
+    });
+  const dica=()=>{
+    const p=produto($('#m-produto').value),tipo=$('#m-tipo').value;
+    $('#m-qtd-label').textContent=tipo==='ajuste'?'Estoque final conferido *':'Quantidade *';
+    $('#m-hint').textContent=p?('Estoque atual: '+p.estoque+' '+p.unidade+(tipo==='saida'?' · saída máxima: '+p.estoque:tipo==='ajuste'?' · o ajuste define o novo total':'') ):'';
+  };
+  $('#m-produto').addEventListener('change',dica);$('#m-tipo').addEventListener('change',dica);dica();
+}
+
+/* ============ fornecedores ============ */
+function renderFornecedores(){
+  const termo=$('#buscaFornecedor').value.trim().toLowerCase();
+  const lista=db.fornecedores.filter(f=>!termo||f.nome.toLowerCase().includes(termo)||(f.contato||'').toLowerCase().includes(termo));
+  $('#listaFornecedores').innerHTML=lista.length?lista.map(f=>{
+    const prods=db.produtos.filter(p=>p.fornecedorId===f.id);
+    const valor=prods.reduce((s,p)=>s+p.estoque*p.custo,0);
+    const alerta=prods.filter(p=>statusDe(p)!=='normal').length;
+    return '<div class="card"><h3>'+esc(f.nome)+'</h3>'+
+      '<p class="muted" style="margin:0 0 8px">Contato: <b>'+esc(f.contato||'—')+'</b><br>Telefone: '+esc(f.telefone||'—')+'<br>Prazo de entrega: <b>'+f.prazo+' dia(s)</b></p>'+
+      '<p style="margin:0 0 10px"><span class="badge teal">'+prods.length+' produto(s)</span> <span class="badge info">'+fmt(valor)+' em estoque</span>'+
+      (alerta?' <span class="badge low">'+alerta+' em reposição</span>':'')+'</p>'+
+      (prods.length?'<p class="muted" style="margin:0 0 12px">'+prods.slice(0,5).map(p=>esc(p.nome)).join(' · ')+(prods.length>5?' · +'+(prods.length-5)+' outros':'')+'</p>':'<p class="muted" style="margin:0 0 12px">Nenhum produto vinculado ainda.</p>')+
+      '<div class="actions"><button class="btn ghost sm" data-editar-fornecedor="'+f.id+'">Editar</button>'+
+      '<button class="btn danger sm" data-excluir-fornecedor="'+f.id+'">Excluir</button></div></div>';
+  }).join('')
+  :'<div class="card empty" style="grid-column:1/-1"><span class="big">⬢</span><b>Nenhum fornecedor encontrado</b>Ajuste a busca ou cadastre um novo fornecedor.</div>';
+}
+function abrirFornecedor(id){
+  const f=id?fornecedor(id):null;
+  abrirModal(f?'Editar fornecedor':'Novo fornecedor',
+    '<div class="formgrid">'+
+    '<div class="full"><label for="fo-nome">Nome / empresa *</label><input id="fo-nome" name="nome" required maxlength="70" value="'+esc(f?f.nome:'')+'" placeholder="Ex.: Distribuidora Vale Azul"></div>'+
+    '<div><label for="fo-contato">Pessoa de contato</label><input id="fo-contato" name="contato" maxlength="50" value="'+esc(f?f.contato:'')+'" placeholder="Ex.: Marina Costa"></div>'+
+    '<div><label for="fo-tel">Telefone</label><input id="fo-tel" name="telefone" maxlength="24" value="'+esc(f?f.telefone:'')+'" placeholder="(11) 4000-0000"></div>'+
+    '<div><label for="fo-prazo">Prazo de entrega (dias) *</label><input id="fo-prazo" name="prazo" type="number" min="0" max="365" step="1" required value="'+(f?f.prazo:3)+'"></div>'+
+    '</div>',null,fd=>{
+      const dados={nome:String(fd.get('nome')||'').trim(),contato:String(fd.get('contato')||'').trim(),
+        telefone:String(fd.get('telefone')||'').trim(),prazo:parseInt(fd.get('prazo'),10)};
+      if(!dados.nome)return erroModal('Informe o nome do fornecedor.');
+      if(isNaN(dados.prazo)||dados.prazo<0)return erroModal('Informe um prazo de entrega válido (em dias).');
+      const dup=db.fornecedores.find(x=>x.nome.toLowerCase()===dados.nome.toLowerCase()&&(!f||x.id!==f.id));
+      if(dup)return erroModal('Já existe um fornecedor com esse nome.');
+      if(f){Object.assign(f,dados);toast('Fornecedor atualizado.');}
+      else{db.fornecedores.push(Object.assign({id:uid()},dados));toast('Fornecedor cadastrado.');}
+      salvar();fecharModal();renderTudo();
+    });
+}
+function excluirFornecedor(id){
+  const f=fornecedor(id);if(!f)return;
+  const prods=db.produtos.filter(p=>p.fornecedorId===id);
+  if(prods.length){toast('Não é possível excluir: '+prods.length+' produto(s) usam este fornecedor. Troque o fornecedor deles antes.','warn');return;}
+  confirmar('Excluir fornecedor','Excluir "'+f.nome+'"? Essa ação não pode ser desfeita.','Excluir',()=>{
+    db.fornecedores=db.fornecedores.filter(x=>x.id!==id);salvar();renderTudo();toast('Fornecedor excluído.','warn');
+  });
+}
+
+/* ============ pedidos de compra ============ */
+const totalPedido=ped=>ped.itens.reduce((s,i)=>s+i.quantidade*i.custo,0);
+function criarPedidos(itensSelecionados){
+  /* itensSelecionados: [{produto, quantidade}] — agrupa por fornecedor */
+  const porFornecedor={};
+  itensSelecionados.forEach(({produto:p,quantidade})=>{
+    (porFornecedor[p.fornecedorId]=porFornecedor[p.fornecedorId]||[]).push({produtoId:p.id,quantidade,custo:p.custo});
+  });
+  const criados=[];
+  Object.entries(porFornecedor).forEach(([fornecedorId,itens])=>{
+    const ped={id:uid(),numero:db.proximoPedido++,fornecedorId,status:'rascunho',data:hojeISO(),itens};
+    db.pedidos.unshift(ped);criados.push(ped);
+  });
+  return criados;
+}
+function abrirNovoPedido(){
+  const itens=emReposicao();
+  if(!itens.length){toast('Nenhum item em reposição agora — o estoque está saudável. 🎉');return;}
+  const linhas=itens.map(p=>
+    '<div class="checkline"><input type="checkbox" name="incluir" value="'+p.id+'" checked aria-label="Incluir '+esc(p.nome)+'">'+
+    '<div style="flex:1;min-width:0"><b>'+esc(p.nome)+'</b> '+badgeStatus(p)+'<br><span class="muted">'+esc(nomeFornecedor(p.fornecedorId))+' · atual '+p.estoque+' / mín. '+p.minimo+' · custo '+fmt(p.custo)+'</span></div>'+
+    '<input type="number" name="qtd-'+p.id+'" min="1" step="1" value="'+sugestao(p)+'" aria-label="Quantidade de '+esc(p.nome)+'"></div>').join('');
+  abrirModal('Novo pedido — itens em reposição',
+    '<p class="sub">Marque os itens e ajuste as quantidades. Itens de fornecedores diferentes geram pedidos separados, em rascunho.</p>'+linhas,
+    '<button type="button" class="btn ghost" data-fechar>Cancelar</button><button type="submit" class="btn orange">Criar pedido(s)</button>',
+    fd=>{
+      const marcados=fd.getAll('incluir');
+      if(!marcados.length)return erroModal('Selecione ao menos um item.');
+      const selecionados=[];
+      for(const id of marcados){
+        const qtd=parseInt(fd.get('qtd-'+id),10),p=produto(id);
+        if(!p)continue;
+        if(isNaN(qtd)||qtd<1)return erroModal('Quantidade inválida para "'+p.nome+'".');
+        selecionados.push({produto:p,quantidade:qtd});
+      }
+      const criados=criarPedidos(selecionados);
+      salvar();fecharModal();renderTudo();irPara('pedidos');
+      toast(criados.length+' pedido(s) criado(s) em rascunho: '+criados.map(p=>'#'+p.numero).join(', ')+'.');
+    });
+}
+function renderPedidos(){
+  const st=$('#filtroStatusPedido').value;
+  const lista=db.pedidos.filter(p=>!st||p.status===st);
+  const badge={rascunho:'<span class="badge gray">Rascunho</span>',enviado:'<span class="badge info">Enviado</span>',recebido:'<span class="badge ok">Recebido</span>'};
+  $('#listaPedidos').innerHTML=lista.length?lista.map(ped=>{
+    const f=fornecedor(ped.fornecedorId);
+    return '<div class="pedido"><header><b>Pedido #'+ped.numero+'</b>'+badge[ped.status]+
+      '<span class="muted">'+esc(f?f.nome:'Fornecedor removido')+' · criado em '+fmtData(ped.data)+(f?' · prazo '+f.prazo+' dia(s)':'')+'</span>'+
+      '<span style="flex:1"></span><b>'+fmt(totalPedido(ped))+'</b></header>'+
+      '<ul>'+ped.itens.map(i=>{const p=produto(i.produtoId);return '<li>'+esc(p?p.nome:'(produto removido)')+' — '+i.quantidade+' × '+fmt(i.custo)+' = <b>'+fmt(i.quantidade*i.custo)+'</b></li>';}).join('')+'</ul>'+
+      '<div class="actions" style="margin-top:10px">'+
+      (ped.status==='rascunho'?'<button class="btn sm" data-enviar-pedido="'+ped.id+'">Enviar ao fornecedor</button><button class="btn danger sm" data-excluir-pedido="'+ped.id+'">Excluir rascunho</button>':'')+
+      (ped.status==='enviado'?'<button class="btn orange sm" data-receber-pedido="'+ped.id+'">✓ Receber mercadoria (dar entrada)</button>':'')+
+      (ped.status==='recebido'?'<span class="muted">Mercadoria recebida e estoque atualizado.</span>':'')+
+      '</div></div>';
+  }).join('')
+  :'<div class="empty"><span class="big">▤</span><b>Nenhum pedido aqui</b>Crie um pedido a partir dos itens em reposição.</div>';
+}
+function receberPedido(id){
+  const ped=db.pedidos.find(p=>p.id===id);if(!ped||ped.status!=='enviado')return;
+  confirmar('Receber pedido #'+ped.numero,'Dar entrada de '+ped.itens.reduce((s,i)=>s+i.quantidade,0)+' unidade(s) no estoque, no valor de '+fmt(totalPedido(ped))+'?','Receber e dar entrada',()=>{
+    ped.itens.forEach(i=>registrarMov(i.produtoId,'entrada',i.quantidade,'Recebimento do pedido de compra #'+ped.numero,hojeISO()));
+    ped.status='recebido';salvar();renderTudo();
+    toast('Pedido #'+ped.numero+' recebido — estoque atualizado.');
+  });
+}
+
+/* ============ reposição ============ */
+function renderReposicao(){
+  const itens=emReposicao();
+  const custoTotal=itens.reduce((s,p)=>s+sugestao(p)*p.custo,0);
+  $('#reposicaoResumo').textContent=itens.length?itens.length+' item(ns) para repor · custo estimado total: '+fmt(custoTotal):'';
+  $('#btnGerarTodos').disabled=!itens.length;
+  $('#tbodyReposicao').innerHTML=itens.length?itens.map(p=>
+    '<tr><td><b>'+esc(p.nome)+'</b><br><span class="muted">SKU '+esc(p.sku)+'</span></td>'+
+    '<td>'+esc(nomeFornecedor(p.fornecedorId))+'</td>'+
+    '<td class="num"><b>'+p.estoque+'</b> '+esc(p.unidade)+'</td><td class="num">'+p.minimo+'</td>'+
+    '<td class="num"><b>'+sugestao(p)+'</b> '+esc(p.unidade)+'</td>'+
+    '<td class="num">'+fmt(sugestao(p)*p.custo)+'</td><td>'+badgeStatus(p)+'</td>'+
+    '<td><button class="btn orange sm" data-gerar-pedido-item="'+p.id+'">Gerar pedido</button></td></tr>').join('')
+    :'<tr><td colspan="8"><div class="empty"><span class="big">✓</span><b>Estoque saudável</b>Nenhum item no nível mínimo ou abaixo dele.</div></td></tr>';
+}
+
+/* ============ relatórios / CSV ============ */
+function renderRelatorios(){
+  const ordenados=[...db.produtos].map(p=>({p,valor:p.estoque*p.custo})).sort((a,b)=>b.valor-a.valor);
+  const total=ordenados.reduce((s,x)=>s+x.valor,0)||1;
+  let acum=0;
+  $('#tbodyABC').innerHTML=ordenados.length?ordenados.map(({p,valor})=>{
+    acum+=valor;const pct=acum/total*100;
+    const classe=pct<=80?'A':pct<=95?'B':'C';
+    const cor=classe==='A'?'ok':classe==='B'?'low':'gray';
+    return '<tr><td><span class="badge '+cor+'">'+classe+'</span></td><td><b>'+esc(p.nome)+'</b><br><span class="muted">'+p.estoque+' '+esc(p.unidade)+' · SKU '+esc(p.sku)+'</span></td>'+
+      '<td class="num">'+fmt(valor)+'</td><td class="num">'+pct.toFixed(1).replace('.',',')+'%</td></tr>';
+  }).join(''):'<tr><td colspan="4"><div class="empty"><b>Sem produtos</b></div></td></tr>';
+  const porCat={};
+  db.produtos.forEach(p=>{const c=porCat[p.categoria]=porCat[p.categoria]||{n:0,margens:0,valor:0};c.n++;c.margens+=margem(p);c.valor+=p.estoque*p.custo;});
+  $('#tbodyMargemCat').innerHTML=Object.entries(porCat).sort((a,b)=>b[1].valor-a[1].valor).map(([cat,c])=>
+    '<tr><td><b>'+esc(cat)+'</b></td><td class="num">'+c.n+'</td><td class="num"><b>'+(c.margens/c.n).toFixed(1).replace('.',',')+'%</b></td><td class="num">'+fmt(c.valor)+'</td></tr>').join('')
+    ||'<tr><td colspan="4"><div class="empty"><b>Sem dados</b></div></td></tr>';
+  $('#tbodyMargemProd').innerHTML=[...db.produtos].sort((a,b)=>margem(b)-margem(a)).slice(0,8).map(p=>
+    '<tr><td><b>'+esc(p.nome)+'</b></td><td class="num">'+fmt(p.custo)+'</td><td class="num">'+fmt(p.preco)+'</td><td class="num"><b style="color:var(--green)">'+margem(p).toFixed(1).replace('.',',')+'%</b></td></tr>').join('')
+    ||'<tr><td colspan="4"><div class="empty"><b>Sem dados</b></div></td></tr>';
+}
+function baixarCSV(nomeArquivo,linhas){
+  const csv='﻿'+linhas.map(l=>l.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=nomeArquivo;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast('Arquivo '+nomeArquivo+' gerado.');
+}
+const numCSV=v=>Number(v||0).toFixed(2).replace('.',',');
+function exportarProdutos(){
+  const linhas=[['Nome','SKU','Categoria','Fornecedor','Custo (R$)','Preço de venda (R$)','Margem (%)','Estoque atual','Estoque mínimo','Unidade','Status','Valor em estoque - custo (R$)']];
+  [...db.produtos].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).forEach(p=>linhas.push(
+    [p.nome,p.sku,p.categoria,nomeFornecedor(p.fornecedorId),numCSV(p.custo),numCSV(p.preco),margem(p).toFixed(1).replace('.',','),p.estoque,p.minimo,p.unidade,statusDe(p),numCSV(p.estoque*p.custo)]));
+  baixarCSV('produtos-estoque.csv',linhas);
+}
+function exportarMovs(){
+  const linhas=[['Data','Produto','SKU','Tipo','Quantidade','Estoque após','Motivo']];
+  [...db.movimentacoes].sort((a,b)=>a.data<b.data?-1:1).forEach(m=>{const p=produto(m.produtoId);
+    linhas.push([fmtData(m.data),p?p.nome:'',p?p.sku:'',ROTULO_TIPO[m.tipo][0],m.quantidade,m.estoqueApos??'',m.motivo||'']);});
+  baixarCSV('movimentacoes-estoque.csv',linhas);
+}
+
+/* ============ render geral + eventos ============ */
+function renderTudo(){renderDashboard();renderProdutos();renderMovs();renderFornecedores();renderPedidos();renderReposicao();renderRelatorios();}
+['buscaProduto','filtroCategoria','filtroFornecedor','filtroStatus','ordenarProduto'].forEach(id=>$('#'+id).addEventListener('input',renderProdutos));
+['buscaMov','filtroTipoMov'].forEach(id=>$('#'+id).addEventListener('input',renderMovs));
+$('#buscaFornecedor').addEventListener('input',renderFornecedores);
+$('#filtroStatusPedido').addEventListener('input',renderPedidos);
+$('#btnNovoProduto').addEventListener('click',()=>abrirProduto());
+$('#btnNovoProdutoTop').addEventListener('click',()=>abrirProduto());
+$('#btnNovaMov').addEventListener('click',()=>abrirMov());
+$('#btnNovoFornecedor').addEventListener('click',()=>abrirFornecedor());
+$('#btnNovoPedido').addEventListener('click',abrirNovoPedido);
+$('#btnCsvProdutos').addEventListener('click',exportarProdutos);
+$('#btnCsvMovs').addEventListener('click',exportarMovs);
+$('#btnGerarTodos').addEventListener('click',()=>{
+  const itens=emReposicao();if(!itens.length)return;
+  confirmar('Gerar pedidos de reposição','Criar pedidos em rascunho para '+itens.length+' item(ns), agrupados por fornecedor, com as quantidades sugeridas?','Gerar pedidos',()=>{
+    const criados=criarPedidos(itens.map(p=>({produto:p,quantidade:sugestao(p)})));
+    salvar();renderTudo();irPara('pedidos');
+    toast(criados.length+' pedido(s) criado(s): '+criados.map(p=>'#'+p.numero+' ('+nomeFornecedor(p.fornecedorId)+')').join(' · '));
+  });
+});
+$('#btnRestaurar').addEventListener('click',()=>{
+  confirmar('Restaurar dados de exemplo','Substituir tudo pelos dados fictícios de exemplo? Suas alterações atuais serão apagadas.','Restaurar exemplo',()=>{
+    db=seed();salvar();renderTudo();irPara('dashboard');toast('Dados de exemplo restaurados.');
+  });
+});
+document.addEventListener('click',e=>{
+  const alvo=e.target.closest('[data-editar-produto],[data-excluir-produto],[data-mov-produto],[data-editar-fornecedor],[data-excluir-fornecedor],[data-enviar-pedido],[data-excluir-pedido],[data-receber-pedido],[data-gerar-pedido-item]');
+  if(!alvo)return;
+  const d=alvo.dataset;
+  if(d.editarProduto)abrirProduto(d.editarProduto);
+  else if(d.excluirProduto)excluirProduto(d.excluirProduto);
+  else if(d.movProduto)abrirMov(d.movProduto);
+  else if(d.editarFornecedor)abrirFornecedor(d.editarFornecedor);
+  else if(d.excluirFornecedor)excluirFornecedor(d.excluirFornecedor);
+  else if(d.gerarPedidoItem){
+    const p=produto(d.gerarPedidoItem);if(!p)return;
+    const criados=criarPedidos([{produto:p,quantidade:sugestao(p)}]);
+    salvar();renderTudo();irPara('pedidos');
+    toast('Pedido #'+criados[0].numero+' criado para '+nomeFornecedor(p.fornecedorId)+' ('+sugestao(p)+' × '+p.nome+').');
+  }
+  else if(d.enviarPedido){
+    const ped=db.pedidos.find(p=>p.id===d.enviarPedido);if(!ped)return;
+    ped.status='enviado';salvar();renderTudo();
+    toast('Pedido #'+ped.numero+' marcado como enviado para '+nomeFornecedor(ped.fornecedorId)+'.');
+  }
+  else if(d.excluirPedido){
+    const ped=db.pedidos.find(p=>p.id===d.excluirPedido);if(!ped)return;
+    confirmar('Excluir rascunho','Excluir o pedido #'+ped.numero+' em rascunho?','Excluir',()=>{
+      db.pedidos=db.pedidos.filter(p=>p.id!==ped.id);salvar();renderTudo();toast('Rascunho excluído.','warn');
+    });
+  }
+  else if(d.receberPedido)receberPedido(d.receberPedido);
+});
+renderTudo();
+</script>
+</body>
+</html>

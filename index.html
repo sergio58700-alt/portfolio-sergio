@@ -1,26 +1,76 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfólio — Sérgio Murilo</title>
+<title>Portfólio — Sérgio Murilo Ribeiro dos Santos</title>
+<meta name="description" content="Sistemas web demonstrativos: controle financeiro, gestão de estoque e agenda de atendimentos.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b2239;color:#fff}
-.wrap{max-width:1000px;margin:auto;padding:48px 20px}
-.tag{display:inline-block;background:#f57c20;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
-h1{font-size:clamp(30px,6vw,52px);margin:18px 0 8px;line-height:1.1}
-.sub{color:#c7d8ea;font-size:18px;max-width:640px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px}
-.card{background:#fff;color:#14202e;border-radius:18px;padding:26px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .15s}
-.card:hover{transform:translateY(-4px)}
-.icon{font-size:38px}.card h2{margin:14px 0 8px;font-size:21px}.card p{color:#54657a;line-height:1.5;margin:0 0 16px}
-.btn{font-weight:700;color:#0b5fa5}
-footer{color:#8fa9c2;margin-top:40px;font-size:14px}
-</style></head><body><div class="wrap">
-<span class="tag">PORTFÓLIO DE PROJETOS</span>
-<h1>Sérgio Murilo<br>Ribeiro dos Santos</h1>
-<p class="sub">Analista Administrativo com foco em processos, logística e automação. Projetos demonstrativos criados para mostrar sistemas simples, úteis e funcionais — com dados fictícios de exemplo.</p>
-<div class="grid">
-<a class="card" href="financeiro.html"><div class="icon">💰</div><h2>Controle Financeiro Pessoal</h2><p>Receitas, despesas por categoria, saldo do mês, gráfico e meta de reserva de emergência.</p><span class="btn">Abrir projeto →</span></a>
-<a class="card" href="estoque.html"><div class="icon">📦</div><h2>Gestão de Estoque</h2><p>Para pequenos negócios: produtos, entrada e saída, busca e alerta de estoque baixo.</p><span class="btn">Abrir projeto →</span></a>
-<a class="card" href="agenda.html"><div class="icon">🗓️</div><h2>Agenda de Atendimentos</h2><p>Clientes, horários e serviços com status de agendado, concluído ou cancelado.</p><span class="btn">Abrir projeto →</span></a>
-</div>
-<footer>Projetos demonstrativos • Dados fictícios • Feito com HTML, CSS e JavaScript</footer>
-</div></body></html>
+*{box-sizing:border-box;margin:0;padding:0}:root{--navy:#0a2a4a;--teal:#0e7c86;--orange:#f57c20;--bg:#eef2f6;--border:#dbe4ee;--muted:#5b7186}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#16283c;line-height:1.55}
+header{background:linear-gradient(135deg,var(--navy),#123f6b 60%,var(--teal) 130%);color:#fff;padding:56px 0 64px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#ffb37a}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:10px 0 12px}
+.sub{color:#d6e6f5;max-width:720px;font-size:clamp(1rem,2.4vw,1.2rem)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+.intro{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;margin:-34px auto 30px;box-shadow:0 12px 32px rgba(10,42,74,.12);position:relative}
+.intro h2,.tech h2{color:var(--navy);font-size:1.25rem;margin-bottom:8px}.intro p,.tech p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.stat{background:#f4f8fc;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--navy)}.stat span{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(10,42,74,.07);transition:.18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(10,42,74,.15)}
+.top{padding:26px;color:#fff}.top .icon{font-size:2rem;display:block;margin-bottom:10px}.top h3{font-size:1.35rem}.top p{color:rgba(255,255,255,.9);font-size:.94rem;margin-top:6px}
+.fin{background:linear-gradient(135deg,#0a5c3f,#0e7c86)}.est{background:linear-gradient(135deg,#0a2a4a,#1565a8)}.age{background:linear-gradient(135deg,#4a1e6e,#7b3fa8)}
+.body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.body h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+ul{list-style:none;margin-bottom:18px}li{padding:5px 0 5px 24px;position:relative;font-size:.95rem}li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.tag{background:#eef4fa;color:var(--navy);border:1px solid var(--border);font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+.tech{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;margin:30px 0 64px}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.tech-grid div{background:#f4f8fc;border:1px solid var(--border);border-radius:12px;padding:16px}
+.tech-grid b{color:var(--navy);display:block}.tech-grid span{font-size:.9rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 20px 40px}
+</style></head><body>
+<header><div class="wrap">
+<div class="eyebrow">Portfólio de sistemas</div>
+<h1>Sérgio Murilo Ribeiro dos Santos</h1>
+<p class="sub">Analista Administrativo — Processos, Logística e Automação. Construo sistemas web e planilhas automatizadas que reduzem retrabalho, organizam informações e dão controle real à operação.</p>
+<div class="badges"><span class="badge">Administração — UNIPAR</span><span class="badge">Automação de processos</span><span class="badge">Excel &amp; Google Sheets</span><span class="badge">Sistemas web</span><span class="badge">Umuarama — PR</span></div>
+</div></header>
+<main class="wrap">
+<section class="intro"><h2>Projetos demonstrativos funcionais</h2>
+<p>Três sistemas pessoais, sem vínculo com nenhuma empresa, criados para demonstrar análise de processos e desenvolvimento. Todos funcionam de verdade no navegador: cadastre, edite, filtre, exporte e veja os indicadores mudarem. Dados fictícios, salvos apenas no seu aparelho.</p>
+<div class="stats"><div class="stat"><b>3</b><span>Sistemas completos</span></div><div class="stat"><b>100%</b><span>Funcional no celular</span></div><div class="stat"><b>CRUD</b><span>Cadastro e edição</span></div><div class="stat"><b>CSV</b><span>Exportação</span></div></div></section>
+
+<section class="grid">
+<article class="card"><div class="top fin"><span class="icon">💰</span><h3>Controle Financeiro Pessoal</h3><p>Dashboard completo de receitas, despesas, cartões e metas.</p></div>
+<div class="body"><h4>Funcionalidades</h4><ul>
+<li>Saldo, receitas, despesas e contas a pagar</li><li>Gráfico de fluxo dos últimos 6 meses</li><li>Lançamentos: categoria, conta, pagamento, status, recorrente</li><li>Orçamento por categoria com alerta</li><li>Contas e cartões: limite, fatura, disponível</li><li>Metas de reserva com progresso</li><li>Filtros, busca, relatório mensal, CSV</li></ul>
+<div class="tags"><span class="tag">Dashboard</span><span class="tag">Gráficos</span><span class="tag">Orçamento</span><span class="tag">Relatórios</span></div>
+<a class="btn" href="financeiro.html">Abrir sistema →</a></div></article>
+
+<article class="card"><div class="top est"><span class="icon">📦</span><h3>Gestão de Estoque — Pequenos Negócios</h3><p>ERP enxuto: produtos, movimentações, fornecedores e compras.</p></div>
+<div class="body"><h4>Funcionalidades</h4><ul>
+<li>Valor do estoque e itens em falta</li><li>Produtos com SKU, custo, preço e margem</li><li>Entrada, saída e ajuste com histórico</li><li>Reposição inteligente com sugestão</li><li>Fornecedores e pedidos de compra</li><li>Curva ABC e análise de margem</li><li>Filtros, busca e exportação CSV</li></ul>
+<div class="tags"><span class="tag">ERP</span><span class="tag">Estoque</span><span class="tag">Compras</span><span class="tag">Curva ABC</span></div>
+<a class="btn" href="estoque.html">Abrir sistema →</a></div></article>
+
+<article class="card"><div class="top age"><span class="icon">🗓️</span><h3>Agenda de Atendimentos — CRM</h3><p>Clientes, serviços, profissionais e comparecimento.</p></div>
+<div class="body"><h4>Funcionalidades</h4><ul>
+<li>Dashboard do dia/semana e receita estimada</li><li>Conflito de horário detectado e bloqueado</li><li>Status completo do atendimento</li><li>Clientes com histórico e total gasto</li><li>Serviços com duração e preço automáticos</li><li>Taxa de comparecimento e relatórios</li><li>Filtros, busca e exportação CSV</li></ul>
+<div class="tags"><span class="tag">CRM</span><span class="tag">Agenda</span><span class="tag">Clientes</span><span class="tag">Indicadores</span></div>
+<a class="btn" href="agenda.html">Abrir sistema →</a></div></article>
+</section>
+
+<section class="tech"><h2>Como foram construídos</h2>
+<p>Cada sistema é um arquivo web único, sem instalação, roda no celular ou computador e salva os dados localmente.</p>
+<div class="tech-grid">
+<div><b>HTML, CSS e JavaScript</b><span>Responsivo, formulários validados, modais, filtros e busca em tempo real.</span></div>
+<div><b>localStorage</b><span>Dados persistem no aparelho, com exemplos e restauração.</span></div>
+<div><b>Gráficos próprios</b><span>Canvas/SVG sem bibliotecas externas.</span></div>
+<div><b>Regras de negócio</b><span>Conflito de horário, margem, reposição, orçamento e KPIs calculados.</span></div>
+</div></section>
+</main>
+<footer>Projeto demonstrativo — dados fictícios, sem vínculo com nenhuma empresa.<br>Sérgio Murilo Ribeiro dos Santos • Analista Administrativo • Processos, Logística e Automação</footer>
+</body></html>
