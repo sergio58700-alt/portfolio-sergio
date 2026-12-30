@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle Financeiro Pessoal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f8;color:#14202e}
+header{background:linear-gradient(135deg,#0b2239,#0b5fa5);color:#fff;padding:26px 20px}
+header .in{max-width:900px;margin:auto}header a{color:#ffd9b3;text-decoration:none;font-size:14px}
+h1{margin:8px 0 4px;font-size:28px}header p{margin:0;color:#c7d8ea}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
+.card small{color:#6b7c8f;font-weight:600}.card b{display:block;font-size:26px;margin-top:6px}
+.green{color:#12805c}.red{color:#d64545}.blue{color:#0b5fa5}
+section{background:#fff;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
+h2{margin:0 0 14px;font-size:19px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+input,select{padding:12px;border:1px solid #cfdae6;border-radius:10px;font-size:15px;width:100%}
+button{background:#f57c20;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px}
+button:active{transform:scale(.98)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e8eef4}
+.item:last-child{border:0}.item small{color:#6b7c8f;display:block}
+.del{background:#fdecec;color:#d64545;padding:8px 12px;border-radius:8px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.track{background:#e8eef4;border-radius:999px;height:14px;overflow:hidden}.fill{background:#0b5fa5;height:100%;border-radius:999px}
+.progress{background:#e8eef4;border-radius:999px;height:18px;overflow:hidden}.progress div{background:#12805c;height:100%}
+.note{color:#6b7c8f;font-size:13px;margin-top:14px}
+</style></head><body>
+<header><div class="in"><a href="../index.html">← Portfólio</a><h1>💰 Controle Financeiro Pessoal</h1><p>Organize receitas e despesas e acompanhe sua reserva.</p></div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><small>Receitas</small><b class="green" id="totRec">R$ 0</b></div>
+<div class="card"><small>Despesas</small><b class="red" id="totDes">R$ 0</b></div>
+<div class="card"><small>Saldo</small><b class="blue" id="totSaldo">R$ 0</b></div>
+</div>
+<section><h2>Meta de reserva de emergência</h2>
+<p id="metaTxt"></p><div class="progress"><div id="metaBar"></div></div>
+<p class="note">Meta demonstrativa de R$ 3.000. O valor guardado é fictício e editável no código.</p></section>
+<section><h2>Novo lançamento</h2>
+<form id="form">
+<select id="tipo"><option value="despesa">Despesa</option><option value="receita">Receita</option></select>
+<input id="desc" placeholder="Descrição (ex.: Mercado)" required>
+<select id="cat"><option>Alimentação</option><option>Moradia</option><option>Transporte</option><option>Lazer</option><option>Saúde</option><option>Salário</option><option>Outros</option></select>
+<input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor R$" required>
+<button>Adicionar</button></form></section>
+<section><h2>Despesas por categoria</h2><div id="grafico"></div></section>
+<section><h2>Lançamentos</h2><div id="lista"></div>
+<p class="note">Dados fictícios de exemplo. Tudo fica salvo só no seu navegador (localStorage).</p></section>
+</div>
+<script>
+const KEY='portfolio_financeiro_v1', META=3000, GUARDADO=1250;
+const seed=[
+ {id:1,tipo:'receita',desc:'Salário',cat:'Salário',valor:3200},
+ {id:2,tipo:'despesa',desc:'Mercado do mês',cat:'Alimentação',valor:640.50},
+ {id:3,tipo:'despesa',desc:'Aluguel',cat:'Moradia',valor:950},
+ {id:4,tipo:'despesa',desc:'Combustível',cat:'Transporte',valor:280},
+ {id:5,tipo:'despesa',desc:'Cinema e lanche',cat:'Lazer',valor:120},
+ {id:6,tipo:'receita',desc:'Renda extra',cat:'Outros',valor:350}];
+let dados=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function salvar(){localStorage.setItem(KEY,JSON.stringify(dados))}
+function render(){
+ const rec=dados.filter(d=>d.tipo==='receita').reduce((s,d)=>s+d.valor,0);
+ const des=dados.filter(d=>d.tipo==='despesa').reduce((s,d)=>s+d.valor,0);
+ totRec.textContent=fmt(rec);totDes.textContent=fmt(des);totSaldo.textContent=fmt(rec-des);
+ const pct=Math.min(100,GUARDADO/META*100);
+ metaTxt.textContent=fmt(GUARDADO)+' de '+fmt(META)+' ('+pct.toFixed(0)+'%)';
+ metaBar.style.width=pct+'%';
+ const cats={};dados.filter(d=>d.tipo==='despesa').forEach(d=>cats[d.cat]=(cats[d.cat]||0)+d.valor);
+ const max=Math.max(1,...Object.values(cats));
+ grafico.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+  `<div class="bar-row"><span>${c}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${fmt(v)}</b></div>`).join('')||'<p>Nenhuma despesa ainda.</p>';
+ lista.innerHTML=dados.slice().reverse().map(d=>
+  `<div class="item"><div><b>${d.desc}</b><small>${d.cat} • ${d.tipo}</small></div>
+   <b class="${d.tipo==='receita'?'green':'red'}">${d.tipo==='receita'?'+':'-'} ${fmt(d.valor)}</b>
+   <button class="del" onclick="excluir(${d.id})">Excluir</button></div>`).join('')||'<p>Nenhum lançamento.</p>';
+}
+function excluir(id){dados=dados.filter(d=>d.id!==id);salvar();render()}
+form.addEventListener('submit',e=>{e.preventDefault();
+ dados.push({id:Date.now(),tipo:tipo.value,desc:desc.value.trim(),cat:cat.value,valor:parseFloat(valor.value)});
+ salvar();render();form.reset();});
+render();
+</script></body></html>

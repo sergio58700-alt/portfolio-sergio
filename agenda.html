@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de Atendimentos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f8;color:#14202e}
+header{background:linear-gradient(135deg,#064e4a,#0e9594);color:#fff;padding:26px 20px}
+header .in{max-width:900px;margin:auto}header a{color:#c8f5f0;text-decoration:none;font-size:14px}
+h1{margin:8px 0 4px;font-size:28px}header p{margin:0;color:#cdeeea}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
+.card small{color:#6b7c8f;font-weight:600}.card b{display:block;font-size:26px;margin-top:6px}
+section{background:#fff;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 4px 16px rgba(11,34,57,.08)}
+h2{margin:0 0 14px;font-size:19px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+input,select{padding:12px;border:1px solid #cfdae6;border-radius:10px;font-size:15px;width:100%}
+button{background:#0e9594;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #e8eef4}
+.item:last-child{border:0}.item small{color:#6b7c8f;display:block}
+.badge{font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;background:#fff4e0;color:#b26a00}
+.badge.concluido{background:#e6f4ea;color:#12805c}.badge.cancelado{background:#fdecec;color:#c62828}
+.acoes button{padding:9px 13px;margin-left:6px}.cancel{background:#d64545}.done{background:#12805c}
+.note{color:#6b7c8f;font-size:13px;margin-top:14px}
+</style></head><body>
+<header><div class="in"><a href="../index.html">← Portfólio</a><h1>🗓️ Agenda de Atendimentos</h1><p>Para barbearias, clínicas, oficinas e prestadores de serviço.</p></div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><small>Agendados</small><b id="totAg">0</b></div>
+<div class="card"><small>Concluídos</small><b id="totOk" style="color:#12805c">0</b></div>
+<div class="card"><small>Cancelados</small><b id="totCanc" style="color:#d64545">0</b></div>
+</div>
+<section><h2>Novo atendimento</h2>
+<form id="form">
+<input id="cliente" placeholder="Nome do cliente" required>
+<input id="data" type="date" required>
+<input id="hora" type="time" required>
+<select id="servico"><option>Corte de cabelo</option><option>Barba</option><option>Consulta</option><option>Revisão</option><option>Manutenção</option><option>Outro</option></select>
+<button>Agendar</button></form></section>
+<section><h2>Atendimentos</h2><div id="lista"></div>
+<p class="note">Clientes fictícios de exemplo. Tudo fica salvo só no seu navegador (localStorage).</p></section>
+</div>
+<script>
+const KEY='portfolio_agenda_v1';
+function dia(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10)}
+const seed=[
+ {id:1,cliente:'Carlos Silva',data:dia(0),hora:'09:00',servico:'Corte de cabelo',status:'agendado'},
+ {id:2,cliente:'Ana Paula',data:dia(0),hora:'10:30',servico:'Consulta',status:'agendado'},
+ {id:3,cliente:'Roberto Mendes',data:dia(1),hora:'14:00',servico:'Revisão',status:'agendado'},
+ {id:4,cliente:'Juliana Costa',data:dia(-1),hora:'16:00',servico:'Manutenção',status:'concluido'}];
+let dados=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+function salvar(){localStorage.setItem(KEY,JSON.stringify(dados))}
+function mudar(id,status){dados.find(x=>x.id===id).status=status;salvar();render()}
+function fmtData(iso){const[a,m,d]=iso.split('-');return d+'/'+m+'/'+a}
+function render(){
+ totAg.textContent=dados.filter(x=>x.status==='agendado').length;
+ totOk.textContent=dados.filter(x=>x.status==='concluido').length;
+ totCanc.textContent=dados.filter(x=>x.status==='cancelado').length;
+ const ord=dados.slice().sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ lista.innerHTML=ord.map(x=>`
+  <div class="item"><div><b>${x.cliente}</b><small>${x.servico} • ${fmtData(x.data)} às ${x.hora}</small></div>
+  <span class="badge ${x.status}">${x.status==='agendado'?'Agendado':x.status==='concluido'?'Concluído':'Cancelado'}</span>
+  ${x.status==='agendado'?`<span class="acoes"><button class="done" onclick="mudar(${x.id},'concluido')">Concluir</button><button class="cancel" onclick="mudar(${x.id},'cancelado')">Cancelar</button></span>`:''}
+  </div>`).join('')||'<p>Nenhum atendimento.</p>';
+}
+data.value=dia(0);
+form.addEventListener('submit',e=>{e.preventDefault();
+ dados.push({id:Date.now(),cliente:cliente.value.trim(),data:data.value,hora:hora.value,servico:servico.value,status:'agendado'});
+ salvar();render();form.reset();data.value=dia(0);});
+render();
+</script></body></html>
