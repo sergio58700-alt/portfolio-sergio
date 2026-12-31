@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRM Clínica de Estética — Demonstração</title><style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}body{background:#f6f3f1;color:#2b211d}.demo{background:#2b211d;color:#fff;text-align:center;padding:8px;font-size:13px;letter-spacing:.02em}.demo b{color:#e8b4a0}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eadfd9;flex-wrap:wrap;gap:10px}h1{font-size:22px}h1 span{color:#b4654a}.sub{color:#8a766c;font-size:13px}
+nav{display:flex;gap:8px;padding:14px 5%;flex-wrap:wrap}nav button{border:1px solid #e2d2ca;background:#fff;padding:9px 16px;border-radius:99px;cursor:pointer;font-weight:600;color:#6b554b}nav button.on{background:#b4654a;color:#fff;border-color:#b4654a}
+main{padding:0 5% 40px;max-width:1200px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #eadfd9;border-radius:16px;padding:18px}.card small{color:#8a766c;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.06em}.card strong{display:block;font-size:28px;margin:6px 0 2px}.card p{color:#8a766c;font-size:13px}.up{color:#2e7d5b!important;font-weight:700}
+h2{font-size:17px;margin:22px 0 12px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eadfd9}th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid #f2e8e3}th{background:#faf5f2;color:#8a766c;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}.ok{background:#e3f2ea;color:#2e7d5b}.wait{background:#fdf0e0;color:#a96a1b}.late{background:#fbe7e4;color:#b03a2e}
+.bar{height:8px;background:#f2e8e3;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#b4654a;border-radius:99px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f2e8e3;font-size:14px}.item:last-child{border:0}.item small{display:block;color:#8a766c;margin-top:2px}
+input{width:100%;padding:12px 14px;border:1px solid #e2d2ca;border-radius:12px;margin-bottom:14px;font-size:15px}
+.sec{display:none}.sec.on{display:block}@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<div class="demo">Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação</div>
+<header><div><h1>Essenza <span>Estética</span></h1><div class="sub">CRM da clínica · dados de exemplo</div></div><div class="sub" id="hoje"></div></header>
+<nav><button class="on" data-s="dash">Dashboard</button><button data-s="clientes">Clientes</button><button data-s="agenda">Agenda do dia</button><button data-s="pacotes">Pacotes e sessões</button></nav>
+<main>
+<section class="sec on" id="dash">
+<div class="grid">
+<div class="card"><small>Atendimentos hoje</small><strong>9</strong><p class="up">▲ 2 a mais que ontem</p></div>
+<div class="card"><small>Faturamento do mês</small><strong>R$ 18.450</strong><p class="up">▲ 14% vs. mês anterior</p></div>
+<div class="card"><small>Clientes ativos</small><strong>214</strong><p>23 novos este mês</p></div>
+<div class="card"><small>Retornos pendentes</small><strong>7</strong><p>3 vencem esta semana</p></div>
+</div>
+<div class="cols">
+<div class="card"><h2 style="margin-top:0">Próximos atendimentos</h2><div id="prox"></div></div>
+<div class="card"><h2 style="margin-top:0">Retorno automático</h2><div id="ret"></div></div>
+</div>
+<h2>Financeiro resumido</h2>
+<div class="grid">
+<div class="card"><small>Recebido hoje</small><strong>R$ 1.240</strong><p>Pix, cartão e dinheiro</p></div>
+<div class="card"><small>A receber (pacotes)</small><strong>R$ 6.830</strong><p>18 parcelas em aberto</p></div>
+<div class="card"><small>Ticket médio</small><strong>R$ 186</strong><p>por atendimento</p></div>
+</div>
+</section>
+<section class="sec" id="clientes">
+<h2>Clientes</h2><input id="busca" placeholder="Buscar cliente pelo nome ou procedimento...">
+<table><thead><tr><th>Cliente</th><th>Procedimento</th><th>Última visita</th><th>Status</th></tr></thead><tbody id="tbClientes"></tbody></table>
+</section>
+<section class="sec" id="agenda"><h2>Agenda do dia</h2>
+<table><thead><tr><th>Horário</th><th>Cliente</th><th>Procedimento</th><th>Status</th></tr></thead><tbody id="tbAgenda"></tbody></table>
+</section>
+<section class="sec" id="pacotes"><h2>Pacotes e sessões</h2><div class="grid" id="pk"></div></section>
+</main>
+<script>
+const clientes=[["Mariana Costa","Limpeza de pele","há 3 dias","ok","Ativa"],["Fernanda Lima","Drenagem linfática","hoje","ok","Ativa"],["Juliana Prado","Peeling químico","há 21 dias","wait","Retorno"],["Camila Duarte","Massagem modeladora","há 45 dias","late","Reativar"],["Beatriz Ramos","Harmonização facial","há 6 dias","ok","Ativa"],["Larissa Mendes","Depilação a laser","há 12 dias","wait","Retorno"]];
+const agenda=[["08:30","Fernanda Lima","Drenagem linfática","ok","Confirmado"],["09:30","Mariana Costa","Limpeza de pele","ok","Confirmado"],["10:30","Beatriz Ramos","Avaliação facial","wait","Aguardando"],["13:00","Camila Duarte","Massagem modeladora","ok","Confirmado"],["14:30","Juliana Prado","Peeling químico","wait","Aguardando"],["16:00","Larissa Mendes","Depilação a laser","ok","Confirmado"]];
+const pacotes=[["Mariana Costa","Limpeza de pele · 5 sessões",3,5],["Fernanda Lima","Drenagem · 10 sessões",7,10],["Larissa Mendes","Laser · 8 sessões",2,8],["Camila Duarte","Modeladora · 10 sessões",9,10]];
+document.getElementById('hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+function renderClientes(f=""){document.getElementById('tbClientes').innerHTML=clientes.filter(c=>(c[0]+c[1]).toLowerCase().includes(f.toLowerCase())).map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag ${c[3]}">${c[4]}</span></td></tr>`).join('')||'<tr><td colspan="4">Nenhuma cliente encontrada.</td></tr>'}
+renderClientes();
+document.getElementById('busca').addEventListener('input',e=>renderClientes(e.target.value));
+document.getElementById('tbAgenda').innerHTML=agenda.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td><span class="tag ${a[3]}">${a[4]}</span></td></tr>`).join('');
+document.getElementById('prox').innerHTML=agenda.slice(0,4).map(a=>`<div class="item"><div><b>${a[1]}</b><small>${a[2]}</small></div><b>${a[0]}</b></div>`).join('');
+document.getElementById('ret').innerHTML=clientes.filter(c=>c[3]!=='ok').map(c=>`<div class="item"><div><b>${c[0]}</b><small>${c[1]} · última visita ${c[2]}</small></div><span class="tag ${c[3]}">${c[4]}</span></div>`).join('');
+document.getElementById('pk').innerHTML=pacotes.map(p=>`<div class="card"><small>${p[0]}</small><strong style="font-size:17px">${p[1]}</strong><p>${p[2]} de ${p[3]} sessões realizadas · faltam ${p[3]-p[2]}</p><div class="bar"><i style="width:${p[2]/p[3]*100}%"></i></div></div>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(b.dataset.s).classList.add('on')});
+</script></body></html>
