@@ -1,76 +1,83 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfólio — Sérgio Murilo Ribeiro dos Santos</title>
-<meta name="description" content="Sistemas web demonstrativos: controle financeiro, gestão de estoque e agenda de atendimentos.">
+<title>Sérgio Murilo — Sistemas & Automação | Portfólio</title>
+<meta name="description" content="Portfólio de sistemas web, dashboards e automação de processos de Sérgio Murilo Ribeiro dos Santos.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}:root{--navy:#0a2a4a;--teal:#0e7c86;--orange:#f57c20;--bg:#eef2f6;--border:#dbe4ee;--muted:#5b7186}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#16283c;line-height:1.55}
-header{background:linear-gradient(135deg,var(--navy),#123f6b 60%,var(--teal) 130%);color:#fff;padding:56px 0 64px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#ffb37a}
-h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:10px 0 12px}
-.sub{color:#d6e6f5;max-width:720px;font-size:clamp(1rem,2.4vw,1.2rem)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
-.intro{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;margin:-34px auto 30px;box-shadow:0 12px 32px rgba(10,42,74,.12);position:relative}
-.intro h2,.tech h2{color:var(--navy);font-size:1.25rem;margin-bottom:8px}.intro p,.tech p{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
-.stat{background:#f4f8fc;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
-.stat b{display:block;font-size:1.6rem;color:var(--navy)}.stat span{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
-.card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(10,42,74,.07);transition:.18s}
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(10,42,74,.15)}
-.top{padding:26px;color:#fff}.top .icon{font-size:2rem;display:block;margin-bottom:10px}.top h3{font-size:1.35rem}.top p{color:rgba(255,255,255,.9);font-size:.94rem;margin-top:6px}
-.fin{background:linear-gradient(135deg,#0a5c3f,#0e7c86)}.est{background:linear-gradient(135deg,#0a2a4a,#1565a8)}.age{background:linear-gradient(135deg,#4a1e6e,#7b3fa8)}
-.body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
-.body h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
-ul{list-style:none;margin-bottom:18px}li{padding:5px 0 5px 24px;position:relative;font-size:.95rem}li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.tag{background:#eef4fa;color:var(--navy);border:1px solid var(--border);font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px}
-.btn{margin-top:auto;display:block;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
-.tech{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;margin:30px 0 64px}
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
-.tech-grid div{background:#f4f8fc;border:1px solid var(--border);border-radius:12px;padding:16px}
-.tech-grid b{color:var(--navy);display:block}.tech-grid span{font-size:.9rem;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 20px 40px}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6fa;color:#14213d}
+header{background:linear-gradient(135deg,#0a1f44,#123a7a 60%,#0a1f44);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border:2px solid rgba(212,175,55,.35);border-radius:50%}
+.wrap{max-width:1180px;margin:auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:34px}.logo{width:52px;height:52px;border:2px solid #d4af37;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#d4af37;font-size:20px}
+.brand b{font-size:18px}.brand span{display:block;color:#b9c7e6;font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;max-width:760px}h1 em{color:#d4af37;font-style:normal}
+.sub{color:#c9d6f2;margin:16px 0 26px;max-width:720px;line-height:1.6;font-size:17px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 20px;min-width:140px}
+.stat b{font-size:28px;color:#d4af37}.stat span{display:block;color:#b9c7e6;font-size:13px;margin-top:2px}
+.cta{display:inline-block;margin-top:26px;background:#d4af37;color:#0a1f44;font-weight:800;padding:13px 22px;border-radius:10px;text-decoration:none}
+main{max-width:1180px;margin:auto;padding:30px 20px 60px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search{flex:1;min-width:220px;padding:13px 16px;border:1px solid #d5dbe8;border-radius:10px;font-size:15px;background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #c9d3e6;background:#fff;padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:650;color:#33415e}
+.chip.on{background:#0a1f44;color:#fff;border-color:#0a1f44}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e1e7f2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(10,31,68,.06)}
+.cover{height:132px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.cover small{letter-spacing:.14em;text-transform:uppercase;font-size:11px;opacity:.85;font-weight:700}
+.cover h3{font-size:23px;line-height:1.15;margin-top:5px}
+.body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}.body p{color:#4a5872;line-height:1.55;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:#eef2fa;color:#24406e;font-size:12px;font-weight:650;padding:5px 9px;border-radius:999px}
+.open{margin-top:auto;background:#0a1f44;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:750}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:#68768f;background:#fff;border-radius:16px}
+section.about{background:#0a1f44;color:#fff;border-radius:20px;padding:34px;margin-top:38px}
+section.about p{color:#c9d6f2;line-height:1.65;max-width:850px;margin-top:12px}
+.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.skills span{border:1px solid rgba(212,175,55,.5);color:#f0d98c;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:650}
+footer{text-align:center;color:#68768f;padding:26px;font-size:14px}footer a{color:#123a7a;font-weight:700}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding:38px 18px 34px}}
 </style></head><body>
 <header><div class="wrap">
-<div class="eyebrow">Portfólio de sistemas</div>
-<h1>Sérgio Murilo Ribeiro dos Santos</h1>
-<p class="sub">Analista Administrativo — Processos, Logística e Automação. Construo sistemas web e planilhas automatizadas que reduzem retrabalho, organizam informações e dão controle real à operação.</p>
-<div class="badges"><span class="badge">Administração — UNIPAR</span><span class="badge">Automação de processos</span><span class="badge">Excel &amp; Google Sheets</span><span class="badge">Sistemas web</span><span class="badge">Umuarama — PR</span></div>
+<div class="brand"><div class="logo">SM</div><div><b>Sérgio Murilo</b><span>Sistemas &amp; Automação</span></div></div>
+<h1>Sistemas que organizam a operação e <em>fazem a empresa andar</em></h1>
+<p class="sub">Analista Administrativo formado em Administração, com experiência em processos, logística e automação. Abaixo, sistemas completos e demonstrações navegáveis — clique e teste cada um.</p>
+<div class="stats"><div class="stat"><b id="stProjects">–</b><span>sistemas e demos</span></div><div class="stat"><b id="stCats">–</b><span>áreas atendidas</span></div><div class="stat"><b>100%</b><span>navegável no celular</span></div></div>
+<a class="cta" href="https://www.linkedin.com/in/sergio-murilo-ribeiro/" target="_blank" rel="noopener">Falar comigo no LinkedIn</a>
 </div></header>
-<main class="wrap">
-<section class="intro"><h2>Projetos demonstrativos funcionais</h2>
-<p>Três sistemas pessoais, sem vínculo com nenhuma empresa, criados para demonstrar análise de processos e desenvolvimento. Todos funcionam de verdade no navegador: cadastre, edite, filtre, exporte e veja os indicadores mudarem. Dados fictícios, salvos apenas no seu aparelho.</p>
-<div class="stats"><div class="stat"><b>3</b><span>Sistemas completos</span></div><div class="stat"><b>100%</b><span>Funcional no celular</span></div><div class="stat"><b>CRUD</b><span>Cadastro e edição</span></div><div class="stat"><b>CSV</b><span>Exportação</span></div></div></section>
-
-<section class="grid">
-<article class="card"><div class="top fin"><span class="icon">💰</span><h3>Controle Financeiro Pessoal</h3><p>Dashboard completo de receitas, despesas, cartões e metas.</p></div>
-<div class="body"><h4>Funcionalidades</h4><ul>
-<li>Saldo, receitas, despesas e contas a pagar</li><li>Gráfico de fluxo dos últimos 6 meses</li><li>Lançamentos: categoria, conta, pagamento, status, recorrente</li><li>Orçamento por categoria com alerta</li><li>Contas e cartões: limite, fatura, disponível</li><li>Metas de reserva com progresso</li><li>Filtros, busca, relatório mensal, CSV</li></ul>
-<div class="tags"><span class="tag">Dashboard</span><span class="tag">Gráficos</span><span class="tag">Orçamento</span><span class="tag">Relatórios</span></div>
-<a class="btn" href="financeiro.html">Abrir sistema →</a></div></article>
-
-<article class="card"><div class="top est"><span class="icon">📦</span><h3>Gestão de Estoque — Pequenos Negócios</h3><p>ERP enxuto: produtos, movimentações, fornecedores e compras.</p></div>
-<div class="body"><h4>Funcionalidades</h4><ul>
-<li>Valor do estoque e itens em falta</li><li>Produtos com SKU, custo, preço e margem</li><li>Entrada, saída e ajuste com histórico</li><li>Reposição inteligente com sugestão</li><li>Fornecedores e pedidos de compra</li><li>Curva ABC e análise de margem</li><li>Filtros, busca e exportação CSV</li></ul>
-<div class="tags"><span class="tag">ERP</span><span class="tag">Estoque</span><span class="tag">Compras</span><span class="tag">Curva ABC</span></div>
-<a class="btn" href="estoque.html">Abrir sistema →</a></div></article>
-
-<article class="card"><div class="top age"><span class="icon">🗓️</span><h3>Agenda de Atendimentos — CRM</h3><p>Clientes, serviços, profissionais e comparecimento.</p></div>
-<div class="body"><h4>Funcionalidades</h4><ul>
-<li>Dashboard do dia/semana e receita estimada</li><li>Conflito de horário detectado e bloqueado</li><li>Status completo do atendimento</li><li>Clientes com histórico e total gasto</li><li>Serviços com duração e preço automáticos</li><li>Taxa de comparecimento e relatórios</li><li>Filtros, busca e exportação CSV</li></ul>
-<div class="tags"><span class="tag">CRM</span><span class="tag">Agenda</span><span class="tag">Clientes</span><span class="tag">Indicadores</span></div>
-<a class="btn" href="agenda.html">Abrir sistema →</a></div></article>
-</section>
-
-<section class="tech"><h2>Como foram construídos</h2>
-<p>Cada sistema é um arquivo web único, sem instalação, roda no celular ou computador e salva os dados localmente.</p>
-<div class="tech-grid">
-<div><b>HTML, CSS e JavaScript</b><span>Responsivo, formulários validados, modais, filtros e busca em tempo real.</span></div>
-<div><b>localStorage</b><span>Dados persistem no aparelho, com exemplos e restauração.</span></div>
-<div><b>Gráficos próprios</b><span>Canvas/SVG sem bibliotecas externas.</span></div>
-<div><b>Regras de negócio</b><span>Conflito de horário, margem, reposição, orçamento e KPIs calculados.</span></div>
-</div></section>
+<main>
+<div class="toolbar"><input class="search" id="q" type="search" placeholder="Buscar sistema, área ou funcionalidade..."><div class="filters" id="filters"></div></div>
+<div class="grid" id="grid"></div>
+<section class="about"><h2>Como eu trabalho</h2>
+<p>Entendo o processo real da empresa, desenho o sistema em cima da rotina de quem usa, entrego uma versão navegável para validação e ajusto com o retorno da equipe. Planilhas automatizadas, dashboards e sistemas internos sob medida — sem complicar a operação.</p>
+<div class="skills"><span>Excel e Google Sheets</span><span>Dashboards</span><span>Automação de processos</span><span>Sistemas web</span><span>Logística</span><span>Análise de dados</span><span>Power BI</span></div></section>
 </main>
-<footer>Projeto demonstrativo — dados fictícios, sem vínculo com nenhuma empresa.<br>Sérgio Murilo Ribeiro dos Santos • Analista Administrativo • Processos, Logística e Automação</footer>
-</body></html>
+<footer>Sérgio Murilo Ribeiro dos Santos · Umuarama, PR · <a href="https://www.linkedin.com/in/sergio-murilo-ribeiro/">LinkedIn</a></footer>
+<script>
+/* PARA ADICIONAR UM SISTEMA NOVO: copie um bloco abaixo e ajuste título, categoria, descrição, funcionalidades e link. */
+const PROJECTS=[
+{t:"Controle Financeiro Completo",c:"Financeiro",g:"linear-gradient(135deg,#065f46,#0b8a5f)",d:"Gestão financeira de pequena empresa: saldo, fluxo de caixa, categorias com orçamento, contas e cartões, metas e relatórios.",f:["Dashboard","Lançamentos","Metas","CSV"],u:"financeiro.html"},
+{t:"Gestão de Estoque",c:"Operação",g:"linear-gradient(135deg,#0a1f44,#1d4e89)",d:"Mini-ERP de estoque: produtos, entrada e saída, fornecedores, pedidos de compra, reposição inteligente e curva ABC.",f:["Produtos","Movimentações","Pedidos","Curva ABC"],u:"estoque.html"},
+{t:"Agenda de Atendimentos",c:"Saúde e Serviços",g:"linear-gradient(135deg,#5b21b6,#7c3aed)",d:"Agendamento com clientes, serviços, profissionais, bloqueio de conflito de horário, retornos e relatórios de receita.",f:["Agenda","Clientes","Conflito de horário","Relatórios"],u:"agenda.html"},
+{t:"Restaurante — Cardápio Digital",c:"Alimentação",g:"linear-gradient(135deg,#7c2d12,#c2410c)",d:"Cliente pede da mesa pelo cardápio digital; cozinha recebe, garçom entrega e fecha a conta com taxa de serviço.",f:["Cardápio digital","Cozinha","Mesas","Conta"],u:"restaurante.html"},
+{t:"CRM para Serviços Residenciais",c:"Operação",g:"linear-gradient(135deg,#0f4c81,#1d7fc4)",d:"Para empresa de marido de aluguel: ordens de serviço, agenda de técnicos, comissões, clientes, financeiro e catálogo.",f:["Ordens de serviço","Técnicos","Comissões","Financeiro"],u:"demos/crm-marido-de-aluguel.html"},
+{t:"CRM para Clínica de Estética",c:"Saúde e Serviços",g:"linear-gradient(135deg,#9d4e6e,#c97b9a)",d:"Clientes, agenda por profissional, pacotes e sessões, retorno automático de clientes e financeiro da clínica.",f:["Clientes","Pacotes","Retorno","Relatórios"],u:"demos/crm-clinica.html"},
+{t:"Dashboard Financeiro Automatizado",c:"Financeiro",g:"linear-gradient(135deg,#0f766e,#14b8a6)",d:"Painel financeiro com fluxo de 12 meses, DRE resumido, categorias, contas a pagar/receber e lançamentos.",f:["Fluxo de caixa","DRE","Contas","Exportação"],u:"demos/dashboard-financeiro.html"},
+{t:"Gestão de Leads e Conversões",c:"Vendas",g:"linear-gradient(135deg,#155e75,#0891b2)",d:"Funil de leads arrastar-e-soltar, follow-up, taxa de conversão e relatórios por origem e campanha.",f:["Funil","Follow-up","Conversão","Origem"],u:"demos/leads-consultorio.html"},
+{t:"Site Institucional — Construção Civil",c:"Sites",g:"linear-gradient(135deg,#0a1f44,#b45309)",d:"Site corporativo com obras, serviços, processo de trabalho e orçamento estimado ao vivo com WhatsApp.",f:["Obras","Serviços","Orçamento","WhatsApp"],u:"demos/site-construcao.html"},
+{t:"Assistente Virtual — Cadastros",c:"Administrativo",g:"linear-gradient(135deg,#134e4a,#0d9488)",d:"Painel de tarefas e cadastros com planilha de controle, prazos, alertas e relatórios de produtividade.",f:["Tarefas","Cadastros","Prazos","Relatórios"],u:"demos/assistente-virtual.html"},
+{t:"Área de Membros",c:"Educação",g:"linear-gradient(135deg,#312e81,#6d28d9)",d:"Plataforma de curso: login, trilha de aulas, progresso do aluno, materiais, comunidade e certificado.",f:["Aulas","Progresso","Materiais","Certificado"],u:"demos/area-membros.html"},
+{t:"Edição de Reels para Beleza",c:"Marketing",g:"linear-gradient(135deg,#831843,#be185d)",d:"Página de serviço de edição de vídeos curtos: formatos, processo, pacotes e calculadora de orçamento ao vivo.",f:["Formatos","Pacotes","Calculadora","Pedido"],u:"demos/video-reels.html"},
+{t:"Agendamento para Rede de Clínicas",c:"Saúde e Serviços",g:"linear-gradient(135deg,#075985,#0284c7)",d:"Plataforma multiunidade: agenda das clínicas, pacientes, profissionais e dashboard de ocupação.",f:["Multiunidade","Agenda","Pacientes","Ocupação"],u:"demos/clinicas-agendamento.html"}
+];
+let cat="Todos";
+const cats=["Todos",...new Set(PROJECTS.map(p=>p.c))];
+document.getElementById('stProjects').textContent=PROJECTS.length;
+document.getElementById('stCats').textContent=cats.length-1;
+const F=document.getElementById('filters');
+F.innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+F.onclick=e=>{if(!e.target.dataset.c)return;cat=e.target.dataset.c;[...F.children].forEach(b=>b.classList.toggle('on',b.dataset.c===cat));render()};
+document.getElementById('q').oninput=render;
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=PROJECTS.filter(p=>(cat==="Todos"||p.c===cat)&&(!q||(p.t+p.c+p.d+p.f.join(' ')).toLowerCase().includes(q)));
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="cover" style="background:${p.g}"><small>${p.c}</small><h3>${p.t}</h3></div><div class="body"><p>${p.d}</p><div class="tags">${p.f.map(x=>`<span class="tag">${x}</span>`).join('')}</div><a class="open" href="${p.u}">Abrir demonstração</a></div></article>`).join(''):'<div class="empty">Nenhum sistema encontrado. Tente outra busca ou categoria.</div>';
+}
+render();
+</script></body></html>
