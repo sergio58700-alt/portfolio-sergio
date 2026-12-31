@@ -68,13 +68,31 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
 .mobile-nav{display:none}
 @media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid2.eq,.grid3{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.sidebar{display:none}.main{padding:18px 14px 92px}.topbar h2{font-size:23px}.search{order:3;width:100%}.search input{width:100%;max-width:none}.kpis{grid-template-columns:1fr 1fr;gap:11px}.kpi{padding:14px}.kpi .value{font-size:23px}.cards-grid{grid-template-columns:1fr}.form,.detail-grid{grid-template-columns:1fr}.table-wrap{overflow-x:auto}table{min-width:680px}.mobile-nav{display:flex;position:fixed;left:8px;right:8px;bottom:8px;background:var(--navy);border-radius:18px;padding:7px;z-index:40;box-shadow:0 16px 40px rgba(0,0,0,.3)}.mobile-nav button{flex:1;background:transparent;border:0;color:#b9c7de;border-radius:12px;padding:8px 2px;font-size:11px;font-weight:750}.mobile-nav button.active{background:rgba(245,158,11,.2);color:#fff}.mobile-nav span{display:block;font-size:19px;margin-bottom:2px}}
+
+.sm-badge{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d4ed8,#0d9488);color:#fff;font-weight:800;letter-spacing:.6px;border-radius:8px;padding:2px 9px;margin-right:9px;font-size:12px;vertical-align:middle;box-shadow:0 2px 8px rgba(29,78,216,.35)}
+.sm-sub{opacity:.75;font-size:11.5px;margin-top:2px}
+:focus-visible{outline:3px solid rgba(37,99,235,.5)!important;outline-offset:2px}
+.sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+.sm-card{background:linear-gradient(160deg,#0f2a4a,#123a63);color:#eaf2ff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 22px rgba(15,42,74,.22)}
+.sm-card small{display:block;text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;opacity:.75;font-weight:700}
+.sm-card b{display:block;font-size:21px;margin:5px 0 3px}
+.sm-card span{font-size:12.5px;opacity:.85;line-height:1.45;display:block}
+.sm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+@media(max-width:900px){.sm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.sm-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.ds,.demo-strip,.demo-bar,aside,.tbar,.topbar,.mobile-nav,button,.sm-toolbar{display:none!important}body{background:#fff!important}.mn,.main,.cont,main{margin:0!important;padding:6px!important}.vw:not(.on),.view:not(.on),.section:not(.active){display:none!important}.cd,.card{box-shadow:none!important;border:1px solid #d7dee8;break-inside:avoid}.sm-card{background:#eef4fb;color:#0f2a4a;box-shadow:none}}
+
+.err{color:#dc2626;font-size:12px;display:block;margin-top:4px;min-height:14px}
+.service-card .svc-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#chart7 canvas{width:100%;height:190px;display:block}
 </style>
 </head>
 <body>
-<div class="demo-bar">Demonstração — <span>Sérgio Murilo</span> | Sistemas e Automação</div>
+<div class="demo-bar"><span class="sm-badge">SM</span>Demonstração — <span>Sérgio Murilo</span> | Sistemas e Automação · dados fictícios</div>
 <div class="layout">
 <aside class="sidebar">
-  <div class="brand"><div class="logo">🔧</div><div><h1>ResolveLar</h1><p>Serviços residenciais</p></div></div>
+  <div class="brand"><div class="logo">🔧</div><div><h1>ResolveLar</h1><p>Serviços residenciais</p><p class="sm-sub">por SM · Sérgio Murilo</p></div></div>
   <button class="nav-btn active" data-go="dashboard"><span class="ic">▦</span>Dashboard</button>
   <button class="nav-btn" data-go="ordens"><span class="ic">🧾</span>Ordens de serviço<span class="badge" id="badgeOrdens">0</span></button>
   <button class="nav-btn" data-go="agenda"><span class="ic">🗓️</span>Agenda de técnicos</button>
@@ -153,11 +171,11 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
       <div class="card"><h3>Faturamento por categoria</h3><div class="desc">Hidráulica, elétrica, montagem e demais frentes</div><div id="relCategorias"></div></div>
       <div class="card"><h3>Origem dos clientes</h3><div class="desc">De onde vêm os chamados</div><div id="relOrigens"></div></div>
     </div>
-    <div class="card"><div class="card-head"><div><h3>Exportação</h3><div class="desc">Baixe as ordens para conferir no Excel ou enviar ao contador</div></div><button class="btn teal" id="btnCSV">Exportar ordens CSV</button></div></div>
+    <div class="card"><div class="card-head"><div><h3>Exportação</h3><div class="desc">Baixe as ordens para conferir no Excel ou enviar ao contador</div></div><button class="btn teal" id="btnCSV">Exportar ordens CSV</button> <button class="btn sm-print">🖨 Imprimir relatório</button></div></div>
   </section>
 
   <section class="section" id="sec-servicos">
-    <div class="filters"><input id="fBuscaServico" placeholder="Buscar serviço"><select id="fCategoriaServico"><option value="">Todas as categorias</option></select></div>
+    <div class="filters"><input id="fBuscaServico" placeholder="Buscar serviço"><select id="fCategoriaServico"><option value="">Todas as categorias</option></select><span style="flex:1"></span><button class="btn primary" id="btnNovoServico">+ Novo serviço</button></div>
     <div class="cards-grid" id="catalogo"></div>
   </section>
 </main>
@@ -542,6 +560,80 @@ function init(){
  renderTudo();
 }
 init();
+/* ===== SM · gráfico de faturamento, CRUD do catálogo e impressão ===== */
+const SM_SERVICOS_SEED=SERVICOS.map(x=>({...x}));
+if(Array.isArray(DB.servicos)&&DB.servicos.length){SERVICOS.length=0;DB.servicos.forEach(x=>SERVICOS.push(x))}
+function smSalvarServicos(){DB.servicos=SERVICOS.map(x=>({...x}));save();
+ const sel=$("#fCategoriaServico"),v=sel.value;const cats=[...new Set(SERVICOS.map(x=>x.categoria))].sort();
+ sel.innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option ${c===v?"selected":""}>${esc(c)}</option>`).join("")}
+function renderCatalogo(){
+ const q=($("#fBuscaServico").value||"").toLowerCase(),cat=$("#fCategoriaServico").value;
+ const lista=SERVICOS.filter(s=>(!q||(s.nome+" "+s.categoria).toLowerCase().includes(q))&&(!cat||s.categoria===cat));
+ $("#catalogo").innerHTML=lista.length?lista.map(s=>`<div class="service-card"><div class="icon">${s.icon}</div><h4>${esc(s.nome)}</h4><p>${esc(s.desc)}</p><div class="price">a partir de ${BRL(s.preco)}</div><div class="meta">${esc(s.categoria)} · duração estimada ${esc(s.tempo)}</div><button class="btn small primary" style="margin-top:14px" onclick="abrirOS(null,null,${s.id})">Criar ordem deste serviço</button><div class="svc-actions"><button class="btn small" onclick="abrirServico(${s.id})">✎ Editar</button><button class="btn small danger" onclick="excluirServico(${s.id})">Excluir</button></div></div>`).join("")
+ :`<div class="empty">Nenhum serviço encontrado. <button class="btn small primary" onclick="abrirServico()">Cadastrar serviço</button></div>`;
+}
+function abrirServico(id){
+ const s=id?SERVICOS.find(x=>x.id===id):null;
+ const d=s||{nome:"",categoria:"Hidráulica",preco:"",tempo:"1h",icon:"🔧",desc:""};
+ const cats=[...new Set(SERVICOS.map(x=>x.categoria).concat(["Hidráulica","Elétrica","Montagem","Pintura","Climatização","Chaveiro","Outros"]))].sort();
+ abrirModal(`<h3>${s?"Editar serviço":"Novo serviço"}</h3><div class="desc">Catálogo usado na criação de ordens — preço base e duração estimada.</div>
+ <form class="form" id="formServico" novalidate>
+  <div class="field full"><label>Nome do serviço *</label><input name="nome" value="${esc(d.nome)}" placeholder="Ex.: Troca de resistência do chuveiro"><small class="err" data-err="nome"></small></div>
+  <div class="field"><label>Categoria *</label><select name="categoria">${cats.map(c=>`<option ${c===d.categoria?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+  <div class="field"><label>Preço base (R$) *</label><input name="preco" type="number" min="1" step="0.01" value="${d.preco}" placeholder="0,00"><small class="err" data-err="preco"></small></div>
+  <div class="field"><label>Duração estimada</label><input name="tempo" value="${esc(d.tempo)}" placeholder="Ex.: 1–2h"></div>
+  <div class="field"><label>Ícone</label><input name="icon" value="${esc(d.icon)}" maxlength="4"></div>
+  <div class="field full"><label>Descrição</label><textarea name="desc" rows="3" placeholder="O que está incluso no serviço…">${esc(d.desc)}</textarea></div>
+ </form>
+ <div class="modal-actions"><button class="btn ghost" onclick="fecharModal()">Cancelar</button><button class="btn primary" id="salvarServico">${s?"Salvar alterações":"Cadastrar serviço"}</button></div>`);
+ $("#salvarServico").addEventListener("click",()=>{
+  const fd=new FormData($("#formServico"));
+  const nome=String(fd.get("nome")||"").trim(),preco=Number(fd.get("preco"));
+  let ok=true;
+  const err=(k,m)=>{const e=document.querySelector('[data-err="'+k+'"]');if(e)e.textContent=m;if(m)ok=false};
+  err("nome",nome.length>=3?"":"Informe o nome do serviço (mín. 3 letras).");
+  err("preco",preco>0?"":"Informe um preço base maior que zero.");
+  if(!ok){toast("Confira os campos destacados do serviço.");return}
+  const dados={nome,categoria:String(fd.get("categoria")),preco,tempo:String(fd.get("tempo")||"1h").trim()||"1h",icon:String(fd.get("icon")||"🔧").trim()||"🔧",desc:String(fd.get("desc")||"").trim()};
+  if(s)Object.assign(s,dados);else SERVICOS.push({id:Math.max(0,...SERVICOS.map(x=>x.id))+1,...dados});
+  smSalvarServicos();fecharModal();renderCatalogo();
+  toast(s?"Serviço atualizado no catálogo.":"Serviço cadastrado no catálogo.");
+ });
+}
+function excluirServico(id){
+ const s=SERVICOS.find(x=>x.id===id);if(!s)return;
+ const uso=DB.ordens.filter(o=>o.servicoId===id).length;
+ if(uso){toast("“"+s.nome+"” já tem "+uso+" ordem(ns) — edite o serviço em vez de excluir.");return}
+ if(!confirm("Excluir o serviço “"+s.nome+"” do catálogo?"))return;
+ SERVICOS.splice(SERVICOS.indexOf(s),1);smSalvarServicos();renderCatalogo();toast("Serviço excluído do catálogo.");
+}
+function smGraficoFat7(){
+ const box=$("#chart7");if(!box)return;
+ const dias=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+  const isoD=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const v=DB.ordens.filter(o=>o.data===isoD&&o.status==="concluida").reduce((a,o)=>a+o.valor,0);
+  dias.push({rot:d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),v})}
+ box.innerHTML='<canvas id="smFat7" role="img" aria-label="Gráfico de faturamento dos últimos 7 dias"></canvas>';
+ const cv=$("#smFat7"),dpr=window.devicePixelRatio||1,W=box.clientWidth||560,H=190;
+ cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ const max=Math.max(...dias.map(d=>d.v),100),pad=34,bw=(W-pad*2)/7;
+ ctx.strokeStyle="#e2e8f0";ctx.fillStyle="#64748b";ctx.font="11px system-ui";
+ for(let g=0;g<=3;g++){const y=18+(H-58)*g/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-8,y);ctx.stroke();
+  ctx.fillText("R$ "+Math.round(max*(1-g/3)/100)*100,2,y+4)}
+ dias.forEach((d,i)=>{const h=(H-58)*(d.v/max),x=pad+i*bw+bw*0.18,y=H-40-h;
+  const gr=ctx.createLinearGradient(0,y,0,H-40);gr.addColorStop(0,"#0d9488");gr.addColorStop(1,"#1d4ed8");
+  ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(x,y,bw*0.64,Math.max(h,3),6);ctx.fill();
+  ctx.fillStyle="#0f2a4a";ctx.font="bold 11px system-ui";ctx.textAlign="center";
+  if(d.v)ctx.fillText(BRL(d.v).replace(",00",""),x+bw*0.32,y-6);
+  ctx.fillStyle="#64748b";ctx.font="11px system-ui";ctx.fillText(d.rot,x+bw*0.32,H-22);ctx.textAlign="left"});
+}
+const _renderDashSM=renderDashboard;renderDashboard=function(){_renderDashSM();smGraficoFat7()};
+$("#btnNovoServico").addEventListener("click",()=>abrirServico());
+document.querySelectorAll(".sm-print").forEach(b=>b.addEventListener("click",()=>{toast("Gerando impressão do relatório…");setTimeout(()=>window.print(),250)}));
+$("#btnReset").addEventListener("click",()=>{SERVICOS.length=0;SM_SERVICOS_SEED.forEach(x=>SERVICOS.push({...x}));smSalvarServicos();renderTudo()});
+let smRz;window.addEventListener("resize",()=>{clearTimeout(smRz);smRz=setTimeout(()=>{if($("#sec-dashboard").classList.contains("active"))smGraficoFat7()},180)});
+smSalvarServicos();renderTudo();
+
 </script>
 </body>
 </html>

@@ -143,13 +143,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
  .bar-row{grid-template-columns:104px 1fr 54px}
  .slot{grid-template-columns:52px 1fr}.appt{min-width:0;max-width:none}
 }
+
+/* ===== SM: topbar, KPIs extras, acessibilidade, impressão ===== */
+.topbar{position:sticky;top:12px;z-index:30;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border:1px solid #dce6ec;border-radius:14px;padding:10px 14px;margin-bottom:20px;box-shadow:0 2px 10px rgba(10,60,80,.07)}
+.sm-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#073b4c,#0e7c86);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.04em;flex:0 0 40px}
+.topbar .tt b{display:block;font-size:15px;line-height:1.15}.topbar .tt small{color:#647684;font-size:12px}
+.top-search{flex:1;max-width:440px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#f4f8fa;border:1px solid #dce6ec;border-radius:10px;padding:8px 12px}
+.top-search input{border:0;background:none;outline:none;width:100%;font:inherit}
+.top-search kbd{background:#fff;border:1px solid #dce6ec;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:11px;color:#647684}
+.mark{font-weight:800;letter-spacing:.03em}
+.sm-chip{display:flex;gap:10px;align-items:center;padding:10px 8px;margin-bottom:10px}
+.sm-chip .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0e7c86,#073b4c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:0 0 34px}
+.sm-chip b{color:#fff;font-size:13px;display:block;line-height:1.2}.sm-chip small{opacity:.75;font-size:11.5px}
+.kpi{transition:transform .15s,box-shadow .15s}.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,60,80,.10)}
+.pro .actsrow{margin-top:10px;display:flex;gap:8px}
+:focus-visible{outline:3px solid rgba(14,124,134,.45);outline-offset:2px}
+@media(max-width:760px){.topbar{flex-wrap:wrap;top:8px}.top-search{order:3;max-width:none;flex-basis:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.strip,.side,.topbar,.toolbar,.btn,.restore,#toasts{display:none!important}.view{display:none!important}.view.on{display:block!important}.card,.kpi{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="strip">Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação</div>
+<div class="strip">Demonstração &nbsp;•&nbsp; <b>SM — Sérgio Murilo</b> | Sistemas e Automação &nbsp;•&nbsp; dados fictícios, salvos só neste navegador</div>
 <div class="layout">
-<aside class="side">
-  <div class="logo"><div class="mark">S</div><div><h1>SorrisoVida</h1><small>Rede de clínicas odontológicas</small></div></div>
+<aside class="side sidebar">
+  <div class="logo"><div class="mark" aria-label="SM">SM</div><div><h1>SorrisoVida</h1><small>Rede de clínicas odontológicas • SM</small></div></div>
   <button class="navbtn on" data-view="dash"><span class="ic">▦</span>Dashboard</button>
   <button class="navbtn" data-view="agenda"><span class="ic">▤</span>Agenda</button>
   <button class="navbtn" data-view="pac"><span class="ic">◉</span>Pacientes</button>
@@ -157,9 +175,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
   <button class="navbtn" data-view="rel"><span class="ic">▥</span>Relatórios</button>
   <div class="sp"></div>
   <div class="unitbox"><b id="sideUnits">4 unidades</b><span id="sideInfo">Carregando…</span></div>
+  <div class="sm-chip"><div class="avatar">SM</div><div><b>Sérgio Murilo</b><small>Administrador • SM</small></div></div>
   <button class="restore" id="btnRestore">↺ Restaurar demo</button>
 </aside>
 <main>
+<header class="topbar"><div class="sm-mark">SM</div><div class="tt"><b id="topTitle">Dashboard de ocupação</b><small>SorrisoVida • painel SM — Sérgio Murilo</small></div><label class="top-search"><span aria-hidden="true">🔍</span><input id="globalSearch" type="search" placeholder="Busca global: paciente ou profissional… (Enter)" aria-label="Busca global"><kbd>/</kbd></label><button class="btn" data-new-appt>+ Novo agendamento</button></header>
 <!-- DASHBOARD -->
 <section class="view on" id="view-dash">
   <div class="head"><div><h2>Dashboard de ocupação</h2><p id="dashDate"></p></div><div class="grow"></div>
@@ -186,6 +206,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
       <div class="field"><label>Data</label><input type="date" id="agDate"></div>
       <div class="field"><label>Unidade</label><select id="agUnit"></select></div>
       <div class="field"><label>Profissional</label><select id="agPro"></select></div>
+      <div class="field" style="flex:1;min-width:170px"><label>Buscar paciente</label><input type="search" id="agSearch" placeholder="Nome do paciente…"></div>
       <div class="field"><label>Status</label><select id="agStatus">
         <option value="">Todos</option><option value="confirmado">Confirmado</option><option value="aguardando">Aguardando</option>
         <option value="atendido">Atendido</option><option value="faltou">Faltou</option><option value="cancelado">Cancelado</option></select></div>
@@ -201,7 +222,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
 <!-- PACIENTES -->
 <section class="view" id="view-pac">
   <div class="head"><div><h2>Pacientes</h2><p>Cadastro, convênio, histórico e próxima consulta da rede.</p></div><div class="grow"></div>
+  <button class="btn ghost" id="btnCsvPac2">Exportar CSV</button>
   <button class="btn" id="btnNewPac">+ Novo paciente</button></div>
+  <div class="kpis" id="pacKpis"></div>
   <div class="card">
     <div class="toolbar">
       <div class="field" style="flex:1;min-width:200px"><label>Buscar</label><input type="search" id="pacSearch" placeholder="Nome, telefone ou convênio…"></div>
@@ -213,7 +236,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
 </section>
 <!-- PROFISSIONAIS -->
 <section class="view" id="view-pro">
-  <div class="head"><div><h2>Profissionais</h2><p>Dentistas por unidade e especialidade, com ocupação individual.</p></div></div>
+  <div class="head"><div><h2>Profissionais</h2><p>Dentistas por unidade e especialidade, com ocupação individual. Cadastre, edite ou exclua.</p></div><div class="grow"></div>
+  <button class="btn ghost" id="btnCsvPro">Exportar CSV</button>
+  <button class="btn" id="btnNewPro">+ Novo profissional</button></div>
+  <div class="kpis" id="proKpis"></div>
   <div class="toolbar">
     <div class="field" style="flex:1;min-width:190px"><label>Buscar</label><input type="search" id="proSearch" placeholder="Nome ou especialidade…"></div>
     <div class="field"><label>Unidade</label><select id="proUnit"></select></div>
@@ -223,10 +249,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
 </section>
 <!-- RELATORIOS -->
 <section class="view" id="view-rel">
-  <div class="head"><div><h2>Relatórios</h2><p>Últimos 30 dias da rede — ocupação, procedimentos, faltas e origem.</p></div><div class="grow"></div>
-  <button class="btn ghost" id="btnCsvAppt">Exportar agendamentos (CSV)</button>
-  <button class="btn" id="btnCsvPac">Exportar pacientes (CSV)</button></div>
+  <div class="head"><div><h2>Relatórios</h2><p id="relSub">Últimos 30 dias da rede — ocupação, procedimentos, faltas e origem.</p></div><div class="grow"></div>
+  <div class="field"><label>Período</label><select id="relPeriod"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
+  <button class="btn ghost" id="btnCsvAppt">Agendamentos (CSV)</button>
+  <button class="btn ghost" id="btnCsvPro2">Profissionais (CSV)</button>
+  <button class="btn ghost" onclick="window.print()">🖨 Imprimir</button>
+  <button class="btn" id="btnCsvPac">Pacientes (CSV)</button></div>
   <div class="kpis" id="relKpis"></div>
+  <div class="card"><h3>Receita estimada por unidade</h3><p class="hint">No período selecionado (atendidos + confirmados + aguardando).</p><canvas class="chart" id="relChart" width="720" height="230"></canvas><div class="legend"><span><i style="background:#0e7c86"></i>Receita estimada</span><span id="relChartTotal"></span></div></div>
   <div class="grid2b">
     <div class="card"><h3>Ocupação por unidade — hoje</h3><p class="hint">Agendamentos ativos de hoje ÷ capacidade da grade do dia.</p><div id="relUnits"></div></div>
     <div class="card"><h3>Origem dos pacientes</h3><p class="hint">Como os pacientes cadastrados chegaram à rede.</p><div id="relOrigin"></div></div>
@@ -238,7 +268,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
   <div class="card"><h3>Desempenho por profissional</h3><p class="hint">Atendimentos e faltas dos últimos 30 dias; ocupação da grade de hoje.</p>
     <div class="tblwrap" id="relProTable"></div></div>
 </section>
-<p class="foot">Dados fictícios para demonstração. As alterações ficam salvas neste navegador (localStorage).</p>
+<p class="foot"><b>SM</b> — Sérgio Murilo • Sistemas e Automação • Demonstração com dados fictícios. As alterações ficam salvas neste navegador (localStorage).</p>
 </main>
 </div>
 <!-- MODAL AGENDAMENTO -->
@@ -283,6 +313,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:v
   <ul class="hist" id="histList"></ul>
   <div class="macts"><button class="btn ghost" data-close="ovHist">Fechar</button>
   <button class="btn" id="btnHistNew">+ Agendar consulta</button></div>
+</div></div>
+
+<!-- MODAL PROFISSIONAL -->
+<div class="overlay" id="ovPro"><div class="modal">
+  <h3 id="proTitle">Novo profissional</h3><p class="hint">Dentista da rede SorrisoVida — aparece na agenda, nos filtros e nos relatórios.</p>
+  <form class="form" id="formPro">
+    <div class="field full"><label>Nome completo *</label><input type="text" id="fProNome" required placeholder="Ex.: Dra. Ana Paula Ribeiro"></div>
+    <div class="field"><label>Especialidade *</label><input type="text" id="fProEsp" required list="espList" placeholder="Ex.: Implantodontia"><datalist id="espList"></datalist></div>
+    <div class="field"><label>Unidade *</label><select id="fProUnit" required></select></div>
+    <div class="field"><label>CRO</label><input type="text" id="fProCro" placeholder="Ex.: CRO-PR 27.310"></div>
+    <div class="field"><label>Cor na agenda</label><input type="color" id="fProCor" value="#0e7c86"></div>
+  </form>
+  <div class="erro" id="proErro"></div>
+  <div class="macts"><button class="btn danger" id="btnDelPro" style="margin-right:auto;display:none">Excluir</button>
+  <button class="btn ghost" data-close="ovPro">Cancelar</button><button class="btn" id="btnSavePro">Salvar profissional</button></div>
 </div></div>
 <div id="toasts"></div>
 <script>
@@ -387,6 +432,7 @@ function last30(){const from=offsetIso(-29),to=todayIso();return DB.appts.filter
 function initials(nome){return nome.replace(/^(Dra?\.|Sr\.|Sra\.)\s*/,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();}
 /* ============ navegação ============ */
 function showView(v){
+ const tt=$("topTitle");if(tt)tt.textContent={dash:"Dashboard de ocupação",agenda:"Agenda multiunidade",pac:"Pacientes",pro:"Profissionais",rel:"Relatórios"}[v]||"SorrisoVida";
  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
  if(v==="dash")renderDash();if(v==="agenda")renderAgenda();if(v==="pac")renderPac();
@@ -421,6 +467,8 @@ function fillSelects(){
  $("fPacConv").innerHTML=CONVENIOS.map(c=>"<option>"+esc(c)+"</option>").join("");
  $("fPacUnit").innerHTML=opts(DB.units);
  $("fPacOrigem").innerHTML=ORIGENS.map(c=>"<option>"+esc(c)+"</option>").join("");
+ $("fProUnit").innerHTML=opts(DB.units);
+ $("espList").innerHTML=esps.map(c=>'<option value="'+esc(c)+'">').join("");
  fillApptPros();
  $("sideUnits").textContent=DB.units.length+" unidades · "+DB.pros.length+" dentistas";
  $("sideInfo").textContent=DB.patients.length+" pacientes cadastrados na rede.";
@@ -508,8 +556,8 @@ const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17
 function nextStatus(s){return{aguardando:"confirmado",confirmado:"atendido"}[s]||null;}
 function nextLabel(s){return{aguardando:"Confirmar",confirmado:"Marcar atendido"}[s]||"";}
 function renderAgenda(){
- const date=$("agDate").value||todayIso(),unit=$("agUnit").value,pro=$("agPro").value,st=$("agStatus").value;
- let list=DB.appts.filter(a=>a.date===date&&(!unit||a.unit===unit)&&(!pro||a.pro===pro)&&(!st||a.status===st));
+ const date=$("agDate").value||todayIso(),unit=$("agUnit").value,pro=$("agPro").value,st=$("agStatus").value,aq=($("agSearch").value||"").trim().toLowerCase();
+ let list=DB.appts.filter(a=>a.date===date&&(!unit||a.unit===unit)&&(!pro||a.pro===pro)&&(!st||a.status===st)&&(!aq||(pacById(a.pac)&&pacById(a.pac).nome.toLowerCase().includes(aq))));
  const totalDia=apptsOn(date,unit).filter(ativos).length;
  $("agSummary").innerHTML="<b>"+weekday(date)+", "+fmtDate(date)+"</b> · "+list.length+" agendamento(s) no filtro · "+
    totalDia+" ativo(s) no dia"+(unit?" em "+esc(unitById(unit).nome):" na rede")+
@@ -608,6 +656,14 @@ function renderPac(){
    (!q||(p.nome+" "+p.tel+" "+p.convenio+" "+p.email).toLowerCase().includes(q))&&
    (!conv||p.convenio===conv)&&(!unit||p.unit===unit))
    .sort((a,b)=>a.nome.localeCompare(b.nome));
+ const comProxima=list.filter(p=>nextAppt(p.id)).length;
+ const semRetorno=list.filter(p=>!nextAppt(p.id)&&!DB.appts.some(a=>a.pac===p.id&&a.date>=offsetIso(-90)&&a.status==="atendido")).length;
+ const convCount={};list.forEach(p=>convCount[p.convenio]=(convCount[p.convenio]||0)+1);
+ const topConv=Object.keys(convCount).sort((a,b)=>convCount[b]-convCount[a])[0];
+ $("pacKpis").innerHTML=kpi("Pacientes (filtro atual)",list.length,DB.patients.length+" cadastrados na rede")+
+  kpi("Com próxima consulta",comProxima,"Agendamento futuro confirmado/aguardando")+
+  kpi("Sem retorno há 90+ dias",semRetorno,"Candidatos a reativação pela recepção")+
+  kpi("Convênio mais comum",topConv||"—",topConv?convCount[topConv]+" paciente(s) no filtro":"Sem pacientes no filtro");
  $("pacTable").innerHTML=list.length?
   '<table><thead><tr><th>Paciente</th><th>Convênio</th><th>Unidade de origem</th><th>Consultas</th><th>Próxima consulta</th><th></th></tr></thead><tbody>'+
   list.map(p=>{const hist=DB.appts.filter(a=>a.pac===p.id),nx=nextAppt(p.id);
@@ -677,6 +733,12 @@ document.addEventListener("click",e=>{
 function renderPro(){
  const q=$("proSearch").value.trim().toLowerCase(),unit=$("proUnit").value,esp=$("proEsp").value,t=todayIso();
  const list=DB.pros.filter(p=>(!q||(p.nome+" "+p.esp).toLowerCase().includes(q))&&(!unit||p.unit===unit)&&(!esp||p.esp===esp));
+ const hojeTotal=DB.appts.filter(a=>a.date===t&&ativos(a)).length;
+ const atend30=last30().filter(a=>a.status==="atendido").length;
+ $("proKpis").innerHTML=kpi("Profissionais (filtro atual)",list.length,DB.pros.length+" dentistas em "+DB.units.length+" unidades")+
+  kpi("Especialidades",new Set(DB.pros.map(p=>p.esp)).size,[...new Set(DB.pros.map(p=>p.esp))].slice(0,3).join(" · "))+
+  kpi("Atendimentos hoje",hojeTotal,"Grade ativa de todas as unidades")+
+  kpi("Atendidos (30 dias)",atend30,"Média de "+(DB.pros.length?Math.round(atend30/DB.pros.length):0)+" por dentista");
  $("proGrid").innerHTML=list.length?list.map(p=>{
   const hoje=DB.appts.filter(a=>a.pro===p.id&&a.date===t&&ativos(a)).sort((a,b)=>a.time.localeCompare(b.time));
   const mes=last30().filter(a=>a.pro===p.id);
@@ -689,7 +751,7 @@ function renderPro(){
    '<div class="bar"><i style="width:'+occ+'%;background:'+p.cor+'"></i></div>'+
    '<div class="hoje"><b>Agenda de hoje:</b>'+(hoje.length?"<ul>"+hoje.map(a=>
      "<li>"+a.time+" — "+esc(pacById(a.pac)?pacById(a.pac).nome:"—")+" ("+esc(procById(a.proc).nome)+") "+tagStatus(a.status)+"</li>").join("")+"</ul>"
-     :'<br><span class="mut">Sem atendimentos hoje.</span>')+"</div></div>";
+     :'<br><span class="mut">Sem atendimentos hoje.</span>')+'</div><div class="actsrow"><button class="chipbtn" data-edit-pro="'+p.id+'">Editar profissional</button></div></div>';
  }).join(""):'<div class="empty">Nenhum profissional encontrado.</div>';
 }
 ["proSearch","proUnit","proEsp"].forEach(id=>$(id).addEventListener("input",renderPro));
@@ -699,13 +761,15 @@ function barRows(rows){ /* rows: [label, pct, textoDireita, classe] */
   '" style="width:'+Math.max(2,Math.min(100,r[1]))+'%"></i></span><span class="num">'+esc(r[2])+"</span></div>").join("");
 }
 function renderRel(){
- const list=last30(),ativosL=list.filter(ativos);
+ const days=parseInt($("relPeriod").value,10)||30;
+ const list=DB.appts.filter(a=>a.date>=offsetIso(-(days-1))&&a.date<=todayIso()),ativosL=list.filter(ativos);
+ $("relSub").textContent="Últimos "+days+" dias da rede — ocupação, procedimentos, faltas e origem.";
  const atendidos=list.filter(a=>a.status==="atendido"),faltas=list.filter(a=>a.status==="faltou");
  const encerrados=atendidos.length+faltas.length;
  const noShow=encerrados?Math.round(faltas.length/encerrados*100):0;
  $("relKpis").innerHTML=
-  kpi("Agendamentos (30 dias)",ativosL.length,atendidos.length+" atendidos · "+list.filter(a=>a.status==="cancelado").length+" cancelados")+
-  kpi("Receita estimada (30 dias)",money(revenue(list)),"Ticket médio "+money(ativosL.length?revenue(list)/ativosL.length:0))+
+  kpi("Agendamentos ("+days+" dias)",ativosL.length,atendidos.length+" atendidos · "+list.filter(a=>a.status==="cancelado").length+" cancelados")+
+  kpi("Receita estimada ("+days+" dias)",money(revenue(list)),"Ticket médio "+money(ativosL.length?revenue(list)/ativosL.length:0))+
   kpi("Taxa de faltas",noShow+"%",faltas.length+" faltas em "+encerrados+" encerrados")+
   kpi("Pacientes na rede",DB.patients.length,DB.units.length+" unidades · "+DB.pros.length+" dentistas");
  /* ocupação por unidade: ativos 30d / (capacidade diária x 26 dias úteis aprox.) */
@@ -769,6 +833,104 @@ $("btnCsvPac").addEventListener("click",()=>{
  });
  downloadCsv("pacientes-clinicas.csv",linhas);
 });
+
+/* ===== SM: CRUD de profissionais, gráfico de relatórios, CSV e busca global ===== */
+let editingPro=null;
+function openPro(id){
+ editingPro=id;const p=id?proById(id):null;
+ $("proTitle").textContent=p?"Editar profissional":"Novo profissional";
+ $("proErro").classList.remove("on");
+ $("btnDelPro").style.display=p?"":"none";
+ $("fProNome").value=p?p.nome:"";$("fProEsp").value=p?p.esp:"";
+ $("fProUnit").value=p?p.unit:DB.units[0].id;$("fProCro").value=p?(p.cro||""):"";
+ $("fProCor").value=p&&/^#[0-9a-f]{6}$/i.test(p.cor||"")?p.cor:"#0e7c86";
+ openModal("ovPro");
+}
+$("btnNewPro").addEventListener("click",()=>openPro(null));
+$("proGrid").addEventListener("click",e=>{
+ const ed=e.target.closest("[data-edit-pro]");if(ed)openPro(ed.dataset.editPro);
+});
+$("btnSavePro").addEventListener("click",()=>{
+ const data={nome:$("fProNome").value.trim(),esp:$("fProEsp").value.trim(),
+   unit:$("fProUnit").value,cro:$("fProCro").value.trim(),cor:$("fProCor").value};
+ const erro=$("proErro");const fail=m=>{erro.textContent=m;erro.classList.add("on");};
+ if(data.nome.length<5)return fail("Informe o nome completo do profissional (ex.: Dra. Ana Paula Ribeiro).");
+ if(data.esp.length<3)return fail("Informe a especialidade do profissional.");
+ if(!unitById(data.unit))return fail("Selecione a unidade do profissional.");
+ if(data.cro&&!/^CRO-[A-Z]{2}\s?[\d.]+$/i.test(data.cro))return fail("CRO em formato inválido. Use o padrão CRO-PR 27.310 (ou deixe em branco).");
+ const dupCro=data.cro&&DB.pros.find(p=>p.id!==editingPro&&(p.cro||"").replace(/\D/g,"")===data.cro.replace(/\D/g,""));
+ if(dupCro)return fail("Já existe profissional com esse CRO: "+dupCro.nome+".");
+ const dupNome=DB.pros.find(p=>p.id!==editingPro&&p.nome.toLowerCase()===data.nome.toLowerCase());
+ if(dupNome)return fail("Já existe profissional cadastrado com esse nome.");
+ if(editingPro)Object.assign(proById(editingPro),data);
+ else DB.pros.push(Object.assign({id:"p"+Date.now().toString(36)},data));
+ save();fillSelects();closeModal("ovPro");
+ toast("<b>Profissional salvo:</b> "+esc(data.nome)+" ("+esc(data.esp)+" · "+esc(unitById(data.unit).nome)+").");
+ showView("pro");
+});
+$("btnDelPro").addEventListener("click",()=>{
+ if(!editingPro)return;
+ const p=proById(editingPro),n=DB.appts.filter(a=>a.pro===editingPro).length;
+ const futuros=DB.appts.filter(a=>a.pro===editingPro&&a.date>=todayIso()&&ativos(a)).length;
+ if(futuros){$("proErro").textContent="Não é possível excluir: "+p.nome+" tem "+futuros+" agendamento(s) futuro(s). Remarque ou cancele antes.";
+   $("proErro").classList.add("on");return;}
+ if(n){$("proErro").textContent="Não é possível excluir: há "+n+" agendamento(s) no histórico de "+p.nome+" (integridade dos relatórios).";
+   $("proErro").classList.add("on");return;}
+ if(!confirm("Excluir "+p.nome+" do cadastro de profissionais?"))return;
+ DB.pros=DB.pros.filter(x=>x.id!==editingPro);
+ save();fillSelects();closeModal("ovPro");toast("<b>Profissional excluído:</b> "+esc(p.nome)+".");showView("pro");
+});
+function exportCsvPros(){
+ const linhas=[["Nome","Especialidade","Unidade","CRO","Atendimentos hoje","Atendidos (30 dias)","Faltas (30 dias)"]];
+ DB.pros.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(p=>{
+  const mes=last30().filter(a=>a.pro===p.id);
+  linhas.push([p.nome,p.esp,unitById(p.unit).nome,p.cro||"",
+   DB.appts.filter(a=>a.pro===p.id&&a.date===todayIso()&&ativos(a)).length,
+   mes.filter(a=>a.status==="atendido").length,mes.filter(a=>a.status==="faltou").length]);});
+ downloadCsv("profissionais-clinicas.csv",linhas);
+}
+$("btnCsvPro").addEventListener("click",exportCsvPros);
+$("btnCsvPro2").addEventListener("click",exportCsvPros);
+$("btnCsvPac2").addEventListener("click",()=>$("btnCsvPac").click());
+$("relPeriod").addEventListener("change",()=>renderRel());
+$("agSearch").addEventListener("input",renderAgenda);
+function drawRelChart(list,days){
+ const cv=$("relChart");if(!cv)return;const ctx=cv.getContext("2d");
+ const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ const dados=DB.units.map(u=>({nome:u.nome.replace("Unidade ",""),valor:revenue(list.filter(a=>a.unit===u.id))}));
+ const max=Math.max(1,...dados.map(d=>d.valor)),base=H-36,top=30,bw=(W-80)/Math.max(1,dados.length);
+ ctx.strokeStyle="#e3edf1";ctx.lineWidth=1;
+ for(let g=0;g<=3;g++){const y=base-(base-top)*g/3;ctx.beginPath();ctx.moveTo(44,y);ctx.lineTo(W-16,y);ctx.stroke();
+  ctx.fillStyle="#8aa5ae";ctx.font="11px Segoe UI, sans-serif";ctx.textAlign="left";
+  ctx.fillText(money(max*g/3).replace(",00",""),46,y-4);}
+ dados.forEach((d,i)=>{const cx=44+bw*i+bw/2,bh=Math.max(3,(base-top)*d.valor/max);
+  ctx.fillStyle="#0e7c86";ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(cx-34,base-bh,68,bh,[6,6,0,0]);else ctx.rect(cx-34,base-bh,68,bh);
+  ctx.fill();ctx.fillStyle="#33566b";ctx.font="600 11.5px Segoe UI, sans-serif";ctx.textAlign="center";
+  ctx.fillText(money(d.valor).replace(",00",""),cx,base-bh-7);
+  ctx.fillStyle="#647684";ctx.font="11.5px Segoe UI, sans-serif";ctx.fillText(d.nome,cx,H-14);});
+ $("relChartTotal").textContent="Total ("+days+" dias): "+money(dados.reduce((s,d)=>s+d.valor,0));
+}
+const _renderRelSM=renderRel;
+renderRel=function(){_renderRelSM();
+ const days=parseInt($("relPeriod").value,10)||30;
+ drawRelChart(DB.appts.filter(a=>a.date>=offsetIso(-(days-1))&&a.date<=todayIso()),days);};
+function globalSearchGo(q){
+ q=(q||"").trim().toLowerCase();if(!q)return;
+ const pac=DB.patients.find(p=>(p.nome+" "+p.tel).toLowerCase().includes(q));
+ const pro=DB.pros.find(p=>(p.nome+" "+p.esp).toLowerCase().includes(q));
+ if(pac){$("pacSearch").value=pac.nome;showView("pac");toast("<b>Busca global:</b> paciente "+esc(pac.nome)+".");}
+ else if(pro){$("proSearch").value=pro.nome;showView("pro");toast("<b>Busca global:</b> "+esc(pro.nome)+" ("+esc(pro.esp)+").");}
+ else toast("<b>Busca global:</b> nada encontrado para “"+esc(q)+"”.");
+}
+$("globalSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();globalSearchGo(e.target.value);}});
+document.addEventListener("keydown",e=>{
+ const tag=(e.target&&e.target.tagName)||"";
+ if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&tag!=="SELECT"){e.preventDefault();$("globalSearch").focus();}
+ if(e.key==="Escape")document.querySelectorAll(".overlay.on").forEach(o=>o.classList.remove("on"));
+});
+
 /* ============ inicialização ============ */
 load();
 $("agDate").value=todayIso();

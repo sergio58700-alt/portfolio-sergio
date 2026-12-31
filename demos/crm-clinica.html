@@ -150,7 +150,7 @@ canvas.chart{width:100%;height:230px;display:block}canvas.chart-sm{height:200px}
 </style>
 </head>
 <body>
-<div class="demo-strip">Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação · dados fictícios, nada aqui é de uma clínica real</div>
+<div class="demo-strip"><b style="background:#fff;color:#9d2c5f;border-radius:6px;padding:1px 7px">SM</b> Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação · dados fictícios, nada aqui é de uma clínica real</div>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="brand"><div class="brand-mark">L</div><div><h1>Lumière</h1><small>Estética Avançada</small></div></div>
@@ -287,8 +287,7 @@ canvas.chart{width:100%;height:230px;display:block}canvas.chart-sm{height:200px}
 
 <script>
 "use strict";
-/* Lumière Estética Avançada — CRM demonstrativo (arquivo único, sem bibliotecas).
-   Dados fictícios persistidos em localStorage; datas do seed relativas a hoje. */
+/* Lumière — CRM demo SM */
 const LS_KEY="crmClinicaLumiereV2", META_MES=20000;
 const CORES=["#b76e79","#7d9b76","#c9a96a","#6b8cae","#a583b8","#d49a6a","#8fb8ad","#c5848f"];
 const PROFISSIONAIS=[
@@ -321,7 +320,7 @@ function pillStatus(st){return '<span class="pill st-'+esc(String(st).toLowerCas
 function profDe(id){return PROFISSIONAIS.find(p=>p.id===id)||PROFISSIONAIS[0]}
 function procDe(nome){return PROCEDIMENTOS.find(p=>p.nome===nome)||{nome:nome,valor:0,duracao:60}}
 
-/* ---------------- seed realista ---------------- */
+
 function gerarSeed(){
   const agora=new Date(),mes=agora.getMonth(),diaHoje=agora.getDate();
   const nascNoMes=(dia,anoNasc)=>isoDe(new Date(anoNasc,mes,Math.min(Math.max(dia,1),28)));
@@ -386,7 +385,7 @@ function gerarSeed(){
   return{clientes,agendamentos,pacotes};
 }
 
-/* ---------------- estado ---------------- */
+
 let state;
 function carregar(){try{const raw=localStorage.getItem(LS_KEY);
   if(raw){const p=JSON.parse(raw);if(p&&p.clientes&&p.agendamentos&&p.pacotes)return p}}catch(e){}
@@ -396,7 +395,7 @@ state=carregar();salvar();
 const clienteDe=id=>state.clientes.find(c=>c.id===id)||{nome:"(cliente removida)",tel:""};
 let viewAtual="dashboard",agendaProfFiltro="",agendaStatusFiltro="";
 
-/* ---------------- cálculos ---------------- */
+
 function agendConcluidos(de,ate){const ini=dataOffset(de),fim=dataOffset(ate==null?0:ate);
   return state.agendamentos.filter(a=>a.status==="concluido"&&a.data>=ini&&a.data<=fim)}
 function receita(lista){return lista.reduce((s,a)=>s+Number(a.valor||0),0)}
@@ -415,7 +414,7 @@ function aniversariantesMes(){const mes=new Date().getMonth();
   return state.clientes.filter(c=>c.nascimento&&parseISO(c.nascimento).getMonth()===mes)
     .sort((a,b)=>parseISO(a.nascimento).getDate()-parseISO(b.nascimento).getDate())}
 
-/* ---------------- gráficos próprios (canvas) ---------------- */
+
 function prepararCanvas(cv){const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||230;
   cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,w,h}}
 function retangulo(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
@@ -455,7 +454,7 @@ function graficoRosca(cv,segmentos){if(!cv)return;
 function legendaHTML(segmentos){const total=segmentos.reduce((s,x)=>s+x.valor,0)||1;
   return segmentos.map((s,i)=>'<span><i style="background:'+(s.cor||CORES[i%CORES.length])+'"></i>'+esc(s.nome)+" · "+Math.round(s.valor/total*100)+"%</span>").join("")}
 
-/* ---------------- toast e modal ---------------- */
+
 function toast(msg,tipo){const t=document.createElement("div");t.className="toast"+(tipo?" "+tipo:"");
   t.innerHTML="<span>"+(tipo==="err"?"⚠️":tipo==="gold"?"🎂":"🌸")+"</span><div>"+msg+"</div>";
   $("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},3600)}
@@ -475,7 +474,7 @@ function confirmar(titulo,texto,rotulo,aoConfirmar){
     '<button class="btn btn-primary" id="btnConfirmarModal">'+esc(rotulo)+"</button></div>");
   $("#btnConfirmarModal").addEventListener("click",()=>{fecharModal();aoConfirmar()})}
 
-/* ---------------- navegação ---------------- */
+
 const TITULOS={dashboard:["Bom dia, equipe Lumière 🌸","Resumo do dia e do mês da clínica"],
   clientes:["Clientes","Base completa com histórico de procedimentos"],
   agenda:["Agenda","Atendimentos por profissional, sem conflito de horário"],
@@ -494,7 +493,7 @@ $("#btnReset").addEventListener("click",()=>{
   confirmar("Restaurar dados da demonstração?","Isso apaga as alterações feitas nesta demo e volta para os dados fictícios originais.","Restaurar",()=>{
     state=gerarSeed();salvar();render();toast("Dados da demonstração restaurados. 🌷")})});
 
-/* ---------------- DASHBOARD ---------------- */
+
 function kpiHTML(ico,label,valor,nota,classe){
   return '<div class="card kpi '+(classe||"")+'"><div class="k-ico">'+ico+'</div><div class="k-label">'+label+
     '</div><div class="k-value">'+valor+'</div><div class="k-note">'+nota+"</div></div>"}
@@ -553,7 +552,7 @@ document.addEventListener("click",e=>{
   const aniv=e.target.closest("[data-aniv]");
   if(aniv)toast("Mensagem de aniversário preparada para <b>"+esc(aniv.dataset.aniv)+"</b> 💌 (na versão real, abre o WhatsApp dela)","gold")});
 
-/* ---------------- CLIENTES (CRUD + histórico) ---------------- */
+
 function clientesFiltrados(){
   const q=($("#buscaCliente").value||"").toLowerCase().trim();
   const st=$("#filtroStatusCliente").value,og=$("#filtroOrigemCliente").value;
@@ -649,7 +648,7 @@ document.addEventListener("click",e=>{
 $("#btnNovoCliente").addEventListener("click",()=>formCliente(null));
 $("#btnNovoClienteTop").addEventListener("click",()=>formCliente(null));
 
-/* ---------------- AGENDA ---------------- */
+
 function renderChipsProfissionais(){
   $("#chipsProfissionais").innerHTML='<button class="chip'+(agendaProfFiltro===""?" active":"")+'" data-prof="">Todas</button>'+
     PROFISSIONAIS.map(p=>'<button class="chip'+(agendaProfFiltro===p.id?" active":"")+'" data-prof="'+p.id+'">'+
@@ -757,7 +756,7 @@ $("#btnNovoAgend").addEventListener("click",()=>formAgendamento(null));
 $("#btnNovoAgendTop").addEventListener("click",()=>formAgendamento(null));
 $("#btnAgendVazio").addEventListener("click",()=>formAgendamento(null));
 
-/* ---------------- PACOTES ---------------- */
+
 function statusPacote(p){if(p.usadas>=p.total)return"concluido";if(diasAte(p.validade)<0)return"vencido";return"ativo"}
 function renderPacotes(){
   const q=($("#buscaPacote").value||"").toLowerCase().trim(),f=$("#filtroPacote").value;
@@ -842,7 +841,7 @@ function formPacote(){
       " sessões de "+esc(fd.get("procedimento"))+" por "+money(valorTotal)+".")})}
 $("#btnNovoPacote").addEventListener("click",formPacote);
 
-/* ---------------- FINANCEIRO ---------------- */
+
 function lancamentos(){
   const deAgend=state.agendamentos
     .filter(a=>a.status==="concluido"||((a.status==="confirmado"||a.status==="aguardando")&&a.data>=hojeISO()))
@@ -886,7 +885,7 @@ function renderFinanceiro(){
   document.addEventListener("input",e=>{if(e.target.id===id)renderFinanceiro()});
   document.addEventListener("change",e=>{if(e.target.id===id)renderFinanceiro()})});
 
-/* ---------------- RELATÓRIOS ---------------- */
+
 function renderRelatorios(){
   const mes30=agendConcluidos(-29,0),porProc={};
   mes30.forEach(a=>{if(!porProc[a.procedimento])porProc[a.procedimento]={qtd:0,receita:0};
@@ -931,7 +930,7 @@ function renderRelatorios(){
     "). Há <b>"+money(receber.total)+"</b> a receber entre agenda futura e saldo de pacotes — e "+
     retornosPendentes().length+" retorno(s) esperando contato. Chamar essas clientes é a venda mais barata da clínica."}
 
-/* ---------------- render geral ---------------- */
+
 function render(){
   if(viewAtual==="dashboard")renderDashboard();
   else if(viewAtual==="clientes")renderClientes();
@@ -947,5 +946,4 @@ $("#agendaData").value=hojeISO();
 trocarView("dashboard");
 setTimeout(()=>toast("Bem-vinda à <b>Lumière</b> 🌸 Explore: cadastre uma cliente, agende sem conflito e dê baixa numa sessão.","gold"),650);
 </script>
-</body>
-</html>
+<script>function smCSV(n,r){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+r.map(x=>x.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n")],{type:"text/csv"}));a.download=n;a.click();toast("CSV: "+n)}const smNome=id=>(state.clientes.find(x=>x.id===id)||{}).nome||"";function smExport(t){ if(t==="clientes"){const k=["nome","telefone","email","nascimento","origem","status"];smCSV("clientes.csv",[k].concat(state.clientes.map(x=>k.map(j=>x[j]))))} else if(t==="agenda")smCSV("agenda.csv",[["Data","Hora","Cliente","Procedimento","Profissional","Valor","Status"]].concat(state.agendamentos.map(a=>[fmtData(a.data),a.hora,smNome(a.clienteId),a.procedimento,profDe(a.profId).nome,String(a.valor).replace(".",","),a.status]))); else smCSV("financeiro.csv",[["Data","Cliente","Descricao","Forma","Valor","Situacao"]].concat(lancamentos().map(l=>[fmtData(l.data),smNome(l.clienteId),l.descricao,l.forma,String(l.valor).replace(".",","),l.pago?"Recebido":"A receber"])))}[["view-clientes","clientes"],["view-agenda","agenda"],["view-financeiro","financeiro"],["view-relatorios","financeiro"]].forEach(([id,t])=>{const v=document.getElementById(id);if(!v)return;const b=document.createElement("button");b.className="btn";b.textContent="⬇ Exportar CSV";b.onclick=()=>smExport(t);v.prepend(b)});</script></body></html>
