@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor &amp; Brasa — Restaurante Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf6f1;--card:#fff;--ink:#241a12;--mut:#7a6a5c;--acc:#e8590c;--acc2:#c2410c;--ok:#15803d;--warn:#d97706;--bad:#dc2626;--line:#eadfd2;--dark:#221610}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#221610,#4a2410);color:#fff;padding:18px 16px 14px}
+header h1{font-size:26px}header p{color:#f3d9c2;font-size:14px;margin-top:2px}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:2px 10px;border-radius:99px;font-size:12px;margin-top:8px}
+nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:99px;font-weight:700;cursor:pointer;font-size:15px}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi small{color:var(--mut);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.kpi b{display:block;font-size:26px;margin-top:4px}.kpi span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{font-size:19px;margin-bottom:10px}.card h3{font-size:16px;margin:12px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;width:100%}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
+.f{flex:1 1 160px}
+.btn{background:var(--acc);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--acc2)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.warn{background:var(--warn)}.btn.bad{background:var(--bad)}.btn.sm{padding:8px 12px;font-size:13px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:99px;font-weight:700;cursor:pointer}
+.cats button.on{background:var(--dark);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item .ph{font-size:64px;text-align:center;padding:22px 0 14px;background:linear-gradient(160deg,#fff3e6,#ffe3c7)}
+.item .bd{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:17px}.item p{color:var(--mut);font-size:13.5px;flex:1}
+.price{font-size:20px;font-weight:900;color:var(--acc2)}
+.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff3e6;color:var(--acc2)}
+.tag.off{background:#fee2e2;color:var(--bad)}.tag.ok{background:#dcfce7;color:var(--ok)}
+.item.off{opacity:.55}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.scroll{overflow-x:auto}
+.st{font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.recebido{background:#fef3c7;color:#92400e}.st.preparando{background:#ffedd5;color:#9a3412}
+.st.pronto{background:#dcfce7;color:#166534}.st.entregue{background:#dbeafe;color:#1e40af}
+.st.fechado{background:#e5e7eb;color:#374151}.st.cancelado{background:#fee2e2;color:#991b1b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.order h3{font-size:17px}.order ul{list-style:none;margin:8px 0;font-size:14px}
+.order li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.obs{color:var(--warn);font-size:13px;font-weight:700}
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.mesa{border-radius:16px;padding:16px;text-align:center;border:2px solid var(--line);background:#fff;cursor:pointer}
+.mesa b{font-size:24px;display:block}.mesa.ocupada{border-color:var(--warn);background:#fffbeb}
+.mesa.pronta{border-color:var(--ok);background:#f0fdf4}.mesa small{color:var(--mut)}
+.bar{height:12px;background:#f1e6d8;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.chartrow{display:grid;grid-template-columns:170px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+.qty b{font-size:22px;min-width:30px;text-align:center}
+.check{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}
+.check input{width:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--dark);color:#fff;padding:13px 20px;border-radius:99px;font-weight:700;display:none;z-index:99;max-width:92vw;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:34px 12px}
+.cartbar{position:sticky;bottom:12px;background:var(--dark);color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px #0003;margin-top:16px}
+.timeline{display:flex;gap:0;margin:12px 0}
+.timeline div{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--mut);padding-top:16px;position:relative}
+.timeline div:before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#e7ddd0}
+.timeline div.done{color:var(--ok)}.timeline div.done:before{background:var(--ok)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
+</style></head><body>
+<header><h1>🍽️ Sabor &amp; Brasa</h1><p>Cardápio digital — peça direto da sua mesa, sem esperar o garçom.</p>
+<span class="badge">● Aberto agora · cozinha até 23h · projeto demonstrativo</span></header>
+<nav>
+<button data-view="cliente" class="on">📱 Cliente</button>
+<button data-view="cozinha">👨‍🍳 Cozinha</button>
+<button data-view="salao">🧑‍🍽️ Garçom / Salão</button>
+<button data-view="admin">📊 Admin</button>
+</nav>
+<main>
+<section id="view-cliente" class="view on"></section>
+<section id="view-cozinha" class="view"></section>
+<section id="view-salao" class="view"></section>
+<section id="view-admin" class="view"></section>
+</main>
+<footer>Sistema demonstrativo de portfólio — dados fictícios salvos no seu navegador.</footer>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const minsAgo=m=>Date.now()-m*60000;
+const hora=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+const elapsed=t=>{const m=Math.floor((Date.now()-t)/60000);return m<60?m+" min":Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+const ADDONS=[{n:"Queijo extra",p:4},{n:"Bacon crocante",p:6},{n:"Molho especial da casa",p:3},{n:"Porção extra de fritas",p:9},{n:"Sem cebola",p:0},{n:"Ponto da carne: mal passado",p:0},{n:"Ponto da carne: ao ponto",p:0},{n:"Ponto da carne: bem passado",p:0}];
+function seed(){
+ const M=(name,cat,price,emoji,desc,time)=>({id:uid(),name,cat,price,emoji,desc,time,available:true});
+ const menu=[
+  M("Bolinho de mandioca com queijo","Entradas",24.9,"🧀","6 unidades crocantes com geleia de pimenta.",12),
+  M("Bruschetta de tomate confit","Entradas",27.9,"🍅","Pão de fermentação natural, tomate confit e manjericão.",10),
+  M("Caldinho de feijão preto","Entradas",16.9,"🫘","Com couve crispy e torresminho.",8),
+  M("Tábua de frios da casa","Entradas",49.9,"🧆","Queijos, embutidos, castanhas e pães artesanais.",15),
+  M("Filé à parmegiana","Pratos principais",54.9,"🍽️","Filé empanado, molho de tomate fresco, muçarela, arroz e fritas.",25),
+  M("Risoto de cogumelos","Pratos principais",48.9,"🍄","Arroz arbóreo, mix de cogumelos e parmesão.",22),
+  M("Salmão grelhado com legumes","Pratos principais",62.9,"🐟","Salmão, legumes salteados e molho de limão siciliano.",20),
+  M("Feijoada completa (sábado)","Pratos principais",44.9,"🍲","Feijoada, arroz, couve, laranja, farofa e torresmo.",18),
+  M("Strogonoff de frango","Pratos principais",39.9,"🍗","Frango cremoso, arroz soltinho e batata palha.",16),
+  M("Nhoque ao sugo com burrata","Pratos principais",46.9,"🍝","Nhoque de batata artesanal e burrata cremosa.",18),
+  M("Burger Brasa 180g","Lanches",36.9,"🍔","Blend 180g na brasa, cheddar, bacon e maionese defumada.",15),
+  M("Burger vegetariano de grão-de-bico","Lanches",32.9,"🥙","Hambúrguer de grão-de-bico, alface, tomate e molho tahine.",14),
+  M("Sanduíche de pernil desfiado","Lanches",29.9,"🥪","Pernil desfiado, vinagrete e queijo coalho no pão francês.",12),
+  M("Pizza margherita individual","Pizzas",42.9,"🍕","Molho de tomate, muçarela de búfala e manjericão fresco.",20),
+  M("Pizza calabresa artesanal","Pizzas",45.9,"🍕","Calabresa artesanal, cebola roxa e orégano.",20),
+  M("Pizza quatro queijos","Pizzas",49.9,"🧀","Muçarela, gorgonzola, parmesão e catupiry.",20),
+  M("Suco natural de laranja 500ml","Bebidas",12.9,"🍊","Laranja espremida na hora, sem açúcar.",5),
+  M("Limonada suíça 500ml","Bebidas",11.9,"🍋","Limão batido com leite condensado e hortelã.",5),
+  M("Refrigerante lata 350ml","Bebidas",7.9,"🥤","Coca, guaraná ou soda — informe na observação.",2),
+  M("Água mineral 500ml","Bebidas",5.9,"💧","Com ou sem gás.",2),
+  M("Chopp artesanal 473ml","Bebidas",16.9,"🍺","Pilsen ou IPA da casa, bem gelado.",3),
+  M("Petit gâteau com sorvete","Sobremesas",24.9,"🍫","Bolinho quente de chocolate e sorvete de creme.",12),
+  M("Pudim de leite condensado","Sobremesas",15.9,"🍮","Receita da casa, calda de caramelo.",5),
+  M("Cheesecake de frutas vermelhas","Sobremesas",22.9,"🍰","Base crocante e calda artesanal de frutas vermelhas.",5),
+  M("Açaí 500ml com granola","Sobremesas",26.9,"🫐","Açaí cremoso, granola, banana e leite ninho.",8)];
+ const byName=n=>menu.find(i=>i.name.startsWith(n));
+ const O=(mesa,nome,status,ago,lines,pay)=>({id:uid(),num:0,mesa,nome,status,created:minsAgo(ago),pay:pay||null,
+   items:lines.map(([n,q,obs])=>{const it=byName(n);return{id:it.id,name:it.name,price:it.price,qty:q,addons:[],obs:obs||""}})});
+ const orders=[
+  O(3,"Família Ribeiro","recebido",4,[["Burger Brasa",2,"um sem cebola"],["Suco natural",2]]),
+  O(7,"Carlos","preparando",14,[["Filé à parmegiana",1],["Refrigerante",1]]),
+  O(7,"Carlos","recebido",3,[["Petit gâteau",1]]),
+  O(2,"Ana Paula","pronto",22,[["Risoto de cogumelos",2],["Limonada",2]]),
+  O(9,"Mesa do aniversário","preparando",18,[["Pizza margherita",1],["Pizza calabresa",1],["Chopp artesanal",4]]),
+  O(5,"João Pedro","entregue",48,[["Strogonoff",2],["Água mineral",2]]),
+  O(1,"Mariana","fechado",150,[["Salmão grelhado",1],["Cheesecake",1]],"Cartão de crédito"),
+  O(4,"Roberto","fechado",190,[["Feijoada completa",2],["Chopp artesanal",3],["Pudim de leite",2]],"Pix"),
+  O(6,"Luiza","fechado",240,[["Nhoque ao sugo",2],["Suco natural",2]],"Cartão de débito"),
+  O(8,"Fernando","cancelado",300,[["Burger vegetariano",1]]),
+  O(10,"Beatriz","fechado",95,[["Tábua de frios",1],["Pizza quatro queijos",1],["Limonada",2]],"Pix"),
+  O(11,"Thiago","entregue",35,[["Sanduíche de pernil",2],["Refrigerante",2]])];
+ orders.forEach((o,i)=>o.num=101+i);
+ return {menu,orders,tables:12,seq:113,cart:[],mesa:"",nome:""};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem("restaurante_v1"))||seed()}catch(e){S=seed()}
+const save=()=>localStorage.setItem("restaurante_v1",JSON.stringify(S));
+let ui={view:"cliente",cat:"Todos",busca:"",mesaSel:null};
+const orderTotal=o=>o.items.reduce((a,i)=>a+i.qty*(i.price+i.addons.reduce((x,y)=>x+y.p,0)),0);
+const openOrders=()=>S.orders.filter(o=>["recebido","preparando","pronto","entregue"].includes(o.status));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3200)}
+function openModal(html){$("#sheet").innerHTML=html;$("#modal").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+const ST={recebido:"Recebido",preparando:"Preparando",pronto:"Pronto",entregue:"Entregue",fechado:"Fechado",cancelado:"Cancelado"};
+
+/* ===== CLIENTE ===== */
+function cats(){return["Todos",...new Set(S.menu.map(i=>i.cat))]}
+function cartTotal(){return S.cart.reduce((a,i)=>a+i.qty*(i.price+i.addons.reduce((x,y)=>x+y.p,0)),0)}
+function renderCliente(){
+ const list=S.menu.filter(i=>(ui.cat==="Todos"||i.cat===ui.cat)&&(i.name+i.desc).toLowerCase().includes(ui.busca.toLowerCase()));
+ const meus=S.mesa?S.orders.filter(o=>o.mesa==S.mesa&&o.status!=="cancelado").slice().reverse():[];
+ $("#view-cliente").innerHTML=`
+ <div class="card"><h2>👋 Bem-vindo! Você está em qual mesa?</h2>
+  <div class="row">
+   <div class="f"><label>Número da mesa</label><select id="c-mesa"><option value="">Selecione a mesa…</option>
+   ${Array.from({length:S.tables},(_,i)=>i+1).map(n=>`<option ${S.mesa==n?"selected":""}>${n}</option>`).join("")}</select></div>
+   <div class="f"><label>Seu nome</label><input id="c-nome" placeholder="Ex.: Ana" value="${esc(S.nome)}"></div>
+  </div>
+  <p style="color:var(--mut);font-size:13px;margin-top:8px">Escolha no cardápio, monte o carrinho e envie. A cozinha recebe na hora e você acompanha o status aqui.</p></div>
+ <div class="row" style="margin-bottom:10px"><div class="f"><input id="c-busca" placeholder="🔎 Buscar prato, bebida, sobremesa…" value="${esc(ui.busca)}"></div></div>
+ <div class="cats">${cats().map(c=>`<button class="${ui.cat===c?"on":""}" onclick="ui.cat='${esc(c)}';renderCliente()">${esc(c)}</button>`).join("")}</div>
+ ${list.length?`<div class="menu">${list.map(i=>`
+  <article class="item ${i.available?"":"off"}"><div class="ph">${i.emoji}</div><div class="bd">
+   <div class="row" style="justify-content:space-between"><span class="tag">${esc(i.cat)}</span>
+   ${i.available?`<span class="tag ok">⏱ ${i.time} min</span>`:`<span class="tag off">Esgotado</span>`}</div>
+   <h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p>
+   <div class="row" style="justify-content:space-between"><span class="price">${BRL(i.price)}</span>
+   <button class="btn sm" ${i.available?"":"disabled style=opacity:.4"} onclick="openItem('${i.id}')">Adicionar +</button></div>
+  </div></article>`).join("")}</div>`
+ :`<div class="card empty">😕 Nada encontrado para “${esc(ui.busca)}”.<br><button class="btn sec sm" style="margin-top:10px" onclick="ui.busca='';ui.cat='Todos';renderCliente()">Limpar busca</button></div>`}
+ ${S.cart.length?`<div class="cartbar"><div><b>${S.cart.reduce((a,i)=>a+i.qty,0)} itens</b><br><span style="font-size:20px;font-weight:900">${BRL(cartTotal())}</span></div>
+  <button class="btn" onclick="openCart()">Ver carrinho →</button></div>`:""}
+ ${meus.length?`<div class="card" style="margin-top:16px"><h2>🧾 Seus pedidos — Mesa ${esc(S.mesa)}</h2>
+  ${meus.map(o=>orderCard(o,true)).join("")}</div>`:""}`;
+ $("#c-mesa").onchange=e=>{S.mesa=e.target.value;save();renderCliente();toast(S.mesa?"Mesa "+S.mesa+" selecionada ✔":"")};
+ $("#c-nome").oninput=e=>{S.nome=e.target.value;save()};
+ $("#c-busca").oninput=e=>{ui.busca=e.target.value;const v=e.target.value;renderCliente();const b=$("#c-busca");b.focus();b.setSelectionRange(v.length,v.length)};
+}
+let draft=null;
+function openItem(id){
+ const i=S.menu.find(x=>x.id===id);draft={id,qty:1,addons:new Set()};
+ openModal(`<div style="font-size:70px;text-align:center">${i.emoji}</div>
+ <h2 style="text-align:center">${esc(i.name)}</h2>
+ <p style="text-align:center;color:var(--mut);margin:6px 0">${esc(i.desc)} · ⏱ ${i.time} min</p>
+ <p class="price" style="text-align:center">${BRL(i.price)}</p>
+ <h3 style="margin:16px 0 4px">Adicionais e preferências</h3>
+ ${ADDONS.map((a,ix)=>`<label class="check"><input type="checkbox" onchange="toggleAddon(${ix},this.checked)">
+  <span style="flex:1">${a.n}</span><b>${a.p?"+ "+BRL(a.p):"grátis"}</b></label>`).join("")}
+ <label style="margin-top:12px">Observação para a cozinha</label>
+ <textarea id="d-obs" rows="2" placeholder="Ex.: tirar a cebola, molho à parte…"></textarea>
+ <div class="row" style="justify-content:space-between;margin-top:16px">
+  <div class="qty"><button onclick="draftQty(-1)">−</button><b id="d-qty">1</b><button onclick="draftQty(1)">+</button></div>
+  <button class="btn" id="d-add" onclick="addToCart()">Adicionar · ${BRL(i.price)}</button></div>
+ <button class="btn sec" style="width:100%;margin-top:10px" onclick="closeModal()">Voltar ao cardápio</button>`);
+}
+function draftTotal(){const i=S.menu.find(x=>x.id===draft.id);
+ return draft.qty*(i.price+[...draft.addons].reduce((a,ix)=>a+ADDONS[ix].p,0))}
+function refreshDraft(){$("#d-qty").textContent=draft.qty;$("#d-add").textContent="Adicionar · "+BRL(draftTotal())}
+function toggleAddon(ix,on){on?draft.addons.add(ix):draft.addons.delete(ix);refreshDraft()}
+function draftQty(d){draft.qty=Math.max(1,Math.min(20,draft.qty+d));refreshDraft()}
+function addToCart(){
+ const i=S.menu.find(x=>x.id===draft.id);
+ S.cart.push({id:i.id,name:i.name,price:i.price,emoji:i.emoji,qty:draft.qty,
+  addons:[...draft.addons].map(ix=>ADDONS[ix]),obs:$("#d-obs").value.trim()});
+ save();closeModal();renderCliente();toast(i.emoji+" "+i.name+" no carrinho ✔");
+}
+function openCart(){
+ if(!S.cart.length)return toast("Carrinho vazio");
+ openModal(`<h2>🛒 Seu pedido ${S.mesa?"— Mesa "+esc(S.mesa):""}</h2>
+ ${S.cart.map((i,ix)=>`<div class="row" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:10px 0">
+  <div style="flex:1"><b>${i.emoji} ${i.qty}× ${esc(i.name)}</b>
+  ${i.addons.length?`<br><small style="color:var(--mut)">+ ${i.addons.map(a=>esc(a.n)).join(", ")}</small>`:""}
+  ${i.obs?`<br><span class="obs">“${esc(i.obs)}”</span>`:""}</div>
+  <b>${BRL(i.qty*(i.price+i.addons.reduce((a,x)=>a+x.p,0)))}</b>
+  <button class="btn sec sm" onclick="S.cart.splice(${ix},1);save();S.cart.length?openCart():(closeModal(),renderCliente())">✕</button></div>`).join("")}
+ <div class="row" style="justify-content:space-between;margin:14px 0"><span>Subtotal</span><b style="font-size:22px">${BRL(cartTotal())}</b></div>
+ <p style="color:var(--mut);font-size:13px">Taxa de serviço de 10% é opcional e entra só no fechamento da conta.</p>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="sendOrder()">🍽️ Enviar pedido para a cozinha</button>
+ <button class="btn sec" style="width:100%;margin-top:8px" onclick="closeModal()">Continuar pedindo</button>`);
+}
+function sendOrder(){
+ if(!S.mesa){closeModal();toast("⚠️ Selecione o número da sua mesa primeiro");window.scrollTo({top:0,behavior:"smooth"});return}
+ if(!S.nome.trim()){closeModal();toast("⚠️ Informe seu nome para identificarmos o pedido");window.scrollTo({top:0,behavior:"smooth"});return}
+ const o={id:uid(),num:S.seq++,mesa:+S.mesa,nome:S.nome.trim(),status:"recebido",created:Date.now(),pay:null,items:S.cart};
+ S.orders.push(o);S.cart=[];save();closeModal();renderAll();
+ toast("✅ Pedido #"+o.num+" enviado! A cozinha já recebeu.");
+}
+function timeline(o){
+ const steps=["recebido","preparando","pronto","entregue"];
+ const ix=o.status==="fechado"?4:steps.indexOf(o.status);
+ return `<div class="timeline">${steps.map((s,i)=>`<div class="${i<=ix?"done":""}">${ST[s]}</div>`).join("")}</div>`;
+}
+function orderCard(o,cliente){
+ return `<div class="order" style="margin-bottom:12px">
+  <div class="row" style="justify-content:space-between"><h3>#${o.num} · Mesa ${o.mesa}</h3><span class="st ${o.status}">${ST[o.status]}</span></div>
+  <small style="color:var(--mut)">${esc(o.nome)} · ${hora(o.created)} · há ${elapsed(o.created)}</small>
+  ${cliente&&o.status!=="cancelado"?timeline(o):""}
+  <ul>${o.items.map(i=>`<li>${i.qty}× ${esc(i.name)}${i.addons.length?`<br><small style="color:var(--mut)">+ ${i.addons.map(a=>esc(a.n)).join(", ")}</small>`:""}${i.obs?`<br><span class="obs">“${esc(i.obs)}”</span>`:""}</li>`).join("")}</ul>
+  <div class="row" style="justify-content:space-between"><b>Total ${BRL(orderTotal(o))}</b>
+  ${o.pay?`<span class="tag ok">Pago · ${esc(o.pay)}</span>`:""}</div></div>`;
+}
+
+/* ===== COZINHA ===== */
+function setStatus(id,st){
+ const o=S.orders.find(x=>x.id===id);o.status=st;save();renderAll();
+ toast("Pedido #"+o.num+" → "+ST[st]);
+}
+function renderCozinha(){
+ const fila=S.orders.filter(o=>["recebido","preparando"].includes(o.status)).sort((a,b)=>a.created-b.created);
+ const prontos=S.orders.filter(o=>o.status==="pronto");
+ const tempoMedio=(()=>{const f=S.orders.filter(o=>o.status!=="cancelado");return f.length?Math.round(f.reduce((a,o)=>a+o.items.reduce((x,i)=>x+i.qty,0),0)/f.length*4):0})();
+ $("#view-cozinha").innerHTML=`
+ <div class="kpis">
+  <div class="kpi"><small>Na fila</small><b>${fila.filter(o=>o.status==="recebido").length}</b><span>aguardando aceite</span></div>
+  <div class="kpi"><small>Preparando</small><b>${fila.filter(o=>o.status==="preparando").length}</b><span>na chapa agora</span></div>
+  <div class="kpi"><small>Prontos p/ entregar</small><b>${prontos.length}</b><span>chamar o garçom</span></div>
+  <div class="kpi"><small>Itens por pedido</small><b>${tempoMedio} min</b><span>tempo médio estimado</span></div></div>
+ <h2 style="margin-bottom:12px">🔥 Fila da cozinha</h2>
+ ${fila.length?`<div class="grid">${fila.map(o=>`<div class="order" style="border-top:5px solid ${o.status==="recebido"?"var(--warn)":"var(--acc)"}">
+   <div class="row" style="justify-content:space-between"><h3>#${o.num} · Mesa ${o.mesa}</h3><span class="st ${o.status}">${ST[o.status]}</span></div>
+   <small style="color:var(--mut)">${esc(o.nome)} · entrou ${hora(o.created)} · <b>há ${elapsed(o.created)}</b></small>
+   <ul>${o.items.map(i=>`<li><b>${i.qty}×</b> ${esc(i.name)}${i.addons.length?`<br><small>+ ${i.addons.map(a=>esc(a.n)).join(", ")}</small>`:""}${i.obs?`<br><span class="obs">⚠️ ${esc(i.obs)}</span>`:""}</li>`).join("")}</ul>
+   <div class="row">
+   ${o.status==="recebido"?`<button class="btn warn" style="flex:1" onclick="setStatus('${o.id}','preparando')">▶ Aceitar e preparar</button>
+   <button class="btn sec" onclick="if(confirm('Cancelar pedido #${o.num}?'))setStatus('${o.id}','cancelado')">Cancelar</button>`
+   :`<button class="btn ok" style="flex:1" onclick="setStatus('${o.id}','pronto')">✅ Ficou pronto</button>`}
+   </div></div>`).join("")}</div>`
+ :`<div class="card empty">🎉 Nenhum pedido na fila. Cozinha em dia!</div>`}
+ ${prontos.length?`<h2 style="margin:18px 0 12px">🛎️ Prontos aguardando entrega</h2><div class="grid">${prontos.map(o=>orderCard(o)).join("")}</div>`:""}`;
+}
+/* ===== SALÃO ===== */
+function mesaOrders(n){return openOrders().filter(o=>o.mesa===n)}
+function renderSalao(){
+ const prontos=S.orders.filter(o=>o.status==="pronto");
+ $("#view-salao").innerHTML=`
+ <div class="kpis">
+  <div class="kpi"><small>Mesas ocupadas</small><b>${new Set(openOrders().map(o=>o.mesa)).size}/${S.tables}</b><span>com conta aberta</span></div>
+  <div class="kpi"><small>Prontos p/ entregar</small><b>${prontos.length}</b><span>pedidos no balcão</span></div>
+  <div class="kpi"><small>Contas abertas</small><b>${BRL(openOrders().reduce((a,o)=>a+orderTotal(o),0))}</b><span>sem taxa de serviço</span></div></div>
+ ${prontos.length?`<div class="card"><h2>🛎️ Entregar agora</h2><div class="grid">
+  ${prontos.map(o=>`<div class="order"><h3>#${o.num} · Mesa ${o.mesa}</h3>
+   <ul>${o.items.map(i=>`<li>${i.qty}× ${esc(i.name)}</li>`).join("")}</ul>
+   <button class="btn ok" style="width:100%" onclick="setStatus('${o.id}','entregue')">Entreguei na mesa ✔</button></div>`).join("")}
+  </div></div>`:""}
+ <div class="card"><h2>🪑 Mapa de mesas</h2><div class="mesas">
+ ${Array.from({length:S.tables},(_,i)=>i+1).map(n=>{
+   const os=mesaOrders(n),tot=os.reduce((a,o)=>a+orderTotal(o),0);
+   const cls=os.some(o=>o.status==="pronto")?"pronta":os.length?"ocupada":"";
+   return `<div class="mesa ${cls}" onclick="openMesa(${n})"><b>${n}</b>
+   <small>${os.length?os.length+" pedido(s)<br>"+BRL(tot):"Livre"}</small></div>`}).join("")}
+ </div><p style="color:var(--mut);font-size:13px;margin-top:10px">Toque numa mesa para ver pedidos, entregar e fechar a conta.</p></div>`;
+}
+function openMesa(n){
+ const os=mesaOrders(n);
+ if(!os.length)return openModal(`<h2>Mesa ${n}</h2><div class="empty">Mesa livre, sem pedidos abertos.</div>
+  <button class="btn sec" style="width:100%" onclick="closeModal()">Fechar</button>`);
+ const sub=os.reduce((a,o)=>a+orderTotal(o),0);
+ openModal(`<h2>🪑 Mesa ${n} — conta aberta</h2>
+ ${os.map(o=>orderCard(o)).join("")}
+ <div class="row" style="justify-content:space-between"><span>Subtotal</span><b>${BRL(sub)}</b></div>
+ <div class="row" style="justify-content:space-between"><span>Taxa de serviço (10%)</span><b>${BRL(sub*.1)}</b></div>
+ <div class="row" style="justify-content:space-between;font-size:19px"><b>Total</b><b>${BRL(sub*1.1)}</b></div>
+ <div class="row" style="margin-top:14px">
+  <div class="f"><label>Dividir entre quantas pessoas?</label><input id="split" type="number" min="1" value="2" oninput="document.getElementById('per').textContent='${BRL(sub*1.1)} ÷ '+this.value+' = '+(${sub*1.1}/Math.max(1,this.value)).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})"></div>
+  <div class="f"><label>Forma de pagamento</label><select id="pay"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></div></div>
+ <p id="per" style="font-weight:800;margin-top:8px"></p>
+ <button class="btn ok" style="width:100%;margin-top:12px" onclick="closeBill(${n})">💳 Fechar conta e liberar mesa</button>
+ <button class="btn sec" style="width:100%;margin-top:8px" onclick="closeModal()">Voltar</button>`);
+ document.getElementById("split").dispatchEvent(new Event("input"));
+}
+function closeBill(n){
+ const pay=$("#pay").value;
+ mesaOrders(n).forEach(o=>{o.status="fechado";o.pay=pay});
+ save();closeModal();renderAll();toast("✅ Conta da mesa "+n+" fechada via "+pay+". Mesa liberada!");
+}
+/* ===== ADMIN ===== */
+function renderAdmin(){
+ const valid=S.orders.filter(o=>o.status!=="cancelado");
+ const vendas=valid.reduce((a,o)=>a+orderTotal(o)*1.1,0);
+ const fechados=S.orders.filter(o=>o.status==="fechado");
+ const ticket=valid.length?vendas/valid.length:0;
+ const count={};valid.forEach(o=>o.items.forEach(i=>count[i.name]=(count[i.name]||0)+i.qty));
+ const top=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ const max=top.length?top[0][1]:1;
+ const porCat={};valid.forEach(o=>o.items.forEach(i=>{const m=S.menu.find(x=>x.id===i.id);const c=m?m.cat:"Outros";porCat[c]=(porCat[c]||0)+i.qty*i.price}));
+ $("#view-admin").innerHTML=`
+ <div class="kpis">
+  <div class="kpi"><small>Vendas do dia</small><b>${BRL(vendas)}</b><span>com taxa de serviço</span></div>
+  <div class="kpi"><small>Pedidos</small><b>${valid.length}</b><span>${fechados.length} contas fechadas</span></div>
+  <div class="kpi"><small>Ticket médio</small><b>${BRL(ticket)}</b><span>por pedido</span></div>
+  <div class="kpi"><small>Mesas ativas</small><b>${new Set(openOrders().map(o=>o.mesa)).size}</b><span>de ${S.tables} mesas</span></div></div>
+ <div class="card"><h2>🏆 Pratos mais vendidos</h2>
+  ${top.map(([n,q])=>`<div class="chartrow"><span>${esc(n)}</span><div class="bar"><i style="width:${q/max*100}%"></i></div><b>${q} un.</b></div>`).join("")||'<div class="empty">Sem vendas ainda.</div>'}
+  <h3>Vendas por categoria</h3>
+  ${Object.entries(porCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="chartrow"><span>${esc(c)}</span><div class="bar"><i style="width:${v/Math.max(...Object.values(porCat))*100}%"></i></div><b>${BRL(v)}</b></div>`).join("")}
+  <div class="row" style="margin-top:14px"><button class="btn sec" onclick="exportCSV()">⬇ Exportar pedidos CSV</button>
+  <button class="btn sec" onclick="if(confirm('Restaurar dados de exemplo?')){S=seed();save();renderAll();toast('Dados restaurados')}">↺ Restaurar exemplo</button></div></div>
+ <div class="card"><h2>🍽️ Cardápio (${S.menu.length} itens)</h2>
+  <div class="scroll"><table><tr><th>Item</th><th>Categoria</th><th>Preço</th><th>Tempo</th><th>Status</th><th></th></tr>
+  ${S.menu.map(i=>`<tr><td>${i.emoji} <b>${esc(i.name)}</b></td><td>${esc(i.cat)}</td><td>${BRL(i.price)}</td><td>${i.time} min</td>
+   <td><span class="tag ${i.available?"ok":"off"}">${i.available?"Disponível":"Esgotado"}</span></td>
+   <td style="white-space:nowrap"><button class="btn sec sm" onclick="editItem('${i.id}')">Editar</button>
+   <button class="btn sec sm" onclick="toggleItem('${i.id}')">${i.available?"Esgotar":"Voltar"}</button>
+   <button class="btn sec sm" onclick="delItem('${i.id}')">✕</button></td></tr>`).join("")}
+  </table></div>
+  <button class="btn" style="margin-top:14px" onclick="editItem()">+ Novo item do cardápio</button></div>
+ <div class="card"><h2>🧾 Pedidos do dia</h2><div class="scroll"><table>
+  <tr><th>#</th><th>Mesa</th><th>Cliente</th><th>Hora</th><th>Itens</th><th>Total</th><th>Status</th></tr>
+  ${S.orders.slice().reverse().map(o=>`<tr><td>${o.num}</td><td>${o.mesa}</td><td>${esc(o.nome)}</td><td>${hora(o.created)}</td>
+  <td>${o.items.reduce((a,i)=>a+i.qty,0)}</td><td>${BRL(orderTotal(o))}</td><td><span class="st ${o.status}">${ST[o.status]}</span></td></tr>`).join("")}
+  </table></div></div>`;
+}
+function toggleItem(id){const i=S.menu.find(x=>x.id===id);i.available=!i.available;save();renderAll();toast(i.name+(i.available?" disponível ✔":" marcado como esgotado"))}
+function delItem(id){const i=S.menu.find(x=>x.id===id);if(confirm("Excluir "+i.name+" do cardápio?")){S.menu=S.menu.filter(x=>x.id!==id);save();renderAll();toast("Item excluído")}}
+function editItem(id){
+ const i=id?S.menu.find(x=>x.id===id):{name:"",cat:"Pratos principais",price:"",emoji:"🍽️",desc:"",time:15,available:true};
+ openModal(`<h2>${id?"Editar item":"Novo item"}</h2>
+ <div class="row"><div class="f" style="flex:0 0 90px"><label>Emoji</label><input id="e-emoji" value="${esc(i.emoji)}"></div>
+ <div class="f"><label>Nome</label><input id="e-name" value="${esc(i.name)}" placeholder="Nome do prato"></div></div>
+ <div class="row" style="margin-top:10px">
+ <div class="f"><label>Categoria</label><input id="e-cat" value="${esc(i.cat)}" list="catlist"><datalist id="catlist">${cats().slice(1).map(c=>`<option>${esc(c)}</option>`).join("")}</datalist></div>
+ <div class="f"><label>Preço (R$)</label><input id="e-price" type="number" step="0.01" min="0" value="${i.price}"></div>
+ <div class="f"><label>Tempo (min)</label><input id="e-time" type="number" min="1" value="${i.time}"></div></div>
+ <label style="margin-top:10px">Descrição</label><textarea id="e-desc" rows="2">${esc(i.desc)}</textarea>
+ <button class="btn" style="width:100%;margin-top:14px" onclick="saveItem('${id||""}')">Salvar item</button>
+ <button class="btn sec" style="width:100%;margin-top:8px" onclick="closeModal()">Cancelar</button>`);
+}
+function saveItem(id){
+ const name=$("#e-name").value.trim(),price=parseFloat($("#e-price").value);
+ if(!name||!(price>0))return toast("⚠️ Informe nome e preço válido");
+ const data={name,cat:$("#e-cat").value.trim()||"Outros",price,emoji:$("#e-emoji").value.trim()||"🍽️",
+  desc:$("#e-desc").value.trim(),time:Math.max(1,+$("#e-time").value||15)};
+ if(id)Object.assign(S.menu.find(x=>x.id===id),data);
+ else S.menu.push({id:uid(),available:true,...data});
+ save();closeModal();renderAll();toast("✔ "+name+" salvo no cardápio");
+}
+function exportCSV(){
+ const rows=[["Pedido","Mesa","Cliente","Hora","Itens","Total","Status","Pagamento"]];
+ S.orders.forEach(o=>rows.push([o.num,o.mesa,o.nome,hora(o.created),
+  o.items.map(i=>i.qty+"x "+i.name).join("; "),orderTotal(o).toFixed(2).replace(".",","),ST[o.status],o.pay||""]));
+ const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="pedidos-restaurante.csv";a.click();toast("CSV exportado ⬇");
+}
+/* ===== NAVEGAÇÃO ===== */
+function renderAll(){renderCliente();renderCozinha();renderSalao();renderAdmin()}
+$$("nav button").forEach(b=>b.onclick=()=>{
+ ui.view=b.dataset.view;
+ $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+ui.view));
+ window.scrollTo({top:0});
+});
+save();renderAll();
+setInterval(()=>{if(ui.view==="cozinha")renderCozinha()},60000);
+</script></body></html>
