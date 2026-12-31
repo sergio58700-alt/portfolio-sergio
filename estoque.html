@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestão de Estoque — ERP para Pequenos Negócios</title>
+<title>EstoquePro · Gestão de Estoque — SM Sérgio Murilo | Sistemas &amp; Automação</title>
+<meta name="author" content="Sérgio Murilo">
+<meta name="theme-color" content="#0f2a4a">
 <meta name="description" content="Sistema demonstrativo de gestão de estoque: produtos, movimentações, fornecedores, pedidos de compra, reposição inteligente e relatórios.">
 <style>
 :root{--navy:#0f2a4a;--navy2:#163a63;--teal:#0e9a8b;--teal-d:#0b7a6e;--orange:#f2762e;--bg:#eef3f7;--card:#fff;--ink:#17283b;--muted:#687b8e;--line:#dbe5ee;--red:#d64545;--amber:#d97706;--green:#12805c;--radius:14px;--shadow:0 4px 18px rgba(15,42,74,.08)}
@@ -134,15 +136,56 @@ canvas.chart{width:100%;height:280px;display:block}
  .toolbar select,.toolbar input{flex:1;min-width:140px}
 }
 @media(max-width:520px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:19px}.kpi{padding:13px}}
+
+/* ===== SM Sérgio Murilo — faixa, marca, insights, impressão ===== */
+body{padding-top:32px}
+.sm-demo{position:fixed;top:0;left:0;right:0;height:32px;z-index:300;background:linear-gradient(90deg,#0b2239,#0f2a44 55%,#0b7c6f);color:#cfe3f2;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;padding:0 12px;white-space:nowrap;overflow:hidden}
+.sm-demo b{color:#fff;letter-spacing:.04em;text-transform:uppercase;font-size:11px;background:rgba(249,115,22,.92);border-radius:999px;padding:2px 9px}
+.sm-demo .sm-name{color:#fff;font-weight:700}
+.sm-demo .sm-sep{opacity:.45}
+.sidebar{top:32px}
+.topbar{top:32px}
+.brand .mark{font-size:15px!important;letter-spacing:.02em;background:linear-gradient(135deg,#f97316,#0e9a8b)!important;color:#fff;font-weight:800}
+.sm-brand-sub{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#9db8d2;line-height:1.5}
+.sm-brand-sub b{color:#fff;font-size:12.5px}
+.sm-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.sm-actions button{background:rgba(255,255,255,.09);color:#e6eef7;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:8px 4px;font-weight:600;font-size:11.5px;cursor:pointer}
+.sm-actions button:hover{background:rgba(255,255,255,.18);color:#fff}
+.sm-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.sm-insight{background:var(--card,#fff);border:1px solid var(--border,var(--line,#e2e8f0));border-left:4px solid #0e9a8b;border-radius:14px;box-shadow:0 4px 18px rgba(15,42,68,.07);padding:16px 18px}
+.sm-insight.warn{border-left-color:#f97316}.sm-insight.bad{border-left-color:#dc2626}
+.sm-insight small{display:block;color:var(--muted,#64748b);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.sm-insight b{display:block;font-size:21px;color:#0f2a44;line-height:1.2;font-variant-numeric:tabular-nums}
+.sm-insight span{display:block;color:var(--muted,#64748b);font-size:12.5px;margin-top:4px}
+.sm-insights-title{margin:22px 0 0;font-size:16px;color:#0f2a44}
+.sm-insights-title+p{margin:2px 0 0;color:var(--muted,#64748b);font-size:12.5px}
+td,th,.kpi b{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid rgba(14,154,139,.45);outline-offset:2px;border-radius:6px}
+::selection{background:#99e5da}
+@media(max-width:1020px){.sm-insights{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){.sidebar{top:32px;height:calc(100vh - 32px)}}
+@media(max-width:640px){.sm-insights{grid-template-columns:1fr}.sm-demo{font-size:11px;gap:6px}.sm-demo .sm-hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{padding-top:0;background:#fff}
+  .sm-demo,.sidebar,.topbar,.overlay,.scrim,.modal-back,.modal-bg,#toast,#toasts,footer,.btn,.sm-actions{display:none!important}
+  .main{margin-left:0!important}
+  .content{padding:0;max-width:none}
+  .view{display:none!important}.view.active{display:block!important}
+  .panel,.card,.kpi,.sm-insight{box-shadow:none!important;break-inside:avoid}
+  @page{margin:14mm}
+}
 </style>
 </head>
 <body>
+<div class="sm-demo" role="note"><b>Demonstração</b><span class="sm-name">SM · Sérgio Murilo</span><span class="sm-sep">|</span><span>Sistemas &amp; Automação</span><span class="sm-sep sm-hide">|</span><span class="sm-hide">Dados fictícios — alterações ficam neste navegador</span></div>
 <div class="app">
   <div class="scrim" id="scrim"></div>
   <aside class="sidebar" id="sidebar" aria-label="Menu principal">
     <div class="brand">
-      <div class="logo"><span class="mark">▦</span> EstoquePro</div>
+      <div class="logo"><span class="mark" aria-hidden="true">SM</span> EstoquePro</div>
       <small>Gestão de estoque para pequenos negócios</small>
+      <div class="sm-brand-sub"><b>Sérgio Murilo</b><br>Sistemas &amp; Automação</div>
     </div>
     <nav class="nav" id="nav">
       <button data-view="dashboard" class="active">◈ Dashboard</button>
@@ -153,7 +196,7 @@ canvas.chart{width:100%;height:280px;display:block}
       <button data-view="reposicao">↻ Reposição inteligente <span class="count" id="navReposicao" hidden>0</span></button>
       <button data-view="relatorios">▥ Relatórios</button>
     </nav>
-    <div class="side-foot">Dados salvos neste navegador (localStorage).<br>Sem servidor, sem cadastro.</div>
+    <div class="side-foot">Dados salvos neste navegador (localStorage).<br>Sem servidor, sem cadastro.<div class="sm-actions"><button type="button" id="smBackup" title="Baixar backup dos dados em JSON">⭳ Backup</button><button type="button" id="smImportBtn" title="Importar backup JSON">⭱ Importar</button><button type="button" id="smPrint" title="Imprimir / salvar em PDF a tela atual">⎙ Imprimir</button></div><input type="file" id="smImportFile" accept="application/json,.json" hidden aria-label="Arquivo de backup JSON"></div>
   </aside>
 
   <div class="main">
@@ -183,6 +226,8 @@ canvas.chart{width:100%;height:280px;display:block}
           <h2>Movimentações recentes</h2><p class="sub">Últimas entradas, saídas e ajustes registrados</p>
           <div class="tablewrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th class="num">Qtd.</th><th>Motivo</th></tr></thead><tbody id="dashMovs"></tbody></table></div>
         </div>
+        <h3 class="sm-insights-title">Leitura rápida do estoque</h3><p>Indicadores calculados dos produtos e movimentações — atualizam a cada alteração. Atalhos: <b>N</b> novo produto · <b>/</b> buscar.</p>
+        <div class="sm-insights" id="smInsights"></div>
       </section>
 
       <!-- PRODUTOS -->
@@ -275,6 +320,7 @@ canvas.chart{width:100%;height:280px;display:block}
         <div class="toolbar">
           <button class="btn navy" id="btnCsvProdutos">⬇ Exportar produtos (CSV)</button>
           <button class="btn navy" id="btnCsvMovs">⬇ Exportar movimentações (CSV)</button>
+          <button class="btn ghost" id="smCsvReposicao">⬇ Lista de reposição (CSV)</button>
           <span class="muted">Abre no Excel / Google Planilhas.</span>
         </div>
         <div class="grid2eq">
@@ -292,7 +338,7 @@ canvas.chart{width:100%;height:280px;display:block}
         </div>
       </section>
     </div>
-    <footer>Projeto demonstrativo — dados fictícios. Feito como peça de portfólio; nenhum dado real de empresa ou cliente.</footer>
+    <footer>Demonstração SM · Sérgio Murilo — Sistemas &amp; Automação. Dados fictícios; nenhum dado real de empresa ou cliente.</footer>
   </div>
 </div>
 
@@ -875,5 +921,137 @@ document.addEventListener('click',e=>{
 });
 renderTudo();
 </script>
+
+<script>
+/* ===== SM Sérgio Murilo — backup/importação, impressão e atalhos ===== */
+(function(){
+  var APP = "estoquepro", KEYS = ["produtos","fornecedores","movimentacoes","pedidos"];
+  function baixar(nome, conteudo, tipo){
+    var url = URL.createObjectURL(new Blob([conteudo], {type: tipo}));
+    var a = document.createElement("a"); a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  window.__smBaixar = baixar;
+  var btnB = document.getElementById("smBackup");
+  if (btnB) btnB.addEventListener("click", function(){
+    var pacote = { app: APP, marca: "SM Sérgio Murilo — Sistemas & Automação", versao: 1,
+                   exportadoEm: new Date().toISOString(), dados: db };
+    baixar(APP + "-backup-" + new Date().toISOString().slice(0,10) + ".json",
+           JSON.stringify(pacote, null, 2), "application/json;charset=utf-8");
+    (function(m){toast(m)})("Backup JSON exportado. Guarde o arquivo para restaurar depois.");
+  });
+  var btnI = document.getElementById("smImportBtn"), fileI = document.getElementById("smImportFile");
+  if (btnI && fileI){
+    btnI.addEventListener("click", function(){ fileI.click(); });
+    fileI.addEventListener("change", function(){
+      var f = fileI.files && fileI.files[0]; fileI.value = "";
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024){ (function(m){toast(m,'warn')})("Arquivo muito grande (máx. 5 MB)."); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var dados;
+        try {
+          var parsed = JSON.parse(String(reader.result));
+          dados = (parsed && parsed.dados) ? parsed.dados : parsed;
+        } catch(e){ (function(m){toast(m,'warn')})("Arquivo inválido: não é um JSON válido."); return; }
+        var ok = dados && KEYS.every(function(k){ return Array.isArray(dados[k]); });
+        if (!ok){ (function(m){toast(m,'warn')})("Backup incompatível: faltam as listas " + KEYS.join(", ") + "."); return; }
+        confirmar("Importar backup?",
+          "Os dados atuais desta demonstração serão substituídos pelos dados do arquivo \"" + f.name + "\".",
+          "Importar e substituir", function(){
+            db = dados; salvar(); renderTudo(); if (window.__smRefresh) window.__smRefresh(true);
+            (function(m){toast(m)})("Backup importado com sucesso.");
+          });
+      };
+      reader.onerror = function(){ (function(m){toast(m,'warn')})("Não foi possível ler o arquivo."); };
+      reader.readAsText(f);
+    });
+  }
+  var btnP = document.getElementById("smPrint");
+  if (btnP) btnP.addEventListener("click", function(){ window.print(); });
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "select" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "n" || e.key === "N"){ if (window.__smNovo) window.__smNovo(); }
+    if (e.key === "/"){ e.preventDefault(); if (window.__smBusca) window.__smBusca(); }
+  });
+})();
+</script>
+
+<script>
+/* ===== SM — leitura rápida do estoque + CSV da reposição ===== */
+(function(){
+  function card(cls, rotulo, valor, detalhe){
+    return '<div class="sm-insight ' + cls + '"><small>' + rotulo + '</small><b>' + valor + '</b><span>' + detalhe + '</span></div>';
+  }
+  function renderInsights(){
+    var box = document.getElementById("smInsights"); if (!box) return;
+    var hoje = new Date(); hoje.setHours(0,0,0,0);
+    var corte = new Date(hoje.getTime() - 29 * 86400000).toISOString().slice(0,10);
+    var saidas30 = db.movimentacoes.filter(function(m){ return m.tipo === "saida" && m.data >= corte; });
+    var qtdSaidas = saidas30.reduce(function(s,m){ return s + Number(m.quantidade || 0); }, 0);
+    var unidades = db.produtos.reduce(function(s,p){ return s + Number(p.estoque || 0); }, 0);
+    var cobertura = qtdSaidas > 0 ? Math.round(unidades / (qtdSaidas / 30)) : null;
+    var custo = db.produtos.reduce(function(s,p){ return s + p.estoque * p.custo; }, 0);
+    var venda = db.produtos.reduce(function(s,p){ return s + p.estoque * p.preco; }, 0);
+    var margemPond = venda > 0 ? (venda - custo) / venda * 100 : 0;
+    var reposicao = emReposicao();
+    var custoReposicao = reposicao.reduce(function(s,p){ return s + sugestao(p) * p.custo; }, 0);
+    var abertos = db.pedidos.filter(function(p){ return p.status !== "recebido"; });
+    var valorAbertos = abertos.reduce(function(s,ped){
+      return s + ped.itens.reduce(function(x,i){ return x + i.quantidade * i.custo; }, 0);
+    }, 0);
+    var semGiro = db.produtos.filter(function(p){
+      return p.estoque > 0 && !saidas30.some(function(m){ return m.produtoId === p.id; });
+    });
+    var parado = semGiro.reduce(function(s,p){ return s + p.estoque * p.custo; }, 0);
+    box.innerHTML =
+      card(cobertura !== null && cobertura < 15 ? "warn" : "", "Cobertura estimada",
+           cobertura === null ? "—" : cobertura + " dias",
+           qtdSaidas + " unidades vendidas/saídas nos últimos 30 dias") +
+      card(margemPond >= 30 ? "" : "warn", "Margem sobre o estoque",
+           margemPond.toFixed(1).replace(".", ",") + "%",
+           fmt(venda - custo) + " de lucro potencial sobre " + fmt(custo) + " em custo") +
+      card(reposicao.length ? "warn" : "", "Investimento em reposição", fmt(custoReposicao),
+           reposicao.length + " item(ns) no mínimo ou abaixo, na quantidade sugerida") +
+      card("", "Pedidos em aberto", abertos.length + (abertos.length === 1 ? " pedido" : " pedidos"),
+           fmt(valorAbertos) + " aguardando envio/recebimento") +
+      card(semGiro.length ? "warn" : "", "Capital sem giro (30 dias)", fmt(parado),
+           semGiro.length + " produto(s) com estoque e nenhuma saída no período") +
+      card("", "Ticket médio de saída",
+           saidas30.length ? fmt(saidas30.reduce(function(s,m){
+             var p = produto(m.produtoId); return s + (p ? m.quantidade * p.preco : 0);
+           }, 0) / saidas30.length) : "—",
+           saidas30.length + " saída(s) registrada(s) nos últimos 30 dias");
+  }
+  var ultimo = "";
+  window.__smRefresh = function(force){
+    var atual = ""; try { atual = localStorage.getItem(KEY) || ""; } catch(e){}
+    if (force || atual !== ultimo){ ultimo = atual; renderInsights(); }
+  };
+  renderInsights(); window.__smRefresh(true);
+  setInterval(window.__smRefresh, 900);
+  window.__smNovo = function(){ abrirProduto(); };
+  window.__smBusca = function(){ irPara("produtos"); var b = document.getElementById("buscaProduto"); if (b) b.focus(); };
+  var btn = document.getElementById("smCsvReposicao");
+  if (btn) btn.addEventListener("click", function(){
+    var itens = emReposicao();
+    if (!itens.length){ toast("Nenhum item em reposição para exportar.", "warn"); return; }
+    var cab = ["Produto","SKU","Categoria","Fornecedor","Estoque atual","Estoque mínimo","Sugestão de compra","Custo unitário (R$)","Custo estimado (R$)","Status"];
+    var csv = "\uFEFF" + [cab].concat(itens.map(function(p){
+      return [p.nome, p.sku, p.categoria, nomeFornecedor(p.fornecedorId), p.estoque, p.minimo,
+              sugestao(p), Number(p.custo).toFixed(2).replace(".", ","),
+              (sugestao(p) * p.custo).toFixed(2).replace(".", ","),
+              statusDe(p) === "zerado" ? "Zerado" : "Baixo"];
+    })).map(function(linha){
+      return linha.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\r\n");
+    window.__smBaixar("reposicao-estoquepro.csv", csv, "text/csv;charset=utf-8");
+    toast("Lista de reposição exportada com " + itens.length + " item(ns).");
+  });
+})();
+</script>
+
 </body>
 </html>

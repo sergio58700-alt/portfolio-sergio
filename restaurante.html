@@ -75,22 +75,75 @@ th{color:var(--mut);font-size:12px;text-transform:uppercase}
 .timeline div:before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#e7ddd0}
 .timeline div.done{color:var(--ok)}.timeline div.done:before{background:var(--ok)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
-</style></head><body>
-<header><h1>🍽️ Sabor &amp; Brasa</h1><p>Cardápio digital — peça direto da sua mesa, sem esperar o garçom.</p>
+</style><style>
+.demo-strip{background:linear-gradient(90deg,#221610,#7c2d12 55%,#e8590c);color:#ffe8d6;text-align:center;padding:8px 14px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demo-strip .sm{background:#fff;color:#c2410c;font-weight:900;border-radius:8px;padding:2px 9px;letter-spacing:.06em}
+.demo-strip b{color:#fff}
+.sm-logo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#e8590c,#c2410c);color:#fff;font-weight:900;font-size:18px;letter-spacing:.04em;box-shadow:0 8px 20px #0006;vertical-align:middle;margin-right:12px}
+.g-sub{color:var(--mut);font-size:14px;margin:-6px 0 14px}
+.g-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.g-tools .grow{flex:1 1 220px}
+.g-tools select{width:auto;flex:0 1 200px}
+.g-grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.g-grid2b{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.g-grid2,.g-grid2b{grid-template-columns:1fr}}
+canvas.g-chart{width:100%;height:240px;display:block}
+canvas.g-chart.sm{height:210px}
+.g-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.g-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+.pill.bad{background:#fee2e2;color:#991b1b}.pill.info{background:#dbeafe;color:#1e40af}
+.pill.mut{background:#e5e7eb;color:#374151}.pill.acc{background:#ffedd5;color:#9a3412}
+.g-alert{display:flex;gap:12px;align-items:flex-start;border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:13px 15px;margin-bottom:16px;font-size:14px;flex-wrap:wrap}
+.g-alert.red{border-color:#fecaca;background:#fef2f2}
+.g-alert button{margin-left:auto}
+.stockbar{height:8px;background:#f1e6d8;border-radius:99px;overflow:hidden;min-width:90px;margin-top:5px}
+.stockbar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.stockbar i.low{background:var(--warn)}.stockbar i.crit{background:var(--bad)}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;white-space:nowrap}
+.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.iconbtn:hover{border-color:var(--acc);background:#fff3e6}
+.iconbtn.del:hover{border-color:#fca5a5;background:#fee2e2}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.ferr{display:none;background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;margin-bottom:12px}
+.ferr.on{display:block}
+input.inv,select.inv{border-color:var(--bad)!important;outline:2px solid #fecaca}
+.supgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sup{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf9}
+.sup b{font-size:15px}.sup small{color:var(--mut);display:block;margin-top:2px;line-height:1.5}
+.mov{list-style:none;font-size:13.5px}
+.mov li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:baseline;flex-wrap:wrap}
+.mov .when{color:var(--mut);font-size:12px;font-weight:700;white-space:nowrap}
+.mov .q{margin-left:auto;font-weight:900;white-space:nowrap}
+.mov .q.in{color:var(--ok)}.mov .q.out{color:var(--bad)}
+.rank{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.rank .r{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center}
+.rank .n{width:26px;height:26px;border-radius:8px;background:#fff3e6;color:var(--acc2);font-weight:900;display:grid;place-items:center;font-size:13px}
+.rank small{color:var(--mut);display:block;font-size:12px}
+@media print{nav,.demo-strip,.g-tools,.rowbtns,.iconbtn{display:none!important}body{background:#fff}}
+</style>
+</head><body>
+<div class="demo-strip"><span class="sm">SM</span> Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação · dados fictícios, nada aqui é de um restaurante real</div>
+<header><h1><span class="sm-logo">SM</span>🍽️ Sabor &amp; Brasa</h1><p>Cardápio digital — peça direto da sua mesa, sem esperar o garçom.</p>
 <span class="badge">● Aberto agora · cozinha até 23h · projeto demonstrativo</span></header>
 <nav>
 <button data-view="cliente" class="on">📱 Cliente</button>
 <button data-view="cozinha">👨‍🍳 Cozinha</button>
 <button data-view="salao">🧑‍🍽️ Garçom / Salão</button>
 <button data-view="admin">📊 Admin</button>
+<button data-view="gestao">📦 Estoque &amp; Reservas</button>
 </nav>
 <main>
 <section id="view-cliente" class="view on"></section>
 <section id="view-cozinha" class="view"></section>
 <section id="view-salao" class="view"></section>
 <section id="view-admin" class="view"></section>
+<section id="view-gestao" class="view"></section>
 </main>
-<footer>Sistema demonstrativo de portfólio — dados fictícios salvos no seu navegador.</footer>
+<footer>SM · Sistema demonstrativo de portfólio de Sérgio Murilo — dados fictícios salvos no seu navegador.</footer>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
 <script>
@@ -411,4 +464,463 @@ $$("nav button").forEach(b=>b.onclick=()=>{
 });
 save();renderAll();
 setInterval(()=>{if(ui.view==="cozinha")renderCozinha()},60000);
-</script></body></html>
+</script><script>
+"use strict";
+/* ===== GESTÃO: estoque, reservas, fornecedores e relatórios (SM) ===== */
+const GKEY="restaurante_gestao_v1";
+const hojeISO=()=>new Date().toISOString().slice(0,10);
+const diaOff=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fmtD=iso=>iso?iso.split("-").reverse().join("/"):"—";
+function gSeed(){
+ const I=(nome,cat,un,qtd,min,custo,forn,validade)=>({id:uid(),nome,cat,un,qtd,min,custo,forn,validade});
+ const estoque=[
+  I("Filé mignon","Carnes","kg",18.5,10,68.9,"Frigorífico Boi Bom",diaOff(4)),
+  I("Peito de frango","Carnes","kg",24,12,19.8,"Frigorífico Boi Bom",diaOff(3)),
+  I("Blend para burger 180g","Carnes","un",86,40,9.4,"Frigorífico Boi Bom",diaOff(5)),
+  I("Salmão fresco","Carnes","kg",6.2,5,94.5,"Pescados Litoral",diaOff(2)),
+  I("Bacon fatiado","Carnes","kg",4.1,4,42.3,"Frigorífico Boi Bom",diaOff(9)),
+  I("Queijo muçarela","Laticínios","kg",9.8,6,38.7,"Laticínios Serra Azul",diaOff(12)),
+  I("Queijo parmesão","Laticínios","kg",2.3,2,79.9,"Laticínios Serra Azul",diaOff(30)),
+  I("Burrata","Laticínios","un",14,12,11.5,"Laticínios Serra Azul",diaOff(3)),
+  I("Creme de leite fresco","Laticínios","L",7.5,5,16.2,"Laticínios Serra Azul",diaOff(6)),
+  I("Manteiga sem sal","Laticínios","kg",3.6,3,34.9,"Laticínios Serra Azul",diaOff(20)),
+  I("Tomate italiano","Hortifruti","kg",22,10,8.9,"Hortifruti Central",diaOff(4)),
+  I("Cebola","Hortifruti","kg",15,8,5.4,"Hortifruti Central",diaOff(10)),
+  I("Alface americana","Hortifruti","un",18,15,3.2,"Hortifruti Central",diaOff(2)),
+  I("Batata inglesa","Hortifruti","kg",40,20,6.1,"Hortifruti Central",diaOff(12)),
+  I("Mandioca descascada","Hortifruti","kg",12,8,7.8,"Hortifruti Central",diaOff(5)),
+  I("Cogumelos frescos mix","Hortifruti","kg",3.4,3,46.0,"Hortifruti Central",diaOff(3)),
+  I("Arroz arbóreo","Secos","kg",8,5,14.6,"Distribuidora Sabor & Cia",diaOff(90)),
+  I("Arroz branco tipo 1","Secos","kg",35,20,6.8,"Distribuidora Sabor & Cia",diaOff(120)),
+  I("Feijão preto","Secos","kg",18,10,9.2,"Distribuidora Sabor & Cia",diaOff(110)),
+  I("Farinha de trigo","Secos","kg",10,6,5.9,"Distribuidora Sabor & Cia",diaOff(80)),
+  I("Óleo de soja","Secos","L",16,10,7.4,"Distribuidora Sabor & Cia",diaOff(150)),
+  I("Azeite extravirgem","Secos","L",4.5,3,38.0,"Distribuidora Sabor & Cia",diaOff(200)),
+  I("Refrigerante lata 350ml","Bebidas","un",132,72,2.9,"Bebidas Vale Sul",diaOff(180)),
+  I("Suco natural congelado","Bebidas","un",48,36,4.6,"Bebidas Vale Sul",diaOff(60)),
+  I("Cerveja artesanal 500ml","Bebidas","un",57,48,11.8,"Bebidas Vale Sul",diaOff(90)),
+  I("Café em grãos","Bebidas","kg",2.8,2,58.0,"Bebidas Vale Sul",diaOff(70)),
+  I("Chocolate meio amargo","Sobremesas","kg",3.1,2,44.5,"Distribuidora Sabor & Cia",diaOff(95)),
+  I("Leite condensado","Sobremesas","un",22,12,6.3,"Laticínios Serra Azul",diaOff(140)),
+  I("Embalagem delivery G","Descartáveis","un",210,150,1.15,"Embalagens Práticas",diaOff(365)),
+  I("Guardanapo de papel","Descartáveis","pct",9,6,8.4,"Embalagens Práticas",diaOff(365))
+ ];
+ const R=(nome,fone,data,horaR,pessoas,mesa,status,obs)=>({id:uid(),nome,fone,data,hora:horaR,pessoas,mesa,status,obs:obs||""});
+ const reservas=[
+  R("Mariana Costa","(44) 99912-3456",hojeISO(),"19:30",4,5,"confirmada","Aniversário — trazer bolo"),
+  R("Família Ribeiro","(44) 99877-1204",hojeISO(),"20:00",6,8,"confirmada","Cadeira de bebê"),
+  R("Carlos Eduardo Mendes","(44) 99123-8871",hojeISO(),"12:15",2,2,"sentada",""),
+  R("Juliana Prado","(44) 98765-4321",hojeISO(),"21:00",3,0,"aguardando","Prefere área externa"),
+  R("Equipe Comercial Vetor","(44) 3622-4410",diaOff(1),"12:00",10,10,"confirmada","Almoço de empresa, nota fiscal"),
+  R("Ana Beatriz Lima","(44) 99988-7766",diaOff(1),"19:45",2,4,"aguardando",""),
+  R("Roberto & Célia Santos","(44) 98811-2233",diaOff(2),"20:30",4,7,"confirmada","Mesa perto da janela"),
+  R("Turma da Administração","(44) 99100-5566",diaOff(3),"19:00",12,11,"aguardando","Formatura — confirmar até a véspera"),
+  R("Pedro Henrique Alves","(44) 99754-9012",diaOff(-1),"20:00",2,3,"concluida",""),
+  R("Fernanda Rocha","(44) 99633-2187",diaOff(-1),"19:15",5,6,"faltou","Não avisou")
+ ];
+ const fornecedores=[
+  {nome:"Frigorífico Boi Bom",cat:"Carnes",contato:"(44) 3621-8800 · vendas@boibom.exemplo",prazo:"Entrega em 24h",min:"Pedido mínimo R$ 300"},
+  {nome:"Hortifruti Central",cat:"Hortifruti",contato:"(44) 3622-1177 · pedidos@horticentral.exemplo",prazo:"Entrega no mesmo dia até 10h",min:"Sem mínimo"},
+  {nome:"Laticínios Serra Azul",cat:"Laticínios",contato:"(44) 3641-5520 · comercial@serraazul.exemplo",prazo:"Entrega em 48h",min:"Pedido mínimo R$ 200"},
+  {nome:"Distribuidora Sabor & Cia",cat:"Secos e sobremesas",contato:"(44) 3623-9901 · vendas@saborecia.exemplo",prazo:"Entrega em 2 dias úteis",min:"Pedido mínimo R$ 250"},
+  {nome:"Bebidas Vale Sul",cat:"Bebidas",contato:"(44) 3624-3318 · pedidos@valesul.exemplo",prazo:"Entrega em 24h",min:"Pedido mínimo R$ 180"},
+  {nome:"Pescados Litoral",cat:"Peixes e frutos do mar",contato:"(44) 99940-2210 · contato@pescadoslitoral.exemplo",prazo:"Terças e sextas",min:"Pedido mínimo R$ 220"},
+  {nome:"Embalagens Práticas",cat:"Descartáveis",contato:"(44) 3625-7744 · loja@embpraticas.exemplo",prazo:"Entrega em 3 dias úteis",min:"Pedido mínimo R$ 120"}
+ ];
+ const movs=[
+  {id:uid(),item:"Filé mignon",tipo:"entrada",qtd:12,un:"kg",motivo:"Compra — Frigorífico Boi Bom",quando:Date.now()-26*3600e3},
+  {id:uid(),item:"Tomate italiano",tipo:"entrada",qtd:15,un:"kg",motivo:"Compra — Hortifruti Central",quando:Date.now()-9*3600e3},
+  {id:uid(),item:"Blend para burger 180g",tipo:"saida",qtd:34,un:"un",motivo:"Consumo da cozinha (turno noite)",quando:Date.now()-20*3600e3},
+  {id:uid(),item:"Refrigerante lata 350ml",tipo:"saida",qtd:58,un:"un",motivo:"Consumo do salão",quando:Date.now()-19*3600e3},
+  {id:uid(),item:"Salmão fresco",tipo:"saida",qtd:1.8,un:"kg",motivo:"Consumo da cozinha (almoço)",quando:Date.now()-4*3600e3},
+  {id:uid(),item:"Queijo muçarela",tipo:"ajuste",qtd:-0.6,un:"kg",motivo:"Inventário — quebra registrada",quando:Date.now()-2*3600e3}
+ ];
+ return {estoque,reservas,fornecedores,movs,compras:[]};
+}
+let G;try{G=JSON.parse(localStorage.getItem(GKEY))||gSeed()}catch(e){G=gSeed()}
+const gSave=()=>localStorage.setItem(GKEY,JSON.stringify(G));
+let gf={busca:"",cat:"Todas",status:"todos",rbusca:"",rstatus:"todas",rdata:""};
+const nivelEstoque=i=>i.qtd<=0?"zerado":i.qtd<i.min*0.6?"critico":i.qtd<i.min?"baixo":"ok";
+const NIVEL={ok:["ok","Em dia"],baixo:["warn","Abaixo do mínimo"],critico:["bad","Crítico"],zerado:["bad","Zerado"]};
+const RSTATUS={aguardando:["warn","Aguardando confirmação"],confirmada:["ok","Confirmada"],sentada:["info","Sentada / em atendimento"],concluida:["mut","Concluída"],faltou:["bad","Faltou"],cancelada:["mut","Cancelada"]};
+function gCSV(nome,rows){
+ const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("⬇ CSV exportado: "+nome);
+}
+function prepCanvas(cv,h){
+ const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600;
+ cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);
+ return {x,w,h};
+}
+function chartBarras(cv,labels,valores,cor,fmt){
+ if(!cv)return;const {x,w,h}=prepCanvas(cv,240);
+ const max=Math.max(...valores,1)*1.15,base=h-34,top=26,bw=Math.min(56,(w-30)/valores.length*0.58);
+ const step=(w-30)/valores.length;
+ x.strokeStyle="#eadfd2";x.fillStyle="#7a6a5c";x.font="11px system-ui";x.textAlign="right";
+ for(let g=0;g<=3;g++){const y=base-(base-top)*g/3;x.beginPath();x.moveTo(28,y);x.lineTo(w-4,y);x.stroke();
+  x.fillText(fmt(max*g/3),24,y+4)}
+ valores.forEach((v,i)=>{
+  const bh=(base-top)*v/max,cx=30+step*i+step/2;
+  x.fillStyle=cor;x.beginPath();x.roundRect(cx-bw/2,base-bh,bw,bh,[6,6,0,0]);x.fill();
+  x.fillStyle="#241a12";x.font="bold 11.5px system-ui";x.textAlign="center";
+  x.fillText(fmt(v),cx,base-bh-7);
+  x.fillStyle="#7a6a5c";x.font="11.5px system-ui";x.fillText(labels[i],cx,h-12);
+ });
+}
+function chartRosca(cv,partes){
+ if(!cv)return;const {x,w,h}=prepCanvas(cv,210);
+ const total=partes.reduce((a,p)=>a+p.v,0)||1,cx=w/2,cy=h/2,R=Math.min(w,h)/2-14,r=R*0.58;
+ let ang=-Math.PI/2;
+ partes.forEach(p=>{
+  const a2=ang+Math.PI*2*p.v/total;
+  x.fillStyle=p.cor;x.beginPath();x.arc(cx,cy,R,ang,a2);x.arc(cx,cy,r,a2,ang,true);x.closePath();x.fill();
+  ang=a2;
+ });
+ x.fillStyle="#241a12";x.textAlign="center";x.font="900 19px system-ui";
+ x.fillText(BRL(total).replace(",00",""),cx,cy+2);
+ x.fillStyle="#7a6a5c";x.font="11.5px system-ui";x.fillText("vendas por categoria",cx,cy+20);
+}
+function chartLinha(cv,labels,valores){
+ if(!cv)return;const {x,w,h}=prepCanvas(cv,210);
+ const max=Math.max(...valores)*1.2,min=Math.min(...valores)*0.7,base=h-30,top=24;
+ const px=i=>36+(w-56)*i/(valores.length-1),py=v=>base-(base-top)*(v-min)/(max-min||1);
+ x.strokeStyle="#eadfd2";for(let g=0;g<=3;g++){const y=base-(base-top)*g/3;
+  x.beginPath();x.moveTo(32,y);x.lineTo(w-8,y);x.stroke()}
+ x.beginPath();valores.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+ x.lineTo(px(valores.length-1),base);x.lineTo(px(0),base);x.closePath();
+ x.fillStyle="#e8590c22";x.fill();
+ x.beginPath();valores.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+ x.strokeStyle="#e8590c";x.lineWidth=3;x.lineJoin="round";x.stroke();
+ valores.forEach((v,i)=>{
+  x.fillStyle="#fff";x.strokeStyle="#c2410c";x.lineWidth=2.5;
+  x.beginPath();x.arc(px(i),py(v),4.5,0,7);x.fill();x.stroke();
+  x.fillStyle="#241a12";x.font="bold 11px system-ui";x.textAlign="center";
+  x.fillText(BRL(v).replace(",00",""),px(i),py(v)-11);
+  x.fillStyle="#7a6a5c";x.font="11.5px system-ui";x.fillText(labels[i],px(i),h-10);
+ });
+}
+function vendasPorCategoria(){
+ const cores=["#e8590c","#15803d","#d97706","#2563eb","#9333ea","#db2777","#0d9488"];
+ const mapa={};
+ S.orders.filter(o=>o.status!=="cancelado").forEach(o=>o.items.forEach(i=>{
+  const mi=S.menu.find(m=>m.name===i.name),cat=mi?mi.cat:"Outros";
+  mapa[cat]=(mapa[cat]||0)+i.qty*i.price;
+ }));
+ return Object.entries(mapa).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>({n,v,cor:cores[i%cores.length]}));
+}
+function renderGestao(){
+ const el=$("#view-gestao");if(!el)return;
+ const valid=S.orders.filter(o=>o.status!=="cancelado");
+ const fat=valid.reduce((a,o)=>a+orderTotal(o)*1.1,0);
+ const ticket=valid.length?fat/valid.length:0;
+ const mesasOcup=new Set(openOrders().map(o=>o.mesa)).size;
+ const baixos=G.estoque.filter(i=>nivelEstoque(i)!=="ok");
+ const valorEstoque=G.estoque.reduce((a,i)=>a+i.qtd*i.custo,0);
+ const reservasHoje=G.reservas.filter(r=>r.data===hojeISO()&&!["cancelada","faltou","concluida"].includes(r.status));
+ const pessoasHoje=reservasHoje.reduce((a,r)=>a+r.pessoas,0);
+ const vencendo=G.estoque.filter(i=>i.validade&&i.validade<=diaOff(3)&&i.qtd>0);
+ const catsEst=["Todas",...new Set(G.estoque.map(i=>i.cat))];
+ const estFiltrado=G.estoque.filter(i=>
+  (gf.cat==="Todas"||i.cat===gf.cat)&&
+  (gf.status==="todos"||nivelEstoque(i)===gf.status||(gf.status==="alerta"&&nivelEstoque(i)!=="ok"))&&
+  (i.nome+" "+i.forn).toLowerCase().includes(gf.busca.toLowerCase()));
+ const resFiltradas=G.reservas.filter(r=>
+  (gf.rstatus==="todas"||r.status===gf.rstatus)&&
+  (!gf.rdata||r.data===gf.rdata)&&
+  (r.nome+" "+r.fone).toLowerCase().includes(gf.rbusca.toLowerCase()))
+  .sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ const topItens={};
+ valid.forEach(o=>o.items.forEach(i=>{topItens[i.name]=topItens[i.name]||{q:0,v:0};
+  topItens[i.name].q+=i.qty;topItens[i.name].v+=i.qty*i.price}));
+ const ranking=Object.entries(topItens).sort((a,b)=>b[1].v-a[1].v).slice(0,6);
+ const partes=vendasPorCategoria();
+ el.innerHTML=`
+ <div class="kpis">
+  <div class="kpi"><small>Faturamento (pedidos)</small><b>${BRL(fat)}</b><span>${valid.length} pedidos · c/ taxa de serviço</span></div>
+  <div class="kpi"><small>Ticket médio</small><b>${BRL(ticket)}</b><span>por pedido lançado</span></div>
+  <div class="kpi"><small>Mesas ocupadas</small><b>${mesasOcup}/${S.tables}</b><span>${Math.round(mesasOcup/S.tables*100)}% do salão agora</span></div>
+  <div class="kpi"><small>Reservas de hoje</small><b>${reservasHoje.length}</b><span>${pessoasHoje} pessoas esperadas</span></div>
+  <div class="kpi"><small>Valor em estoque</small><b>${BRL(valorEstoque)}</b><span>${G.estoque.length} insumos cadastrados</span></div>
+  <div class="kpi"><small>Alertas de estoque</small><b style="color:${baixos.length?"var(--bad)":"var(--ok)"}">${baixos.length}</b><span>${vencendo.length} vencem em até 3 dias</span></div>
+ </div>
+ ${baixos.length?`<div class="g-alert red"><span>⚠️</span><div><b>${baixos.length} insumo(s) abaixo do mínimo:</b>
+  ${baixos.slice(0,5).map(i=>esc(i.nome)+" ("+i.qtd+" "+esc(i.un)+")").join(", ")}${baixos.length>5?"…":""}</div>
+  <button class="btn sm" onclick="pedidoCompra()">🧾 Gerar pedido de compra</button></div>`:""}
+ <div class="g-grid2">
+  <div class="card"><h2>📈 Vendas por horário (hoje)</h2>
+   <p class="g-sub">Movimento do salão e do delivery por faixa de hora — pico do jantar entre 19h e 21h.</p>
+   <canvas class="g-chart" id="g-chart-horas"></canvas></div>
+  <div class="card"><h2>🍽️ Vendas por categoria</h2>
+   <p class="g-sub">Calculado dos pedidos reais lançados nas abas Cliente/Cozinha.</p>
+   <canvas class="g-chart sm" id="g-chart-cat"></canvas>
+   <div class="g-legend">${partes.map(p=>`<span><i style="background:${p.cor}"></i>${esc(p.n)} · <b>${BRL(p.v)}</b></span>`).join("")}</div></div>
+ </div>
+ <div class="g-grid2b">
+  <div class="card"><h2>📅 Faturamento da semana</h2>
+   <p class="g-sub">Últimos 7 dias (demonstração) — sábado é o dia mais forte da casa.</p>
+   <canvas class="g-chart sm" id="g-chart-semana"></canvas></div>
+  <div class="card"><h2>🏆 Ranking do cardápio</h2>
+   <p class="g-sub">Itens que mais faturam nos pedidos lançados.</p>
+   <div class="rank">${ranking.length?ranking.map(([n,d],i)=>`
+    <div class="r"><span class="n">${i+1}</span><div>${esc(n)}<small>${d.q} un. vendidas</small></div><b>${BRL(d.v)}</b></div>`).join("")
+    :'<div class="empty">Nenhum pedido lançado ainda.</div>'}</div>
+   <div class="row" style="margin-top:14px">
+    <button class="btn sec sm" onclick="relatorioCSV()">⬇ Relatório de vendas CSV</button>
+    <button class="btn sec sm" onclick="window.print()">🖨️ Imprimir relatório</button></div></div>
+ </div>
+ <div class="card"><h2>📦 Estoque de insumos</h2>
+  <p class="g-sub">Controle de entrada, saída e validade. Item abaixo do mínimo entra no pedido de compra.</p>
+  <div class="g-tools">
+   <input class="grow" type="search" placeholder="🔎 Buscar insumo ou fornecedor…" value="${esc(gf.busca)}"
+    oninput="gf.busca=this.value;renderGestao();const i=document.querySelector('#view-gestao .g-tools input');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+   <select onchange="gf.cat=this.value;renderGestao()">${catsEst.map(c=>`<option ${gf.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+   <select onchange="gf.status=this.value;renderGestao()">
+    <option value="todos" ${gf.status==="todos"?"selected":""}>Todos os níveis</option>
+    <option value="alerta" ${gf.status==="alerta"?"selected":""}>Só alertas</option>
+    <option value="ok" ${gf.status==="ok"?"selected":""}>Em dia</option>
+    <option value="baixo" ${gf.status==="baixo"?"selected":""}>Abaixo do mínimo</option>
+    <option value="critico" ${gf.status==="critico"?"selected":""}>Crítico</option>
+   </select>
+   <button class="btn sm" onclick="formInsumo()">+ Novo insumo</button>
+   <button class="btn sec sm" onclick="estoqueCSV()">⬇ CSV</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Insumo</th><th>Estoque</th><th>Mínimo</th><th>Custo unit.</th><th>Validade</th><th>Fornecedor</th><th>Nível</th><th></th></tr></thead>
+  <tbody>${estFiltrado.map(i=>{const n=nivelEstoque(i),pct=Math.min(100,i.min?i.qtd/(i.min*2)*100:100);
+   const venc=i.validade&&i.validade<=diaOff(3);
+   return `<tr><td><b>${esc(i.nome)}</b><br><small style="color:var(--mut)">${esc(i.cat)}</small></td>
+   <td><b>${i.qtd} ${esc(i.un)}</b><div class="stockbar"><i class="${n==="critico"||n==="zerado"?"crit":n==="baixo"?"low":""}" style="width:${pct}%"></i></div></td>
+   <td>${i.min} ${esc(i.un)}</td><td>${BRL(i.custo)}</td>
+   <td>${fmtD(i.validade)}${venc?' <span class="pill warn">vencendo</span>':""}</td>
+   <td>${esc(i.forn)}</td><td><span class="pill ${NIVEL[n][0]}">${NIVEL[n][1]}</span></td>
+   <td><div class="rowbtns">
+    <button class="iconbtn" title="Registrar movimentação" onclick="formMov('${i.id}')">⇅</button>
+    <button class="iconbtn" title="Editar" onclick="formInsumo('${i.id}')">✏️</button>
+    <button class="iconbtn del" title="Excluir" onclick="delInsumo('${i.id}')">🗑️</button>
+   </div></td></tr>`}).join("")||'<tr><td colspan="8"><div class="empty">Nenhum insumo encontrado com esses filtros.</div></td></tr>'}
+  </tbody></table></div>
+  <p class="g-sub" style="margin-top:10px">Mostrando ${estFiltrado.length} de ${G.estoque.length} insumos · valor filtrado ${BRL(estFiltrado.reduce((a,i)=>a+i.qtd*i.custo,0))}</p>
+ </div>
+ <div class="g-grid2">
+  <div class="card"><h2>📅 Reservas de mesas</h2>
+   <p class="g-sub">Confirme, sente ou cancele — conflito de mesa/horário é bloqueado na hora.</p>
+   <div class="g-tools">
+    <input class="grow" type="search" placeholder="🔎 Nome ou telefone…" value="${esc(gf.rbusca)}"
+     oninput="gf.rbusca=this.value;renderGestao()">
+    <input type="date" style="width:auto" value="${gf.rdata}" onchange="gf.rdata=this.value;renderGestao()">
+    <select onchange="gf.rstatus=this.value;renderGestao()">
+     <option value="todas" ${gf.rstatus==="todas"?"selected":""}>Todos os status</option>
+     ${Object.entries(RSTATUS).map(([k,v])=>`<option value="${k}" ${gf.rstatus===k?"selected":""}>${v[1]}</option>`).join("")}
+    </select>
+    <button class="btn sm" onclick="formReserva()">+ Nova reserva</button>
+    <button class="btn sec sm" onclick="reservasCSV()">⬇ CSV</button>
+   </div>
+   <div class="scroll"><table><thead><tr><th>Cliente</th><th>Quando</th><th>Pessoas</th><th>Mesa</th><th>Status</th><th></th></tr></thead>
+   <tbody>${resFiltradas.map(r=>`<tr>
+    <td><b>${esc(r.nome)}</b><br><small style="color:var(--mut)">${esc(r.fone)}${r.obs?" · "+esc(r.obs):""}</small></td>
+    <td>${r.data===hojeISO()?"<b>Hoje</b>":fmtD(r.data)}<br>${esc(r.hora)}</td>
+    <td>${r.pessoas}</td><td>${r.mesa?"Mesa "+r.mesa:"—"}</td>
+    <td><span class="pill ${RSTATUS[r.status][0]}">${RSTATUS[r.status][1]}</span></td>
+    <td><div class="rowbtns">
+     ${r.status==="aguardando"?`<button class="btn ok sm" onclick="statusReserva('${r.id}','confirmada')">Confirmar</button>`:""}
+     ${r.status==="confirmada"?`<button class="btn sm" onclick="statusReserva('${r.id}','sentada')">Sentar</button>`:""}
+     ${r.status==="sentada"?`<button class="btn sec sm" onclick="statusReserva('${r.id}','concluida')">Concluir</button>`:""}
+     <button class="iconbtn" title="Editar" onclick="formReserva('${r.id}')">✏️</button>
+     ${!["cancelada","concluida"].includes(r.status)?`<button class="iconbtn del" title="Cancelar" onclick="statusReserva('${r.id}','cancelada')">✕</button>`:""}
+    </div></td></tr>`).join("")||'<tr><td colspan="6"><div class="empty">Nenhuma reserva com esses filtros.</div></td></tr>'}
+   </tbody></table></div></div>
+  <div>
+   <div class="card"><h2>⇅ Últimas movimentações</h2>
+    <ul class="mov">${G.movs.slice(0,8).map(m=>`<li>
+     <span class="when">${new Date(m.quando).toLocaleDateString("pt-BR")} ${hora(m.quando)}</span>
+     <span><b>${esc(m.item)}</b><br><small style="color:var(--mut)">${esc(m.motivo)}</small></span>
+     <span class="q ${m.qtd>=0?"in":"out"}">${m.qtd>=0?"+":""}${m.qtd} ${esc(m.un)}</span></li>`).join("")
+     ||'<li class="empty">Sem movimentações.</li>'}</ul>
+    ${G.compras.length?`<p class="g-sub" style="margin-top:10px">🧾 Pedidos de compra gerados: ${G.compras.map(c=>esc(c.id)+" ("+BRL(c.total)+")").join(", ")}</p>`:""}
+   </div>
+   <div class="card"><h2>🚚 Fornecedores</h2>
+    <div class="supgrid">${G.fornecedores.map(f=>`<div class="sup"><b>${esc(f.nome)}</b>
+     <span class="pill acc">${esc(f.cat)}</span>
+     <small>${esc(f.contato)}<br>⏱ ${esc(f.prazo)} · ${esc(f.min)}</small></div>`).join("")}</div>
+   </div>
+  </div>
+ </div>`;
+ requestAnimationFrame(()=>{
+  chartBarras($("#g-chart-horas"),["11h","12h","13h","14h","18h","19h","20h","21h","22h"],
+   [420,1180,1420,560,380,1240,1890,1640,720],"#e8590c",v=>BRL(v).replace(",00",""));
+  chartRosca($("#g-chart-cat"),partes.length?partes:[{n:"Sem vendas",v:1,cor:"#e5e7eb"}]);
+  const dias=["sex","sáb","dom","seg","ter","qua","hoje"];
+  chartLinha($("#g-chart-semana"),dias,[4820,6940,5210,2980,3240,3610,Math.max(1240,Math.round(fat))]);
+ });
+}
+function formInsumo(id){
+ const i=id?G.estoque.find(x=>x.id===id):{nome:"",cat:"Carnes",un:"kg",qtd:"",min:"",custo:"",forn:G.fornecedores[0].nome,validade:diaOff(7)};
+ const cats=["Carnes","Laticínios","Hortifruti","Secos","Bebidas","Sobremesas","Descartáveis"];
+ openModal(`<h2>${id?"✏️ Editar insumo":"📦 Novo insumo"}</h2><div class="ferr" id="g-err"></div>
+ <div class="fgrid">
+  <div class="full"><label>Nome do insumo *</label><input id="gi-nome" value="${esc(i.nome)}" placeholder="Ex.: Filé mignon"></div>
+  <div><label>Categoria</label><select id="gi-cat">${cats.map(c=>`<option ${i.cat===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label>Unidade</label><select id="gi-un">${["kg","g","L","ml","un","pct","cx"].map(u=>`<option ${i.un===u?"selected":""}>${u}</option>`).join("")}</select></div>
+  <div><label>Quantidade em estoque *</label><input id="gi-qtd" type="number" min="0" step="0.1" value="${i.qtd}"></div>
+  <div><label>Estoque mínimo *</label><input id="gi-min" type="number" min="0" step="0.1" value="${i.min}"></div>
+  <div><label>Custo unitário (R$) *</label><input id="gi-custo" type="number" min="0" step="0.01" value="${i.custo}"></div>
+  <div><label>Validade</label><input id="gi-val" type="date" value="${i.validade||""}"></div>
+  <div class="full"><label>Fornecedor</label><select id="gi-forn">${G.fornecedores.map(f=>`<option ${i.forn===f.nome?"selected":""}>${esc(f.nome)}</option>`).join("")}</select></div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="saveInsumo('${id||""}')">Salvar insumo</button>
+ <button class="btn sec" onclick="closeModal()">Cancelar</button></div>`);
+ setTimeout(()=>$("#gi-nome").focus(),50);
+}
+function saveInsumo(id){
+ const nome=$("#gi-nome").value.trim(),qtd=parseFloat($("#gi-qtd").value),
+  min=parseFloat($("#gi-min").value),custo=parseFloat($("#gi-custo").value);
+ const err=$("#g-err");let msg="";
+ if(nome.length<3)msg="Informe o nome do insumo (mínimo 3 letras).";
+ else if(!(qtd>=0))msg="Quantidade em estoque inválida.";
+ else if(!(min>=0))msg="Estoque mínimo inválido.";
+ else if(!(custo>0))msg="Informe um custo unitário maior que zero.";
+ else if(G.estoque.some(x=>x.id!==id&&x.nome.toLowerCase()===nome.toLowerCase()))msg="Já existe um insumo com esse nome.";
+ if(msg){err.textContent="⚠️ "+msg;err.classList.add("on");return}
+ const data={nome,cat:$("#gi-cat").value,un:$("#gi-un").value,qtd,min,custo,
+  validade:$("#gi-val").value,forn:$("#gi-forn").value};
+ if(id)Object.assign(G.estoque.find(x=>x.id===id),data);
+ else G.estoque.unshift({id:uid(),...data});
+ gSave();closeModal();renderGestao();toast("✔ Insumo "+nome+" salvo no estoque");
+}
+function delInsumo(id){
+ const i=G.estoque.find(x=>x.id===id);
+ openModal(`<h2>🗑️ Excluir insumo?</h2><p style="margin:10px 0">Excluir <b>${esc(i.nome)}</b> (${i.qtd} ${esc(i.un)} em estoque)? As movimentações antigas continuam no histórico.</p>
+ <div class="row"><button class="btn bad" onclick="G.estoque=G.estoque.filter(x=>x.id!=='${id}');gSave();closeModal();renderGestao();toast('Insumo excluído')">Excluir</button>
+ <button class="btn sec" onclick="closeModal()">Cancelar</button></div>`);
+}
+function formMov(id){
+ const i=G.estoque.find(x=>x.id===id);
+ openModal(`<h2>⇅ Movimentação — ${esc(i.nome)}</h2>
+ <p class="g-sub">Saldo atual: <b>${i.qtd} ${esc(i.un)}</b> · mínimo ${i.min} ${esc(i.un)}</p>
+ <div class="ferr" id="g-err"></div>
+ <div class="fgrid">
+  <div><label>Tipo</label><select id="gm-tipo">
+   <option value="entrada">Entrada (compra)</option>
+   <option value="saida">Saída (consumo)</option>
+   <option value="ajuste">Ajuste de inventário</option></select></div>
+  <div><label>Quantidade (${esc(i.un)}) *</label><input id="gm-qtd" type="number" min="0" step="0.1" placeholder="Ex.: 10"></div>
+  <div class="full"><label>Motivo</label><input id="gm-motivo" placeholder="Ex.: Compra — ${esc(i.forn)}"></div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="saveMov('${id}')">Registrar movimentação</button>
+ <button class="btn sec" onclick="closeModal()">Cancelar</button></div>`);
+}
+function saveMov(id){
+ const i=G.estoque.find(x=>x.id===id),tipo=$("#gm-tipo").value,
+  qtd=parseFloat($("#gm-qtd").value),err=$("#g-err");
+ if(!(qtd>0)){err.textContent="⚠️ Informe uma quantidade maior que zero.";err.classList.add("on");return}
+ if(tipo==="saida"&&qtd>i.qtd){err.textContent="⚠️ Saída maior que o saldo ("+i.qtd+" "+i.un+"). Confira a quantidade.";err.classList.add("on");return}
+ const delta=tipo==="entrada"?qtd:-qtd;
+ i.qtd=Math.round((i.qtd+delta)*100)/100;
+ G.movs.unshift({id:uid(),item:i.nome,tipo,qtd:delta,un:i.un,
+  motivo:$("#gm-motivo").value.trim()||(tipo==="entrada"?"Compra — "+i.forn:tipo==="saida"?"Consumo da cozinha":"Ajuste de inventário"),
+  quando:Date.now()});
+ gSave();closeModal();renderGestao();
+ toast("✔ "+i.nome+": novo saldo "+i.qtd+" "+i.un+(nivelEstoque(i)!=="ok"?" ⚠️ abaixo do mínimo":""));
+}
+function pedidoCompra(){
+ const baixos=G.estoque.filter(i=>nivelEstoque(i)!=="ok");
+ if(!baixos.length)return toast("Nenhum item abaixo do mínimo 🎉");
+ const linhas=baixos.map(i=>{const sugerida=Math.max(i.min*2-i.qtd,i.min);
+  return {i,sugerida:Math.round(sugerida*10)/10,sub:sugerida*i.custo}});
+ const total=linhas.reduce((a,l)=>a+l.sub,0);
+ openModal(`<h2>🧾 Pedido de compra sugerido</h2>
+ <p class="g-sub">Quantidade calculada para voltar a 2× o estoque mínimo, agrupado por fornecedor.</p>
+ <div class="scroll"><table><thead><tr><th>Insumo</th><th>Saldo</th><th>Pedir</th><th>Fornecedor</th><th>Subtotal</th></tr></thead>
+ <tbody>${linhas.map(l=>`<tr><td><b>${esc(l.i.nome)}</b></td><td>${l.i.qtd} ${esc(l.i.un)}</td>
+  <td><b>${l.sugerida} ${esc(l.i.un)}</b></td><td>${esc(l.i.forn)}</td><td>${BRL(l.sub)}</td></tr>`).join("")}
+ </tbody></table></div>
+ <p style="margin:14px 0"><b>Total estimado: ${BRL(total)}</b></p>
+ <div class="row"><button class="btn ok" onclick="confirmarCompra(${total.toFixed(2)})">Confirmar e registrar pedido</button>
+ <button class="btn sec" onclick="compraCSV()">⬇ Exportar CSV</button>
+ <button class="btn sec" onclick="closeModal()">Fechar</button></div>`);
+}
+function confirmarCompra(total){
+ const id="PC-"+String(1000+G.compras.length+1);
+ G.compras.push({id,total,quando:Date.now()});gSave();closeModal();renderGestao();
+ toast("🧾 Pedido "+id+" registrado ("+BRL(total)+"). Fornecedores avisados na demonstração.");
+}
+function compraCSV(){
+ const rows=[["Insumo","Saldo","Minimo","Pedir","Unidade","Fornecedor","Custo unit","Subtotal"]];
+ G.estoque.filter(i=>nivelEstoque(i)!=="ok").forEach(i=>{
+  const s=Math.round(Math.max(i.min*2-i.qtd,i.min)*10)/10;
+  rows.push([i.nome,i.qtd,i.min,s,i.un,i.forn,i.custo.toFixed(2).replace(".",","),(s*i.custo).toFixed(2).replace(".",",")])});
+ gCSV("pedido-de-compra.csv",rows);
+}
+function formReserva(id){
+ const r=id?G.reservas.find(x=>x.id===id)
+  :{nome:"",fone:"",data:hojeISO(),hora:"19:30",pessoas:2,mesa:0,status:"aguardando",obs:""};
+ openModal(`<h2>${id?"✏️ Editar reserva":"📅 Nova reserva"}</h2><div class="ferr" id="g-err"></div>
+ <div class="fgrid">
+  <div class="full"><label>Nome do cliente *</label><input id="gr-nome" value="${esc(r.nome)}" placeholder="Ex.: Mariana Costa"></div>
+  <div><label>WhatsApp *</label><input id="gr-fone" value="${esc(r.fone)}" placeholder="(44) 99999-0000" inputmode="tel"></div>
+  <div><label>Pessoas *</label><input id="gr-pessoas" type="number" min="1" max="30" value="${r.pessoas}"></div>
+  <div><label>Data *</label><input id="gr-data" type="date" value="${r.data}"></div>
+  <div><label>Horário *</label><input id="gr-hora" type="time" value="${r.hora}"></div>
+  <div><label>Mesa</label><select id="gr-mesa"><option value="0">Definir na chegada</option>
+   ${Array.from({length:S.tables},(_,n)=>`<option value="${n+1}" ${r.mesa===n+1?"selected":""}>Mesa ${n+1}</option>`).join("")}</select></div>
+  <div><label>Status</label><select id="gr-status">${Object.entries(RSTATUS).map(([k,v])=>
+   `<option value="${k}" ${r.status===k?"selected":""}>${v[1]}</option>`).join("")}</select></div>
+  <div class="full"><label>Observações</label><input id="gr-obs" value="${esc(r.obs)}" placeholder="Aniversário, cadeira de bebê, área externa…"></div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="saveReserva('${id||""}')">Salvar reserva</button>
+ <button class="btn sec" onclick="closeModal()">Cancelar</button></div>`);
+ setTimeout(()=>$("#gr-nome").focus(),50);
+}
+function saveReserva(id){
+ const nome=$("#gr-nome").value.trim(),fone=$("#gr-fone").value.trim(),
+  data=$("#gr-data").value,horaR=$("#gr-hora").value,
+  pessoas=parseInt($("#gr-pessoas").value,10),mesa=parseInt($("#gr-mesa").value,10),
+  status=$("#gr-status").value,err=$("#g-err");let msg="";
+ if(nome.length<3)msg="Informe o nome do cliente.";
+ else if(fone.replace(/\D/g,"").length<10)msg="Informe um WhatsApp válido com DDD.";
+ else if(!data||!horaR)msg="Informe data e horário da reserva.";
+ else if(data<hojeISO())msg="A data da reserva já passou. Escolha hoje ou uma data futura.";
+ else if(!(pessoas>=1&&pessoas<=30))msg="Número de pessoas deve ser de 1 a 30.";
+ else if(mesa>0&&G.reservas.some(x=>x.id!==id&&x.mesa===mesa&&x.data===data&&x.hora===horaR
+   &&!["cancelada","faltou","concluida"].includes(x.status)))
+  msg="A mesa "+mesa+" já tem reserva em "+fmtD(data)+" às "+horaR+". Escolha outra mesa ou horário.";
+ if(msg){err.textContent="⚠️ "+msg;err.classList.add("on");return}
+ const dados={nome,fone,data,hora:horaR,pessoas,mesa,status,obs:$("#gr-obs").value.trim()};
+ if(id)Object.assign(G.reservas.find(x=>x.id===id),dados);
+ else G.reservas.unshift({id:uid(),...dados});
+ gSave();closeModal();renderGestao();
+ toast("📅 Reserva de "+nome+" salva — "+fmtD(data)+" às "+horaR+(mesa?", mesa "+mesa:""));
+}
+function statusReserva(id,status){
+ const r=G.reservas.find(x=>x.id===id);r.status=status;gSave();renderGestao();
+ toast("Reserva de "+r.nome+": "+RSTATUS[status][1].toLowerCase()+" ✔");
+}
+function estoqueCSV(){
+ const rows=[["Insumo","Categoria","Saldo","Unidade","Minimo","Custo unit","Valor em estoque","Validade","Fornecedor","Nivel"]];
+ G.estoque.forEach(i=>rows.push([i.nome,i.cat,i.qtd,i.un,i.min,
+  i.custo.toFixed(2).replace(".",","),(i.qtd*i.custo).toFixed(2).replace(".",","),
+  fmtD(i.validade),i.forn,NIVEL[nivelEstoque(i)][1]]));
+ gCSV("estoque-restaurante.csv",rows);
+}
+function reservasCSV(){
+ const rows=[["Cliente","WhatsApp","Data","Horario","Pessoas","Mesa","Status","Observacoes"]];
+ G.reservas.forEach(r=>rows.push([r.nome,r.fone,fmtD(r.data),r.hora,r.pessoas,
+  r.mesa||"A definir",RSTATUS[r.status][1],r.obs]));
+ gCSV("reservas-restaurante.csv",rows);
+}
+function relatorioCSV(){
+ const rows=[["Relatorio de vendas — Sabor & Brasa (demonstracao SM)"],["Gerado em",new Date().toLocaleString("pt-BR")],[],
+  ["Categoria","Faturamento"]];
+ vendasPorCategoria().forEach(p=>rows.push([p.n,p.v.toFixed(2).replace(".",",")]));
+ rows.push([],["Item","Quantidade","Faturamento"]);
+ const top={};S.orders.filter(o=>o.status!=="cancelado").forEach(o=>o.items.forEach(i=>{
+  top[i.name]=top[i.name]||{q:0,v:0};top[i.name].q+=i.qty;top[i.name].v+=i.qty*i.price}));
+ Object.entries(top).sort((a,b)=>b[1].v-a[1].v)
+  .forEach(([n,d])=>rows.push([n,d.q,d.v.toFixed(2).replace(".",",")]));
+ gCSV("relatorio-vendas-restaurante.csv",rows);
+}
+document.querySelector('[data-view="gestao"]').addEventListener("click",()=>setTimeout(renderGestao,30));
+window.addEventListener("resize",()=>{if(ui.view==="gestao")renderGestao()});
+renderGestao();
+</script>
+</body></html>
