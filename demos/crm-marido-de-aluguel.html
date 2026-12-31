@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResolveLar Serviços — CRM Marido de Aluguel</title>
+<meta name="description" content="Demonstração de CRM para empresa de marido de aluguel: ordens de serviço, agenda de técnicos, clientes, comissões, financeiro e relatórios.">
+<style>
+:root{--navy:#14213d;--navy2:#1d3159;--orange:#f59e0b;--orange2:#ea580c;--teal:#0f766e;--teal-soft:#ccfbf1;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--line:#e3e8f0;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--info:#1d4ed8;--infobg:#dbeafe;--violet:#7c3aed;--violetbg:#ede9fe;--radius:16px;--shadow:0 8px 28px rgba(20,33,61,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.demo-bar{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.demo-bar span{color:#fbbf24}
+.layout{display:flex;min-height:calc(100vh - 37px)}
+.sidebar{width:248px;flex:0 0 248px;background:var(--navy);color:#dbe4f5;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px 20px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:grid;place-items:center;font-size:24px;flex:0 0 46px}
+.brand h1{font-size:19px;color:#fff;line-height:1.1}.brand p{font-size:12px;color:#9fb0cc;margin-top:3px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#c7d3e8;padding:11px 12px;border-radius:11px;font-weight:600;font-size:14px}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}.nav-btn.active{background:linear-gradient(90deg,rgba(245,158,11,.22),rgba(245,158,11,.08));color:#fff;box-shadow:inset 3px 0 var(--orange)}
+.nav-btn .ic{width:22px;text-align:center}.nav-btn .badge{margin-left:auto;background:var(--orange);color:#231400;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-size:13px;line-height:1.45}.side-foot b{color:#fff}
+.main{flex:1;min-width:0;padding:24px 28px 44px}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h2{font-size:27px;letter-spacing:-.02em}.topbar .sub{color:var(--muted);margin-top:3px}
+.spacer{flex:1}
+.search{position:relative}.search input{width:280px;max-width:70vw;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.search input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.search:before{content:"⌕";position:absolute;left:13px;top:7px;font-size:20px;color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:750;background:#e8edf5;color:var(--navy)}
+.btn:hover{filter:brightness(.97)}.btn.primary{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 8px 18px rgba(234,88,12,.25)}
+.btn.teal{background:var(--teal);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line)}.btn.small{padding:7px 11px;border-radius:9px;font-size:13px}.btn.danger{background:var(--badbg);color:var(--bad)}
+.section{display:none}.section.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--orange)}.kpi.teal:before{background:var(--teal)}.kpi.blue:before{background:var(--info)}.kpi.violet:before{background:var(--violet)}
+.kpi label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.kpi .value{font-size:30px;font-weight:850;margin:7px 0 4px;letter-spacing:-.03em}.kpi .hint{color:var(--muted);font-size:13px}.kpi .up{color:var(--ok);font-weight:800}.kpi .down{color:var(--bad);font-weight:800}
+.grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}.grid2.eq{grid-template-columns:1fr 1fr}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px;margin-bottom:16px}
+.card h3{font-size:17px;margin-bottom:4px}.card .desc{color:var(--muted);font-size:13px;margin-bottom:15px}
+.card-head{display:flex;align-items:flex-start;gap:12px}.card-head .spacer{flex:1}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding:18px 4px 0;border-bottom:1px solid var(--line)}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}.bar{width:min(48px,80%);border-radius:9px 9px 0 0;background:linear-gradient(180deg,var(--orange),var(--orange2));min-height:5px;position:relative}
+.bar:hover{filter:brightness(1.08)}.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.bar-label{font-size:12px;color:var(--muted);font-weight:700;padding-bottom:9px}
+.donut-row{display:flex;gap:20px;align-items:center}.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:0 0 150px}.donut-in{width:96px;height:96px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:850;font-size:22px}.donut-in small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.legend{display:grid;gap:9px;font-size:14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #eef1f6;vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fafc}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.agendada{background:var(--infobg);color:var(--info)}.pill.deslocamento{background:var(--violetbg);color:var(--violet)}.pill.execucao{background:var(--warnbg);color:var(--warn)}.pill.concluida{background:var(--okbg);color:var(--ok)}.pill.cancelada{background:var(--badbg);color:var(--bad)}.pill.pago{background:var(--okbg);color:var(--ok)}.pill.pendente{background:var(--warnbg);color:var(--warn)}
+.avatar{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:850;font-size:13px;flex:0 0 38px}
+.person{display:flex;gap:10px;align-items:center}.person b{display:block}.person small{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.filters select,.filters input{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none}.filters select:focus,.filters input:focus{border-color:var(--orange)}
+.progress{height:9px;background:#edf1f6;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#14b8a6)}
+.alert{display:flex;gap:12px;padding:13px 14px;border-radius:13px;margin-bottom:10px;font-size:14px;line-height:1.4}.alert.warn{background:#fffbeb;border:1px solid #fde68a}.alert.bad{background:#fef2f2;border:1px solid #fecaca}.alert.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.agenda{overflow-x:auto}.agenda table{min-width:820px}.agenda td{vertical-align:top;height:92px;width:16%}.slot{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--orange);border-radius:10px;padding:8px;margin-bottom:7px;font-size:12px;line-height:1.35}.slot b{display:block;font-size:13px}.slot.done{background:#f0fdf4;border-color:#bbf7d0;border-left-color:var(--ok)}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.service-card .icon{font-size:30px}.service-card h4{margin:10px 0 6px;font-size:16px}.service-card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:58px}.service-card .price{font-size:21px;font-weight:850;margin-top:12px}.service-card .meta{color:var(--muted);font-size:12px;margin-top:3px}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;place-items:center;padding:18px;z-index:50}.modal-bg.open{display:grid}
+.modal{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.modal h3{font-size:21px;margin-bottom:4px}.modal .desc{color:var(--muted);margin-bottom:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:750;color:#3c4658}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.detail{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:13px}.detail label{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase}.detail div{font-weight:700;margin-top:4px;line-height:1.4}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.28);transform:translateY(90px);opacity:0;transition:.28s;z-index:80;max-width:min(420px,90vw);font-weight:650}.toast.show{transform:none;opacity:1}
+.empty{text-align:center;color:var(--muted);padding:34px 12px}.rank{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef1f6}.rank:last-child{border:0}.rank .grow{flex:1}.rank small{color:var(--muted)}
+.mobile-nav{display:none}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid2.eq,.grid3{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{display:none}.main{padding:18px 14px 92px}.topbar h2{font-size:23px}.search{order:3;width:100%}.search input{width:100%;max-width:none}.kpis{grid-template-columns:1fr 1fr;gap:11px}.kpi{padding:14px}.kpi .value{font-size:23px}.cards-grid{grid-template-columns:1fr}.form,.detail-grid{grid-template-columns:1fr}.table-wrap{overflow-x:auto}table{min-width:680px}.mobile-nav{display:flex;position:fixed;left:8px;right:8px;bottom:8px;background:var(--navy);border-radius:18px;padding:7px;z-index:40;box-shadow:0 16px 40px rgba(0,0,0,.3)}.mobile-nav button{flex:1;background:transparent;border:0;color:#b9c7de;border-radius:12px;padding:8px 2px;font-size:11px;font-weight:750}.mobile-nav button.active{background:rgba(245,158,11,.2);color:#fff}.mobile-nav span{display:block;font-size:19px;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demonstração — <span>Sérgio Murilo</span> | Sistemas e Automação</div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">🔧</div><div><h1>ResolveLar</h1><p>Serviços residenciais</p></div></div>
+  <button class="nav-btn active" data-go="dashboard"><span class="ic">▦</span>Dashboard</button>
+  <button class="nav-btn" data-go="ordens"><span class="ic">🧾</span>Ordens de serviço<span class="badge" id="badgeOrdens">0</span></button>
+  <button class="nav-btn" data-go="agenda"><span class="ic">🗓️</span>Agenda de técnicos</button>
+  <button class="nav-btn" data-go="clientes"><span class="ic">👥</span>Clientes</button>
+  <button class="nav-btn" data-go="comissoes"><span class="ic">💸</span>Comissões</button>
+  <button class="nav-btn" data-go="financeiro"><span class="ic">💳</span>Financeiro</button>
+  <button class="nav-btn" data-go="relatorios"><span class="ic">📊</span>Relatórios</button>
+  <button class="nav-btn" data-go="servicos"><span class="ic">🧰</span>Catálogo de serviços</button>
+  <div class="side-foot"><b>Operação de hoje</b><br><span id="sideResumo">Carregando agenda da equipe…</span></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div><h2 id="pageTitle">Dashboard</h2><div class="sub" id="pageSub">Ordens do dia, faturamento e equipe em campo</div></div>
+    <div class="spacer"></div>
+    <div class="search"><input id="globalSearch" placeholder="Buscar cliente, serviço ou OS…"></div>
+    <button class="btn ghost" id="btnReset">Restaurar demo</button>
+    <button class="btn primary" id="btnNovaOS">+ Nova ordem</button>
+  </div>
+
+  <section class="section active" id="sec-dashboard">
+    <div class="kpis" id="dashKpis"></div>
+    <div class="grid2">
+      <div class="card"><div class="card-head"><div><h3>Faturamento dos últimos 7 dias</h3><div class="desc">Ordens concluídas por dia</div></div></div><div class="bars" id="chart7"></div></div>
+      <div class="card"><h3>Ordens por status</h3><div class="desc">Situação atual da operação</div><div class="donut-row"><div class="donut" id="donut"><div class="donut-in"><div><span id="donutTotal">0</span><small>ORDENS</small></div></div></div><div class="legend" id="donutLegend"></div></div></div>
+    </div>
+    <div class="grid2 eq">
+      <div class="card"><div class="card-head"><div><h3>Próximas ordens</h3><div class="desc">Atendimentos agendados e em andamento</div></div><button class="btn small" data-go="ordens">Ver todas</button></div><div id="proximas"></div></div>
+      <div class="card"><h3>Atenção da operação</h3><div class="desc">Atrasos, retornos e pendências para resolver</div><div id="alertas"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-ordens">
+    <div class="card"><div class="card-head"><div><h3>Ordens de serviço</h3><div class="desc">Controle completo do chamado à conclusão e pagamento</div></div><button class="btn primary small" onclick="abrirOS()">+ Nova ordem</button></div>
+      <div class="filters"><input id="fBuscaOS" placeholder="Buscar OS, cliente ou serviço"><select id="fStatusOS"><option value="">Todos os status</option><option value="agendada">Agendada</option><option value="deslocamento">Em deslocamento</option><option value="execucao">Em execução</option><option value="concluida">Concluída</option><option value="cancelada">Cancelada</option></select><select id="fTecnicoOS"><option value="">Todos os técnicos</option></select><select id="fPeriodoOS"><option value="">Todo período</option><option value="hoje">Hoje</option><option value="semana">Próximos 7 dias</option><option value="mes">Este mês</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>OS</th><th>Cliente / serviço</th><th>Técnico</th><th>Data e hora</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tbodyOS"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-agenda">
+    <div class="card"><div class="card-head"><div><h3>Agenda de técnicos</h3><div class="desc">Próximos 5 dias por profissional — evite conflito e distribua melhor a rota</div></div><button class="btn primary small" onclick="abrirOS()">+ Agendar serviço</button></div>
+      <div class="agenda" id="agendaGrid"></div>
+    </div>
+    <div class="grid3" id="tecnicosCards"></div>
+  </section>
+
+  <section class="section" id="sec-clientes">
+    <div class="card"><div class="card-head"><div><h3>Clientes</h3><div class="desc">Cadastro, endereço, histórico e total já contratado</div></div><button class="btn primary small" onclick="abrirCliente()">+ Novo cliente</button></div>
+      <div class="filters"><input id="fBuscaCliente" placeholder="Buscar nome, bairro ou telefone"><select id="fTipoCliente"><option value="">Todos</option><option>Residencial</option><option>Condomínio</option><option>Comercial</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Endereço</th><th>Ordens</th><th>Total contratado</th><th>Ações</th></tr></thead><tbody id="tbodyClientes"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-comissoes">
+    <div class="kpis" id="comissaoKpis"></div>
+    <div class="card"><h3>Comissões por técnico</h3><div class="desc">Percentual sobre ordens concluídas no mês. Ajuste o percentual e marque como pago.</div>
+      <div class="table-wrap"><table><thead><tr><th>Técnico</th><th>Ordens concluídas</th><th>Base faturada</th><th>% comissão</th><th>Comissão</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="tbodyComissoes"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-financeiro">
+    <div class="kpis" id="finKpis"></div>
+    <div class="grid2"><div class="card"><h3>Recebimentos por forma de pagamento</h3><div class="desc">Ordens concluídas no mês</div><div id="pagamentos"></div></div>
+    <div class="card"><h3>Resumo do mês</h3><div class="desc">Resultado operacional estimado</div><div id="resumoMes"></div></div></div>
+    <div class="card"><h3>Contas a receber</h3><div class="desc">Ordens concluídas aguardando pagamento e recebimentos recentes</div>
+      <div class="filters"><select id="fPagamento"><option value="">Todos</option><option value="pendente">A receber</option><option value="pago">Recebido</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>OS</th><th>Cliente</th><th>Serviço</th><th>Vencimento</th><th>Forma</th><th>Valor</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="tbodyFinanceiro"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-relatorios">
+    <div class="grid2 eq">
+      <div class="card"><h3>Serviços mais vendidos</h3><div class="desc">Quantidade e faturamento no período demonstrativo</div><div id="relServicos"></div></div>
+      <div class="card"><h3>Desempenho por técnico</h3><div class="desc">Conclusões, faturamento e avaliação média</div><div id="relTecnicos"></div></div>
+    </div>
+    <div class="grid2 eq">
+      <div class="card"><h3>Faturamento por categoria</h3><div class="desc">Hidráulica, elétrica, montagem e demais frentes</div><div id="relCategorias"></div></div>
+      <div class="card"><h3>Origem dos clientes</h3><div class="desc">De onde vêm os chamados</div><div id="relOrigens"></div></div>
+    </div>
+    <div class="card"><div class="card-head"><div><h3>Exportação</h3><div class="desc">Baixe as ordens para conferir no Excel ou enviar ao contador</div></div><button class="btn teal" id="btnCSV">Exportar ordens CSV</button></div></div>
+  </section>
+
+  <section class="section" id="sec-servicos">
+    <div class="filters"><input id="fBuscaServico" placeholder="Buscar serviço"><select id="fCategoriaServico"><option value="">Todas as categorias</option></select></div>
+    <div class="cards-grid" id="catalogo"></div>
+  </section>
+</main>
+</div>
+<nav class="mobile-nav">
+  <button class="active" data-go="dashboard"><span>▦</span>Início</button>
+  <button data-go="ordens"><span>🧾</span>Ordens</button>
+  <button data-go="agenda"><span>🗓️</span>Agenda</button>
+  <button data-go="clientes"><span>👥</span>Clientes</button>
+  <button data-go="financeiro"><span>💳</span>Financeiro</button>
+</nav>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BRL=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const hojeISO=()=>{const d=new Date();return d.toISOString().slice(0,10)};
+const addDias=(base,n)=>{const d=new Date(base+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fmtData=iso=>iso?iso.split("-").reverse().join("/"):"—";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iniciais=n=>n.split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const STATUS={agendada:"Agendada",deslocamento:"Em deslocamento",execucao:"Em execução",concluida:"Concluída",cancelada:"Cancelada"};
+const CORES=["#ea580c","#0f766e","#1d4ed8","#7c3aed","#be123c","#0369a1","#65a30d","#b45309"];
+const TECNICOS_SEED=[
+ {id:1,nome:"Carlos Mendes",esp:"Hidráulica e reparos gerais",comissao:35,nota:4.9,cor:"#ea580c"},
+ {id:2,nome:"Rafael Souza",esp:"Elétrica residencial",comissao:35,nota:4.8,cor:"#1d4ed8"},
+ {id:3,nome:"Diego Almeida",esp:"Montagem de móveis",comissao:30,nota:4.9,cor:"#0f766e"},
+ {id:4,nome:"Bruno Ferreira",esp:"Pintura e acabamento",comissao:30,nota:4.7,cor:"#7c3aed"},
+ {id:5,nome:"André Lima",esp:"Ar-condicionado e ventilação",comissao:40,nota:5.0,cor:"#0369a1"},
+ {id:6,nome:"Marcos Vieira",esp:"Chaveiro e fechaduras",comissao:35,nota:4.8,cor:"#be123c"}
+];
+const SERVICOS=[
+ ["Reparo de vazamento","Hidráulica",280,"1–2h","🔩","Localização do vazamento, troca de vedação, sifão ou flexível e teste de pressão com garantia do reparo."],
+ ["Desentupimento de pia","Hidráulica",220,"1h","🚿","Desobstrução de pia, ralo ou tanque com equipamento apropriado, limpeza do sifão e orientação para evitar retorno."],
+ ["Troca de torneira / chuveiro","Hidráulica",180,"1h","🚰","Instalação de torneira, ducha higiênica ou chuveiro, vedação completa e teste de funcionamento."],
+ ["Instalação de caixa acoplada","Hidráulica",350,"2h","🚽","Montagem, fixação, ligação de água, regulagem da descarga e vedação do vaso sanitário."],
+ ["Troca de disjuntor","Elétrica",240,"1h","⚡","Diagnóstico do circuito, troca do disjuntor por modelo adequado e teste de carga com segurança."],
+ ["Instalação de luminária","Elétrica",160,"1h","💡","Instalação de luminária, pendente ou spot, fixação reforçada e ligação elétrica testada."],
+ ["Tomada e interruptor","Elétrica",140,"45min","🔌","Troca ou instalação de tomadas e interruptores, identificação da fiação e acabamento limpo."],
+ ["Ventilador de teto","Elétrica",260,"1–2h","🌀","Montagem, fixação em laje ou suporte, ligação do controle e balanceamento das pás."],
+ ["Montagem de guarda-roupa","Montagem",420,"3–5h","🗄️","Montagem completa, nivelamento, regulagem de portas e gavetas e fixação de segurança na parede."],
+ ["Montagem de cama e cabeceira","Montagem",240,"2h","🛏️","Montagem de cama box, cabeceira e criados, com conferência de ferragens e acabamento."],
+ ["Instalação de suporte de TV","Montagem",190,"1h","📺","Fixação do suporte no ponto ideal, nivelamento, passagem aparente organizada dos cabos."],
+ ["Prateleiras e quadros","Montagem",170,"1h","🖼️","Instalação de prateleiras, quadros, espelhos e cortinas com buchas adequadas ao tipo de parede."],
+ ["Pintura de quarto","Pintura",850,"1 dia","🎨","Preparação, proteção de móveis, correção de pequenas imperfeições e duas demãos de tinta."],
+ ["Retoque e massa corrida","Pintura",380,"3h","🪣","Correção de trincas, furos e manchas, lixamento e retoque combinando com a cor existente."],
+ ["Textura e grafiato","Pintura",1200,"1–2 dias","🏠","Aplicação de textura decorativa em parede de destaque com acabamento uniforme."],
+ ["Instalação de ar-condicionado","Climatização",650,"3h","❄️","Instalação split com suporte, dreno, tubulação básica, vácuo e teste de refrigeração."],
+ ["Limpeza de ar-condicionado","Climatização",230,"1h","🧼","Higienização de filtros, serpentina e bandeja, eliminando odor e melhorando o rendimento."],
+ ["Troca de fechadura","Chaveiro",210,"1h","🔐","Troca de fechadura, cilindro ou maçaneta, regulagem da porta e entrega das novas chaves."],
+ ["Abertura de porta","Chaveiro",180,"30min","🗝️","Abertura emergencial sem dano sempre que possível, com conferência de identidade."],
+ ["Instalação de fechadura digital","Chaveiro",390,"2h","📱","Instalação e configuração de fechadura digital com senha, biometria e aplicativo."],
+ ["Pequenos reparos — diária","Reparos gerais",520,"8h","🧰","Diária para lista de reparos: portas, dobradiças, rejunte, silicone, ajustes e fixações."],
+ ["Rejunte de banheiro","Reparos gerais",340,"2–3h","🛁","Remoção do rejunte danificado, aplicação de novo rejunte e vedação com silicone antimofo."],
+ ["Regulagem de porta / janela","Reparos gerais",200,"1h","🚪","Ajuste de dobradiças, trilhos e fechamento de portas e janelas de alumínio ou madeira."],
+ ["Instalação de varal e persiana","Reparos gerais",180,"1h","🪟","Fixação de varal de teto/parede e persianas com nivelamento e teste de uso."]
+].map((s,i)=>({id:i+1,nome:s[0],categoria:s[1],preco:s[2],tempo:s[3],icon:s[4],desc:s[5]}));
+const CLIENTES_SEED=[
+ ["Mariana Costa","(44) 99912-3401","Jardim Alvorada","Residencial","Indicação"],
+ ["Roberto Nunes","(44) 98820-7714","Centro","Residencial","Google"],
+ ["Condomínio Alphaville","(44) 3621-8840","Zona Sul","Condomínio","Contrato"],
+ ["Fernanda Ribeiro","(44) 99144-2098","Parque Industrial","Residencial","Instagram"],
+ ["João Pedro Martins","(44) 99703-5512","Jardim América","Residencial","WhatsApp"],
+ ["Clínica Vida Plena","(44) 3056-1190","Centro","Comercial","Indicação"],
+ ["Patrícia Gomes","(44) 98877-6630","Jardim Panorama","Residencial","Google"],
+ ["Eduardo Santos","(44) 99955-8123","Zona Norte","Residencial","Indicação"],
+ ["Imobiliária Prime","(44) 3624-5500","Centro","Comercial","Contrato"],
+ ["Camila Duarte","(44) 99190-4471","Jardim Universitário","Residencial","Instagram"],
+ ["Sr. Antônio Ferreira","(44) 98811-9026","Vila Operária","Residencial","Indicação"],
+ ["Luciana Prado","(44) 99766-3188","Jardim Tropical","Residencial","WhatsApp"],
+ ["Mercado Bom Preço","(44) 3055-7721","Parque Industrial","Comercial","Google"],
+ ["Thiago Barbosa","(44) 99931-6045","Jardim dos Ipês","Residencial","Indicação"],
+ ["Renata Almeida","(44) 98845-1290","Centro","Residencial","Instagram"],
+ ["Condomínio Vista Alegre","(44) 3622-3318","Zona Leste","Condomínio","Contrato"],
+ ["Felipe Cardoso","(44) 99127-8854","Jardim Cruzeiro","Residencial","WhatsApp"],
+ ["Beatriz Moura","(44) 99718-2460","Jardim Alvorada","Residencial","Google"]
+];
+function seed(){
+ const hoje=hojeISO();
+ const clientes=CLIENTES_SEED.map((c,i)=>({id:i+1,nome:c[0],telefone:c[1],bairro:c[2],tipo:c[3],origem:c[4],endereco:"Rua das Palmeiras, "+(120+i*37)+" — "+c[2]}));
+ const tecnicos=TECNICOS_SEED.map(t=>({...t,comissaoPaga:false}));
+ const horas=["08:00","09:30","11:00","13:30","15:00","16:30"];
+ const pagamentos=["Pix","Cartão","Dinheiro","Pix","Cartão"];
+ const ordens=[];
+ for(let i=0;i<46;i++){
+  const off=i<30?-((i*3)%24):(i-30)%7;
+  const serv=SERVICOS[(i*5+2)%SERVICOS.length];
+  const cli=clientes[(i*7+1)%clientes.length];
+  const tec=tecnicos[(i*2+1)%tecnicos.length];
+  let status="agendada";
+  if(off<0)status=i%13===0?"cancelada":"concluida";
+  else if(off===0)status=["execucao","deslocamento","agendada","agendada"][i%4];
+  const valor=Math.round(serv.preco*(0.9+((i*17)%35)/100));
+  ordens.push({id:1041+i,clienteId:cli.id,servicoId:serv.id,tecnicoId:tec.id,data:addDias(hoje,off),hora:horas[i%horas.length],valor,status,pago:status==="concluida"&&i%6!==0,forma:pagamentos[i%pagamentos.length],obs:["Cliente pediu ligar ao chegar.","Portaria autorizada, levar documento.","Material já comprado pelo cliente.","Conferir garantia do serviço anterior.","Acesso pelo portão lateral."][i%5]});
+ }
+ return {clientes,tecnicos,ordens,nextOS:1087,nextCliente:19};
+}
+let DB;
+try{DB=JSON.parse(localStorage.getItem("crm-marido-aluguel-v1"))||seed()}catch(e){DB=seed()}
+const save=()=>localStorage.setItem("crm-marido-aluguel-v1",JSON.stringify(DB));
+const cliente=id=>DB.clientes.find(c=>c.id==id)||{nome:"Cliente removido",bairro:"",telefone:""};
+const tecnico=id=>DB.tecnicos.find(t=>t.id==id)||{nome:"Sem técnico",esp:"",cor:"#687386",comissao:0,nota:0};
+const servico=id=>SERVICOS.find(s=>s.id==id)||{nome:"Serviço",categoria:"",preco:0,icon:"🔧"};
+const ordensMes=()=>DB.ordens.filter(o=>o.data.slice(0,7)===hojeISO().slice(0,7));
+const concluidasMes=()=>ordensMes().filter(o=>o.status==="concluida");
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
+const TITULOS={dashboard:["Dashboard","Ordens do dia, faturamento e equipe em campo"],ordens:["Ordens de serviço","Do chamado à conclusão, sem perder nenhum atendimento"],agenda:["Agenda de técnicos","Distribua a rota e evite conflito de horário"],clientes:["Clientes","Histórico completo de cada endereço atendido"],comissoes:["Comissões","Quanto cada técnico tem a receber no mês"],financeiro:["Financeiro","Recebido, a receber e resultado do mês"],relatorios:["Relatórios","Serviços, técnicos, categorias e origem dos clientes"],servicos:["Catálogo de serviços","Preços de referência para orçamento rápido"]};
+function irPara(sec){
+ $$(".section").forEach(s=>s.classList.toggle("active",s.id==="sec-"+sec));
+ $$("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===sec));
+ $("#pageTitle").textContent=TITULOS[sec][0];$("#pageSub").textContent=TITULOS[sec][1];
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)irPara(b.dataset.go)});
+function pessoaHTML(nome,sub,cor){return `<div class="person"><span class="avatar" style="background:${cor||CORES[nome.length%CORES.length]}">${iniciais(nome)}</span><div><b>${esc(nome)}</b><small>${esc(sub||"")}</small></div></div>`}
+function pillStatus(s){return `<span class="pill ${s}">${STATUS[s]}</span>`}
+function renderDashboard(){
+ const hoje=hojeISO(), doDia=DB.ordens.filter(o=>o.data===hoje&&o.status!=="cancelada");
+ const concl=concluidasMes(), fat=concl.reduce((a,o)=>a+o.valor,0);
+ const receber=DB.ordens.filter(o=>o.status==="concluida"&&!o.pago).reduce((a,o)=>a+o.valor,0);
+ const ticket=concl.length?fat/concl.length:0;
+ const emCampo=new Set(doDia.filter(o=>["deslocamento","execucao"].includes(o.status)).map(o=>o.tecnicoId)).size;
+ $("#dashKpis").innerHTML=`
+  <div class="kpi"><label>Ordens de hoje</label><div class="value">${doDia.length}</div><div class="hint">${doDia.filter(o=>o.status==="concluida").length} concluídas · ${emCampo} técnico(s) em campo</div></div>
+  <div class="kpi teal"><label>Faturamento do mês</label><div class="value">${BRL(fat)}</div><div class="hint"><span class="up">▲ 12%</span> vs. mês anterior</div></div>
+  <div class="kpi blue"><label>A receber</label><div class="value">${BRL(receber)}</div><div class="hint">${DB.ordens.filter(o=>o.status==="concluida"&&!o.pago).length} ordem(ns) aguardando pagamento</div></div>
+  <div class="kpi violet"><label>Ticket médio</label><div class="value">${BRL(ticket)}</div><div class="hint">${concl.length} ordens concluídas no mês</div></div>`;
+ const dias=[...Array(7)].map((_,i)=>addDias(hoje,i-6));
+ const vals=dias.map(d=>DB.ordens.filter(o=>o.data===d&&o.status==="concluida").reduce((a,o)=>a+o.valor,0));
+ const max=Math.max(...vals,1);
+ $("#chart7").innerHTML=dias.map((d,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(4,vals[i]/max*78)}%" title="${fmtData(d)} — ${BRL(vals[i])}"><span>${vals[i]?BRL(vals[i]).replace(",00",""):""}</span></div><div class="bar-label">${["dom","seg","ter","qua","qui","sex","sáb"][new Date(d+"T12:00").getDay()]}</div></div>`).join("");
+ const counts={};DB.ordens.forEach(o=>counts[o.status]=(counts[o.status]||0)+1);
+ const total=DB.ordens.length||1;
+ const seg=[["agendada","#1d4ed8"],["deslocamento","#7c3aed"],["execucao","#f59e0b"],["concluida","#15803d"],["cancelada","#b91c1c"]];
+ let acc=0;const grad=seg.map(([s,c])=>{const ini=acc/total*360;acc+=counts[s]||0;return `${c} ${ini}deg ${acc/total*360}deg`}).join(",");
+ $("#donut").style.background=`conic-gradient(${grad})`;$("#donutTotal").textContent=total;
+ $("#donutLegend").innerHTML=seg.map(([s,c])=>`<div><span class="dot" style="background:${c}"></span>${STATUS[s]} <b>${counts[s]||0}</b></div>`).join("");
+ const prox=DB.ordens.filter(o=>o.data>=hoje&&["agendada","deslocamento","execucao"].includes(o.status)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,6);
+ $("#proximas").innerHTML=prox.length?prox.map(o=>`<div class="rank"><span style="font-size:22px">${servico(o.servicoId).icon}</span><div class="grow"><b>${esc(servico(o.servicoId).nome)}</b><br><small>${esc(cliente(o.clienteId).nome)} · ${esc(cliente(o.clienteId).bairro)} · ${fmtData(o.data)} às ${o.hora} · ${esc(tecnico(o.tecnicoId).nome)}</small></div>${pillStatus(o.status)}</div>`).join(""):`<div class="empty">Nenhuma ordem próxima.</div>`;
+ const atrasadas=DB.ordens.filter(o=>o.data<hoje&&["agendada","deslocamento","execucao"].includes(o.status));
+ const semPag=DB.ordens.filter(o=>o.status==="concluida"&&!o.pago);
+ const hojePend=doDia.filter(o=>o.status==="agendada");
+ let al="";
+ if(atrasadas.length)al+=`<div class="alert bad">⚠️<div><b>${atrasadas.length} ordem(ns) atrasada(s)</b><br>Reagende ou conclua para não perder o cliente.</div></div>`;
+ if(semPag.length)al+=`<div class="alert warn">💳<div><b>${BRL(semPag.reduce((a,o)=>a+o.valor,0))} a receber</b><br>${semPag.length} serviço(s) concluído(s) sem pagamento registrado.</div></div>`;
+ if(hojePend.length)al+=`<div class="alert warn">🗓️<div><b>${hojePend.length} atendimento(s) hoje ainda agendado(s)</b><br>Confirme pelo WhatsApp antes do deslocamento.</div></div>`;
+ if(!al)al=`<div class="alert ok">✅<div><b>Operação em dia</b><br>Sem atrasos nem pendências críticas.</div></div>`;
+ $("#alertas").innerHTML=al;
+ $("#badgeOrdens").textContent=DB.ordens.filter(o=>["agendada","deslocamento","execucao"].includes(o.status)).length;
+ $("#sideResumo").textContent=`${doDia.length} ordens hoje · ${BRL(fat)} faturados no mês · ${emCampo} técnico(s) em campo.`;
+}
+function filtrarOS(){
+ const q=($("#fBuscaOS").value||$("#globalSearch").value||"").toLowerCase(),st=$("#fStatusOS").value,tec=$("#fTecnicoOS").value,per=$("#fPeriodoOS").value,hoje=hojeISO();
+ return DB.ordens.filter(o=>{
+  const txt=(o.id+" "+cliente(o.clienteId).nome+" "+servico(o.servicoId).nome+" "+tecnico(o.tecnicoId).nome).toLowerCase();
+  if(q&&!txt.includes(q))return false;
+  if(st&&o.status!==st)return false;
+  if(tec&&o.tecnicoId!=tec)return false;
+  if(per==="hoje"&&o.data!==hoje)return false;
+  if(per==="semana"&&(o.data<hoje||o.data>addDias(hoje,7)))return false;
+  if(per==="mes"&&o.data.slice(0,7)!==hoje.slice(0,7))return false;
+  return true;
+ }).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+}
+const PROX_STATUS={agendada:"deslocamento",deslocamento:"execucao",execucao:"concluida"};
+function renderOrdens(){
+ const lista=filtrarOS();
+ $("#tbodyOS").innerHTML=lista.length?lista.map(o=>`<tr>
+  <td><b>#${o.id}</b></td>
+  <td><b>${servico(o.servicoId).icon} ${esc(servico(o.servicoId).nome)}</b><br><small style="color:var(--muted)">${esc(cliente(o.clienteId).nome)} · ${esc(cliente(o.clienteId).bairro)}</small></td>
+  <td>${pessoaHTML(tecnico(o.tecnicoId).nome,tecnico(o.tecnicoId).esp,tecnico(o.tecnicoId).cor)}</td>
+  <td>${fmtData(o.data)}<br><small style="color:var(--muted)">${o.hora}</small></td>
+  <td><b>${BRL(o.valor)}</b><br><small style="color:${o.pago?"var(--ok)":"var(--warn)"};font-weight:700">${o.status==="concluida"?(o.pago?"Pago · "+o.forma:"A receber"):""}</small></td>
+  <td>${pillStatus(o.status)}</td>
+  <td style="white-space:nowrap"><button class="btn small ghost" onclick="verOS(${o.id})">Ver</button>
+  ${PROX_STATUS[o.status]?`<button class="btn small teal" onclick="avancarOS(${o.id})">${o.status==="execucao"?"Concluir":"Avançar"}</button>`:""}
+  <button class="btn small" onclick="abrirOS(${o.id})">Editar</button></td></tr>`).join("")
+ :`<tr><td colspan="7"><div class="empty">Nenhuma ordem encontrada com esses filtros.</div></td></tr>`;
+}
+function avancarOS(id){
+ const o=DB.ordens.find(x=>x.id===id);if(!o||!PROX_STATUS[o.status])return;
+ o.status=PROX_STATUS[o.status];save();renderTudo();
+ toast(o.status==="concluida"?`OS #${id} concluída. Comissão do técnico atualizada.`:`OS #${id}: ${STATUS[o.status]}.`);
+}
+function renderAgenda(){
+ const hoje=hojeISO(),dias=[...Array(5)].map((_,i)=>addDias(hoje,i));
+ const nomes=["dom","seg","ter","qua","qui","sex","sáb"];
+ let html=`<table><thead><tr><th>Técnico</th>${dias.map(d=>`<th>${nomes[new Date(d+"T12:00").getDay()]} ${fmtData(d).slice(0,5)}</th>`).join("")}</tr></thead><tbody>`;
+ DB.tecnicos.forEach(t=>{
+  html+=`<tr><td>${pessoaHTML(t.nome,t.esp,t.cor)}</td>`;
+  dias.forEach(d=>{
+   const os=DB.ordens.filter(o=>o.tecnicoId===t.id&&o.data===d&&o.status!=="cancelada").sort((a,b)=>a.hora.localeCompare(b.hora));
+   html+=`<td>${os.length?os.map(o=>`<div class="slot ${o.status==="concluida"?"done":""}"><b>${o.hora} · ${esc(servico(o.servicoId).nome)}</b>${esc(cliente(o.clienteId).nome)} · ${esc(cliente(o.clienteId).bairro)}<br>${STATUS[o.status]}</div>`).join(""):`<small style="color:var(--muted)">Livre</small>`}</td>`;
+  });
+  html+="</tr>";
+ });
+ $("#agendaGrid").innerHTML=html+"</tbody></table>";
+ $("#tecnicosCards").innerHTML=DB.tecnicos.map(t=>{
+  const mes=concluidasMes().filter(o=>o.tecnicoId===t.id),fat=mes.reduce((a,o)=>a+o.valor,0);
+  const hojeT=DB.ordens.filter(o=>o.tecnicoId===t.id&&o.data===hoje&&o.status!=="cancelada").length;
+  return `<div class="card" style="margin:0">${pessoaHTML(t.nome,t.esp,t.cor)}
+   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;text-align:center">
+   <div><b style="font-size:19px">${hojeT}</b><br><small style="color:var(--muted)">hoje</small></div>
+   <div><b style="font-size:19px">${mes.length}</b><br><small style="color:var(--muted)">concluídas/mês</small></div>
+   <div><b style="font-size:19px">★ ${t.nota.toFixed(1)}</b><br><small style="color:var(--muted)">avaliação</small></div></div>
+   <div style="margin-top:14px"><small style="color:var(--muted);font-weight:700">FATURADO NO MÊS</small><div class="progress" style="margin:6px 0"><i style="width:${Math.min(100,fat/60)}%"></i></div><b>${BRL(fat)}</b></div></div>`;
+ }).join("");
+}
+function renderClientes(){
+ const q=($("#fBuscaCliente").value||"").toLowerCase(),tipo=$("#fTipoCliente").value;
+ const lista=DB.clientes.filter(c=>(!q||(c.nome+" "+c.bairro+" "+c.telefone).toLowerCase().includes(q))&&(!tipo||c.tipo===tipo));
+ $("#tbodyClientes").innerHTML=lista.length?lista.map(c=>{
+  const os=DB.ordens.filter(o=>o.clienteId===c.id&&o.status!=="cancelada");
+  const total=os.filter(o=>o.status==="concluida").reduce((a,o)=>a+o.valor,0);
+  return `<tr><td>${pessoaHTML(c.nome,c.tipo+" · via "+c.origem)}</td><td>${esc(c.telefone)}</td><td>${esc(c.endereco)}</td><td><b>${os.length}</b></td><td><b>${BRL(total)}</b></td>
+  <td style="white-space:nowrap"><button class="btn small ghost" onclick="historicoCliente(${c.id})">Histórico</button><button class="btn small" onclick="abrirCliente(${c.id})">Editar</button><button class="btn small primary" onclick="abrirOS(null,${c.id})">Nova OS</button></td></tr>`;
+ }).join(""):`<tr><td colspan="6"><div class="empty">Nenhum cliente encontrado.</div></td></tr>`;
+}
+function dadosComissao(t){
+ const os=concluidasMes().filter(o=>o.tecnicoId===t.id);
+ const base=os.reduce((a,o)=>a+o.valor,0);
+ return {os:os.length,base,valor:base*t.comissao/100};
+}
+function renderComissoes(){
+ const dados=DB.tecnicos.map(t=>({t,...dadosComissao(t)}));
+ const total=dados.reduce((a,d)=>a+d.valor,0),pago=dados.filter(d=>d.t.comissaoPaga).reduce((a,d)=>a+d.valor,0);
+ $("#comissaoKpis").innerHTML=`
+  <div class="kpi"><label>Comissões do mês</label><div class="value">${BRL(total)}</div><div class="hint">Sobre ordens concluídas</div></div>
+  <div class="kpi teal"><label>Já pagas</label><div class="value">${BRL(pago)}</div><div class="hint">${dados.filter(d=>d.t.comissaoPaga).length} técnico(s)</div></div>
+  <div class="kpi blue"><label>A pagar</label><div class="value">${BRL(total-pago)}</div><div class="hint">Previsão para o fechamento</div></div>
+  <div class="kpi violet"><label>Base faturada</label><div class="value">${BRL(dados.reduce((a,d)=>a+d.base,0))}</div><div class="hint">${dados.reduce((a,d)=>a+d.os,0)} ordens concluídas</div></div>`;
+ $("#tbodyComissoes").innerHTML=dados.map(({t,os,base,valor})=>`<tr>
+  <td>${pessoaHTML(t.nome,t.esp,t.cor)}</td><td><b>${os}</b></td><td>${BRL(base)}</td>
+  <td><input type="number" min="0" max="80" value="${t.comissao}" style="width:72px;padding:8px;border:1px solid var(--line);border-radius:9px" onchange="mudarComissao(${t.id},this.value)"> %</td>
+  <td><b>${BRL(valor)}</b></td>
+  <td><span class="pill ${t.comissaoPaga?"pago":"pendente"}">${t.comissaoPaga?"Paga":"A pagar"}</span></td>
+  <td><button class="btn small ${t.comissaoPaga?"ghost":"teal"}" onclick="alternarComissao(${t.id})">${t.comissaoPaga?"Estornar":"Marcar paga"}</button></td></tr>`).join("");
+}
+function mudarComissao(id,v){const t=tecnico(id);t.comissao=Math.max(0,Math.min(80,Number(v)||0));save();renderComissoes();toast(`Comissão de ${t.nome} ajustada para ${t.comissao}%.`)}
+function alternarComissao(id){const t=tecnico(id);t.comissaoPaga=!t.comissaoPaga;save();renderComissoes();toast(t.comissaoPaga?`Comissão de ${t.nome} marcada como paga.`:`Pagamento de ${t.nome} estornado.`)}
+function renderFinanceiro(){
+ const concl=concluidasMes(),fat=concl.reduce((a,o)=>a+o.valor,0);
+ const recebido=concl.filter(o=>o.pago).reduce((a,o)=>a+o.valor,0);
+ const receber=DB.ordens.filter(o=>o.status==="concluida"&&!o.pago).reduce((a,o)=>a+o.valor,0);
+ const comissoes=DB.tecnicos.reduce((a,t)=>a+dadosComissao(t).valor,0);
+ const custos=Math.round(fat*.18);
+ $("#finKpis").innerHTML=`
+  <div class="kpi teal"><label>Recebido no mês</label><div class="value">${BRL(recebido)}</div><div class="hint">${concl.filter(o=>o.pago).length} ordens pagas</div></div>
+  <div class="kpi"><label>A receber</label><div class="value">${BRL(receber)}</div><div class="hint">Concluídas sem baixa</div></div>
+  <div class="kpi blue"><label>Faturamento do mês</label><div class="value">${BRL(fat)}</div><div class="hint">${concl.length} ordens concluídas</div></div>
+  <div class="kpi violet"><label>Resultado estimado</label><div class="value">${BRL(fat-comissoes-custos)}</div><div class="hint">Após comissões e custos</div></div>`;
+ const formas={};concl.filter(o=>o.pago).forEach(o=>formas[o.forma]=(formas[o.forma]||0)+o.valor);
+ const maxF=Math.max(...Object.values(formas),1);
+ $("#pagamentos").innerHTML=Object.entries(formas).sort((a,b)=>b[1]-a[1]).map(([f,v])=>`<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${f}</b><span>${BRL(v)}</span></div><div class="progress"><i style="width:${v/maxF*100}%"></i></div></div>`).join("")||`<div class="empty">Sem recebimentos no mês.</div>`;
+ $("#resumoMes").innerHTML=[["Faturamento bruto",fat],["Comissões de técnicos",-comissoes],["Material, combustível e custos (est.)",-custos],["Resultado operacional",fat-comissoes-custos]].map(([n,v],i)=>`<div class="rank"><div class="grow">${i===3?"<b>"+n+"</b>":n}</div><b style="color:${v<0?"var(--bad)":"var(--ok)"}">${v<0?"− ":""}${BRL(Math.abs(v))}</b></div>`).join("");
+ const f=$("#fPagamento").value;
+ const lista=DB.ordens.filter(o=>o.status==="concluida"&&(!f||(f==="pago")===!!o.pago)).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,25);
+ $("#tbodyFinanceiro").innerHTML=lista.length?lista.map(o=>`<tr><td><b>#${o.id}</b></td><td>${esc(cliente(o.clienteId).nome)}</td><td>${esc(servico(o.servicoId).nome)}</td><td>${fmtData(addDias(o.data,7))}</td><td>${o.forma}</td><td><b>${BRL(o.valor)}</b></td>
+  <td><span class="pill ${o.pago?"pago":"pendente"}">${o.pago?"Recebido":"A receber"}</span></td>
+  <td><button class="btn small ${o.pago?"ghost":"teal"}" onclick="alternarPagamento(${o.id})">${o.pago?"Estornar":"Dar baixa"}</button></td></tr>`).join("")
+ :`<tr><td colspan="8"><div class="empty">Nada aqui com esse filtro.</div></td></tr>`;
+}
+function alternarPagamento(id){const o=DB.ordens.find(x=>x.id===id);o.pago=!o.pago;save();renderTudo();toast(o.pago?`Recebimento da OS #${id} registrado.`:`Baixa da OS #${id} estornada.`)}
+function rankHTML(itens){
+ const max=Math.max(...itens.map(i=>i.valor),1);
+ return itens.length?itens.map(i=>`<div class="rank"><span style="font-size:21px">${i.icon||"•"}</span><div class="grow"><b>${esc(i.nome)}</b><br><small>${esc(i.sub||"")}</small><div class="progress" style="margin-top:6px"><i style="width:${i.valor/max*100}%"></i></div></div><b>${BRL(i.valor)}</b></div>`).join(""):`<div class="empty">Sem dados ainda.</div>`;
+}
+function renderRelatorios(){
+ const concl=DB.ordens.filter(o=>o.status==="concluida");
+ const agrupar=(fn,meta)=>{const m={};concl.forEach(o=>{const k=fn(o);m[k]=m[k]||{nome:k,valor:0,qtd:0,...meta(o)};m[k].valor+=o.valor;m[k].qtd++});return Object.values(m).sort((a,b)=>b.valor-a.valor)};
+ $("#relServicos").innerHTML=rankHTML(agrupar(o=>servico(o.servicoId).nome,o=>({icon:servico(o.servicoId).icon})).map(i=>({...i,sub:i.qtd+" ordem(ns) concluída(s)"})).slice(0,7));
+ $("#relTecnicos").innerHTML=rankHTML(DB.tecnicos.map(t=>{const d=dadosComissao(t);return{nome:t.nome,valor:d.base,icon:"👷",sub:`${d.os} concluídas no mês · ★ ${t.nota.toFixed(1)} · comissão ${BRL(d.valor)}`}}).sort((a,b)=>b.valor-a.valor));
+ $("#relCategorias").innerHTML=rankHTML(agrupar(o=>servico(o.servicoId).categoria,()=>({icon:"🧰"})).map(i=>({...i,sub:i.qtd+" ordem(ns)"})));
+ $("#relOrigens").innerHTML=rankHTML(agrupar(o=>cliente(o.clienteId).origem,()=>({icon:"📣"})).map(i=>({...i,sub:i.qtd+" ordem(ns) gerada(s)"})));
+}
+function renderCatalogo(){
+ const q=($("#fBuscaServico").value||"").toLowerCase(),cat=$("#fCategoriaServico").value;
+ const lista=SERVICOS.filter(s=>(!q||(s.nome+" "+s.categoria).toLowerCase().includes(q))&&(!cat||s.categoria===cat));
+ $("#catalogo").innerHTML=lista.length?lista.map(s=>`<div class="service-card"><div class="icon">${s.icon}</div><h4>${esc(s.nome)}</h4><p>${esc(s.desc)}</p><div class="price">a partir de ${BRL(s.preco)}</div><div class="meta">${esc(s.categoria)} · duração estimada ${esc(s.tempo)}</div><button class="btn small primary" style="margin-top:14px" onclick="abrirOS(null,null,${s.id})">Criar ordem deste serviço</button></div>`).join("")
+ :`<div class="empty">Nenhum serviço encontrado.</div>`;
+}
+function abrirModal(html){$("#modalBox").innerHTML=html;$("#modalBg").classList.add("open")}
+function fecharModal(){$("#modalBg").classList.remove("open")}
+$("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")fecharModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharModal()});
+function opcoes(lista,sel,rotulo){return lista.map(x=>`<option value="${x.id}" ${x.id==sel?"selected":""}>${esc(rotulo(x))}</option>`).join("")}
+function abrirOS(id,clienteId,servicoId){
+ const o=id?DB.ordens.find(x=>x.id===id):null;
+ const d=o||{clienteId:clienteId||DB.clientes[0].id,servicoId:servicoId||SERVICOS[0].id,tecnicoId:DB.tecnicos[0].id,data:hojeISO(),hora:"09:00",valor:servico(servicoId||SERVICOS[0].id).preco,status:"agendada",forma:"Pix",pago:false,obs:""};
+ abrirModal(`<h3>${o?"Editar ordem #"+o.id:"Nova ordem de serviço"}</h3><div class="desc">Cliente, serviço, técnico e horário — o sistema confere conflito na agenda.</div>
+ <form class="form" id="formOS">
+  <div class="field"><label>Cliente</label><select name="clienteId" required>${opcoes(DB.clientes,d.clienteId,c=>c.nome+" — "+c.bairro)}</select></div>
+  <div class="field"><label>Serviço</label><select name="servicoId" id="osServico" required>${opcoes(SERVICOS,d.servicoId,s=>s.nome+" · "+BRL(s.preco))}</select></div>
+  <div class="field"><label>Técnico</label><select name="tecnicoId" required>${opcoes(DB.tecnicos,d.tecnicoId,t=>t.nome+" — "+t.esp)}</select></div>
+  <div class="field"><label>Status</label><select name="status">${Object.entries(STATUS).map(([v,n])=>`<option value="${v}" ${v===d.status?"selected":""}>${n}</option>`).join("")}</select></div>
+  <div class="field"><label>Data</label><input type="date" name="data" value="${d.data}" required></div>
+  <div class="field"><label>Hora</label><input type="time" name="hora" value="${d.hora}" required></div>
+  <div class="field"><label>Valor (R$)</label><input type="number" name="valor" id="osValor" min="0" step="0.01" value="${d.valor}" required></div>
+  <div class="field"><label>Forma de pagamento</label><select name="forma">${["Pix","Cartão","Dinheiro","Transferência"].map(f=>`<option ${f===d.forma?"selected":""}>${f}</option>`).join("")}</select></div>
+  <div class="field full"><label>Observações para o técnico</label><textarea name="obs" rows="3" placeholder="Ex.: portaria autorizada, material já comprado, ligar ao chegar…">${esc(d.obs||"")}</textarea></div>
+  <div class="field full"><label><input type="checkbox" name="pago" ${d.pago?"checked":""} style="width:auto"> Pagamento já recebido</label></div>
+ </form>
+ <div class="modal-actions">${o?`<button class="btn danger" onclick="excluirOS(${o.id})">Excluir ordem</button>`:""}<button class="btn ghost" onclick="fecharModal()">Cancelar</button><button class="btn primary" id="salvarOS">${o?"Salvar alterações":"Criar ordem"}</button></div>`);
+ $("#osServico").addEventListener("change",e=>{$("#osValor").value=servico(e.target.value).preco});
+ $("#salvarOS").addEventListener("click",()=>{
+  const fd=new FormData($("#formOS"));
+  const dados={clienteId:+fd.get("clienteId"),servicoId:+fd.get("servicoId"),tecnicoId:+fd.get("tecnicoId"),status:fd.get("status"),data:fd.get("data"),hora:fd.get("hora"),valor:+fd.get("valor"),forma:fd.get("forma"),obs:fd.get("obs"),pago:!!fd.get("pago")};
+  const conflito=DB.ordens.find(x=>x.id!==id&&x.tecnicoId===dados.tecnicoId&&x.data===dados.data&&x.hora===dados.hora&&x.status!=="cancelada");
+  if(conflito){toast(`Conflito: ${tecnico(dados.tecnicoId).nome} já tem a OS #${conflito.id} nesse horário.`);return}
+  if(o)Object.assign(o,dados);else DB.ordens.push({id:DB.nextOS++,...dados});
+  save();fecharModal();renderTudo();toast(o?`OS #${o.id} atualizada.`:"Ordem criada e agendada para o técnico.");
+ });
+}
+function excluirOS(id){DB.ordens=DB.ordens.filter(o=>o.id!==id);save();fecharModal();renderTudo();toast(`OS #${id} excluída.`)}
+function verOS(id){
+ const o=DB.ordens.find(x=>x.id===id),c=cliente(o.clienteId),t=tecnico(o.tecnicoId),s=servico(o.servicoId);
+ abrirModal(`<h3>Ordem #${o.id} — ${esc(s.nome)}</h3><div class="desc">${pillStatus(o.status)} &nbsp; ${fmtData(o.data)} às ${o.hora}</div>
+ <div class="detail-grid">
+  <div class="detail"><label>Cliente</label><div>${esc(c.nome)}<br><small>${esc(c.telefone)}</small></div></div>
+  <div class="detail"><label>Endereço</label><div>${esc(c.endereco)}</div></div>
+  <div class="detail"><label>Técnico</label><div>${esc(t.nome)}<br><small>${esc(t.esp)} · ★ ${t.nota.toFixed(1)}</small></div></div>
+  <div class="detail"><label>Valor</label><div>${BRL(o.valor)}<br><small>${o.pago?"Pago via "+o.forma:"Pagamento pendente"}</small></div></div>
+  <div class="detail"><label>Comissão do técnico</label><div>${BRL(o.valor*t.comissao/100)} (${t.comissao}%)</div></div>
+  <div class="detail"><label>Origem do cliente</label><div>${esc(c.origem)} · ${esc(c.tipo)}</div></div>
+  <div class="detail" style="grid-column:1/-1"><label>Observações</label><div>${esc(o.obs||"Sem observações.")}</div></div>
+ </div>
+ <div class="modal-actions"><button class="btn ghost" onclick="fecharModal()">Fechar</button>
+ ${PROX_STATUS[o.status]?`<button class="btn teal" onclick="avancarOS(${o.id});fecharModal()">${o.status==="execucao"?"Concluir ordem":"Avançar status"}</button>`:""}
+ <button class="btn primary" onclick="abrirOS(${o.id})">Editar</button></div>`);
+}
+function abrirCliente(id){
+ const c=id?DB.clientes.find(x=>x.id===id):{nome:"",telefone:"",bairro:"",endereco:"",tipo:"Residencial",origem:"Indicação"};
+ abrirModal(`<h3>${id?"Editar cliente":"Novo cliente"}</h3><div class="desc">Cadastro usado nas ordens, agenda e histórico de atendimento.</div>
+ <form class="form" id="formCliente">
+  <div class="field"><label>Nome</label><input name="nome" value="${esc(c.nome)}" required placeholder="Nome do cliente ou empresa"></div>
+  <div class="field"><label>Telefone / WhatsApp</label><input name="telefone" value="${esc(c.telefone)}" required placeholder="(44) 99999-0000"></div>
+  <div class="field"><label>Bairro</label><input name="bairro" value="${esc(c.bairro)}" required></div>
+  <div class="field"><label>Tipo</label><select name="tipo">${["Residencial","Condomínio","Comercial"].map(t=>`<option ${t===c.tipo?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div class="field full"><label>Endereço</label><input name="endereco" value="${esc(c.endereco)}" required placeholder="Rua, número — bairro"></div>
+  <div class="field"><label>Origem</label><select name="origem">${["Indicação","Google","Instagram","WhatsApp","Contrato"].map(t=>`<option ${t===c.origem?"selected":""}>${t}</option>`).join("")}</select></div>
+ </form>
+ <div class="modal-actions">${id?`<button class="btn danger" onclick="excluirCliente(${id})">Excluir cliente</button>`:""}<button class="btn ghost" onclick="fecharModal()">Cancelar</button><button class="btn primary" id="salvarCliente">${id?"Salvar":"Cadastrar cliente"}</button></div>`);
+ $("#salvarCliente").addEventListener("click",()=>{
+  const fd=new FormData($("#formCliente"));
+  if(!fd.get("nome").trim()||!fd.get("telefone").trim()){toast("Preencha nome e telefone do cliente.");return}
+  const dados={nome:fd.get("nome").trim(),telefone:fd.get("telefone").trim(),bairro:fd.get("bairro").trim(),endereco:fd.get("endereco").trim(),tipo:fd.get("tipo"),origem:fd.get("origem")};
+  if(id)Object.assign(DB.clientes.find(x=>x.id===id),dados);else DB.clientes.push({id:DB.nextCliente++,...dados});
+  save();fecharModal();renderTudo();toast(id?"Cliente atualizado.":"Cliente cadastrado.");
+ });
+}
+function excluirCliente(id){
+ if(DB.ordens.some(o=>o.clienteId===id)){toast("Cliente possui ordens e não pode ser excluído.");return}
+ DB.clientes=DB.clientes.filter(c=>c.id!==id);save();fecharModal();renderTudo();toast("Cliente excluído.");
+}
+function historicoCliente(id){
+ const c=cliente(id),os=DB.ordens.filter(o=>o.clienteId===id).sort((a,b)=>b.data.localeCompare(a.data));
+ const total=os.filter(o=>o.status==="concluida").reduce((a,o)=>a+o.valor,0);
+ abrirModal(`<h3>${esc(c.nome)}</h3><div class="desc">${esc(c.endereco)} · ${esc(c.telefone)} · ${os.length} ordem(ns) · ${BRL(total)} em serviços concluídos</div>
+ ${os.length?os.map(o=>`<div class="rank"><span style="font-size:21px">${servico(o.servicoId).icon}</span><div class="grow"><b>#${o.id} · ${esc(servico(o.servicoId).nome)}</b><br><small>${fmtData(o.data)} às ${o.hora} · ${esc(tecnico(o.tecnicoId).nome)}</small></div>${pillStatus(o.status)}<b>${BRL(o.valor)}</b></div>`).join(""):`<div class="empty">Nenhuma ordem para este cliente ainda.</div>`}
+ <div class="modal-actions"><button class="btn ghost" onclick="fecharModal()">Fechar</button><button class="btn primary" onclick="abrirOS(null,${id})">Nova ordem para este cliente</button></div>`);
+}
+function exportarCSV(){
+ const linhas=[["OS","Data","Hora","Cliente","Serviço","Categoria","Técnico","Valor","Status","Pago","Forma"]];
+ DB.ordens.slice().sort((a,b)=>a.data.localeCompare(b.data)).forEach(o=>linhas.push([o.id,fmtData(o.data),o.hora,cliente(o.clienteId).nome,servico(o.servicoId).nome,servico(o.servicoId).categoria,tecnico(o.tecnicoId).nome,o.valor.toFixed(2).replace(".",","),STATUS[o.status],o.pago?"Sim":"Não",o.forma]));
+ const csv="\ufeff"+linhas.map(l=>l.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="ordens-marido-de-aluguel.csv";a.click();URL.revokeObjectURL(a.href);
+ toast("CSV exportado com todas as ordens.");
+}
+function renderTudo(){renderDashboard();renderOrdens();renderAgenda();renderClientes();renderComissoes();renderFinanceiro();renderRelatorios();renderCatalogo()}
+function init(){
+ $("#fTecnicoOS").innerHTML=`<option value="">Todos os técnicos</option>`+opcoes(DB.tecnicos,"",t=>t.nome);
+ $("#fCategoriaServico").innerHTML=`<option value="">Todas as categorias</option>`+[...new Set(SERVICOS.map(s=>s.categoria))].map(c=>`<option>${c}</option>`).join("");
+ ["fBuscaOS","fStatusOS","fTecnicoOS","fPeriodoOS"].forEach(id=>$("#"+id).addEventListener("input",renderOrdens));
+ ["fBuscaCliente","fTipoCliente"].forEach(id=>$("#"+id).addEventListener("input",renderClientes));
+ ["fBuscaServico","fCategoriaServico"].forEach(id=>$("#"+id).addEventListener("input",renderCatalogo));
+ $("#fPagamento").addEventListener("input",renderFinanceiro);
+ $("#globalSearch").addEventListener("input",e=>{if(e.target.value){irPara("ordens");$("#fBuscaOS").value=e.target.value;renderOrdens()}});
+ $("#btnNovaOS").addEventListener("click",()=>abrirOS());
+ $("#btnCSV").addEventListener("click",exportarCSV);
+ $("#btnReset").addEventListener("click",()=>{DB=seed();save();init();renderTudo();toast("Demonstração restaurada com dados de exemplo.")});
+ renderTudo();
+}
+init();
+</script>
+</body>
+</html>
