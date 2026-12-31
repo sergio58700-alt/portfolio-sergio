@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekklesia Gestão — Vídeo de Apresentação | SM Sérgio Murilo</title>
+<meta name="description" content="Demonstração de vídeo institucional para sistema de gestão de igrejas: player com cenas, storyboard, roteiro editável e pacotes de produção.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0b1e3a;--navy2:#122a4d;--gold:#c9a227;--gold2:#e6c85a;--indigo:#4f46a5;--violet:#6d5bd0;--bg:#f4f6fb;--card:#fff;--ink:#17233a;--mut:#64748f;--line:#dde4f0;--ok:#178a50;--bad:#c0392b;--r:16px;--sh:0 10px 30px rgba(11,30,58,.10)}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.faixa{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:#231a00;text-align:center;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;padding:9px 12px;position:sticky;top:0;z-index:60}
+header{background:var(--navy);color:#fff}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;font-weight:900;color:var(--gold2);font-size:18px;background:rgba(255,255,255,.05)}
+.logo b{display:block;font-size:17px}.logo span{color:#b9c6de;font-size:12.5px}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.nav nav a{padding:8px 12px;border-radius:99px;font-size:14px;color:#dbe4f5}.nav nav a:hover{background:rgba(255,255,255,.10);color:#fff}
+.hero{max-width:1180px;margin:auto;padding:44px 20px 52px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{color:#c7d3ea;font-size:17px;margin:16px 0 22px;max-width:600px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 13px;font-size:13px;color:#e8eefb;background:rgba(255,255,255,.06)}
+.chip b{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;transition:.18s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(201,162,39,.35)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.btn-ghost:hover{background:rgba(255,255,255,.10)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-line{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn-line:hover{border-color:var(--gold)}
+.hero-card{background:linear-gradient(160deg,#1a3260,#241d55);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.hero-card h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#cdbff5;margin-bottom:14px}
+.hero-card ul{list-style:none;display:grid;gap:11px;font-size:14.5px;color:#e6ebf8}
+.hero-card li{display:flex;gap:10px}.hero-card li svg{flex:none;margin-top:3px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hero-stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center}
+.hero-stats b{display:block;font-size:20px;color:var(--gold2)}.hero-stats span{font-size:11.5px;color:#b9c6de}
+main{max-width:1180px;margin:auto;padding:0 20px 70px}
+section{margin-top:54px}
+.sec-head{margin-bottom:20px}.sec-head .k{color:var(--indigo);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+.sec-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.01em;margin:6px 0 6px}
+.sec-head p{color:var(--mut);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+/* PLAYER */
+.player-wrap{background:linear-gradient(180deg,#101f3d,#171238);border-radius:22px;padding:20px;color:#fff;box-shadow:0 24px 50px rgba(11,30,58,.28)}
+.player-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.player-top b{font-size:17px}.player-top span{color:#b9c6de;font-size:13px}
+.live-badge{background:rgba(109,91,208,.25);border:1px solid rgba(167,150,255,.5);color:#d9d2ff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.screen{position:relative;aspect-ratio:16/9;background:#0a1428;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.scene{position:absolute;inset:0;padding:26px 30px 74px;opacity:0;pointer-events:none;transform:scale(1.015);transition:opacity .55s,transform .55s;display:flex;flex-direction:column}
+.scene.on{opacity:1;pointer-events:auto;transform:scale(1)}
+.scene .tag{align-self:flex-start;background:rgba(201,162,39,.18);border:1px solid rgba(230,200,90,.55);color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:4px 11px;margin-bottom:12px}
+.scene h3{font-size:clamp(19px,2.8vw,30px);line-height:1.15;max-width:640px}
+.scene h3 em{font-style:normal;color:var(--gold2)}
+.mock{margin-top:16px;background:#fff;color:var(--ink);border-radius:14px;padding:16px;flex:1;min-height:0;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.mock-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.mock-head b{font-size:14px}.mock-head span{font-size:12px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#f2f4fb;border-radius:11px;padding:11px}.kpi span{font-size:11px;color:var(--mut);display:block}.kpi b{font-size:19px}.kpi small{color:var(--ok);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:86px;margin-top:14px;border-bottom:2px solid var(--line);padding:0 4px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--violet),var(--indigo));border-radius:6px 6px 0 0;animation:grow 1s ease both;transform-origin:bottom}
+.bars i.g{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:7px 8px;border-bottom:1px solid var(--line)}
+table.mini td{padding:8px;border-bottom:1px solid #eef1f8}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.p-ok{background:#e2f5ea;color:var(--ok)}.p-warn{background:#fdf0d8;color:#9a6a00}.p-vi{background:#eae7fb;color:var(--indigo)}.p-bl{background:#e3ecfd;color:#2456b8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfcff}
+.mini-card b{font-size:14px;display:block}.mini-card span{font-size:12.5px;color:var(--mut)}
+.mini-card .big{font-size:22px;font-weight:900;color:var(--navy)}
+.ava{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:12px;vertical-align:middle;margin-right:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px;text-align:center}
+.cal div{border:1px solid var(--line);border-radius:9px;padding:8px 2px;background:#fbfcff}.cal div b{display:block;font-size:14px}
+.cal .ev{background:#eae7fb;border-color:#c9c0f5}.cal .today{background:var(--navy);color:#fff}
+.phone{width:190px;margin:auto;background:#0b1e3a;border-radius:26px;padding:10px;box-shadow:0 16px 32px rgba(0,0,0,.3)}
+.phone-in{background:#fff;border-radius:19px;padding:16px 14px;min-height:250px;color:var(--ink)}
+.phone-in h4{font-size:15px;margin-bottom:4px}.phone-in p{font-size:12px;color:var(--mut)}
+.phone-row{display:flex;justify-content:space-between;background:#f2f4fb;border-radius:10px;padding:9px 11px;font-size:12.5px;margin-top:9px}
+.logo-scene{align-items:center;justify-content:center;text-align:center}
+.logo-scene .bigmark{width:92px;height:92px;border-radius:24px;background:linear-gradient(145deg,var(--indigo),#2b2470);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 20px 44px rgba(79,70,165,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.caption{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:min(88%,820px);background:rgba(4,10,24,.82);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 18px;text-align:center;font-size:clamp(13px,1.8vw,17px);font-weight:600;z-index:5}
+.caption small{display:block;color:var(--gold2);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:2px}
+.controls{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.ctl{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.ctl:hover{background:rgba(255,255,255,.18)}.ctl.main{width:56px;height:56px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;border:0}
+.progress{flex:1;min-width:160px;height:10px;background:rgba(255,255,255,.16);border-radius:99px;cursor:pointer;position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--violet),var(--gold2));border-radius:99px}
+.progress em{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--gold);transform:translateX(-50%)}
+.time{font-variant-numeric:tabular-nums;font-size:14px;color:#dbe4f5;white-space:nowrap}
+.scene-now{font-size:13px;color:#b9c6de}.scene-now b{color:#fff}
+/* STORYBOARD */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shot{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;text-align:left;padding:0;width:100%}
+.shot:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.shot.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.25)}
+.thumb{aspect-ratio:16/8.2;position:relative;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.thumb .num{position:absolute;top:10px;left:10px;background:rgba(4,10,24,.65);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800}
+.thumb .tc{position:absolute;top:10px;right:10px;background:rgba(4,10,24,.65);border-radius:8px;padding:3px 9px;font-size:12px;font-variant-numeric:tabular-nums}
+.thumb b{font-size:16px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.thumb .skel{display:flex;gap:6px;margin-bottom:10px}.thumb .skel i{height:34px;flex:1;background:rgba(255,255,255,.28);border-radius:7px}
+.thumb .skel i:nth-child(2){height:48px;background:rgba(255,255,255,.45)}.thumb .skel i:nth-child(3){height:26px}
+.shot-body{padding:14px 16px}.shot-body p{font-size:13.5px;color:var(--mut);margin-bottom:8px}
+.shot-body blockquote{font-size:13.5px;font-style:italic;color:var(--ink);border-left:3px solid var(--gold);padding-left:10px}
+/* ROTEIRO */
+.script-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.script-total{margin-left:auto;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px}
+.script-total b{color:var(--gold2);font-size:18px}
+.tbl-wrap{overflow-x:auto}
+table.script{width:100%;border-collapse:collapse;min-width:760px}
+table.script th{background:#eef1f9;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:11px 14px}
+table.script td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+table.script textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;resize:vertical;min-height:58px;background:#fbfcff}
+table.script textarea:focus{outline:2px solid var(--violet);border-color:transparent}
+.sec-badge{background:#eae7fb;color:var(--indigo);font-weight:800;border-radius:99px;padding:3px 11px;white-space:nowrap;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+/* RECURSOS */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;transition:.18s;width:100%}
+.feat:hover{transform:translateY(-3px);box-shadow:var(--sh)}.feat.on{border-color:var(--indigo);background:#f4f2ff}
+.feat .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,var(--indigo),var(--violet));display:grid;place-items:center;margin-bottom:12px}
+.feat b{display:block;font-size:15.5px;margin-bottom:4px}.feat span{font-size:13px;color:var(--mut)}
+.feat-detail{margin-top:16px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feat-detail h3{font-size:20px;margin-bottom:8px}.feat-detail p{color:var(--mut);font-size:14.5px}
+.feat-detail ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+.feat-detail li{display:flex;gap:9px}.feat-detail li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;margin-top:8px}
+/* PACOTES */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.pack{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px;position:relative;display:flex;flex-direction:column}
+.pack.pop{border-color:var(--gold);box-shadow:0 18px 40px rgba(201,162,39,.22)}
+.pack .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold2),var(--gold));color:#231a00;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 14px;white-space:nowrap}
+.pack h3{font-size:19px}.pack .sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.price{font-size:34px;font-weight:900;color:var(--navy)}.price small{font-size:14px;color:var(--mut);font-weight:600}
+.pack ul{list-style:none;display:grid;gap:9px;margin:16px 0 20px;font-size:14px;flex:1}
+.pack li{display:flex;gap:9px}.pack li svg{flex:none;margin-top:3px}.pack li.off{color:#a5b0c4}
+.pack .btn{justify-content:center;width:100%}
+.pack.sel{outline:3px solid rgba(79,70,165,.35)}
+.summary{margin-top:16px;padding:20px 22px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,var(--navy),#241d55);color:#fff;border-radius:18px}
+.summary b.big{font-size:26px;color:var(--gold2)}.summary span{color:#b9c6de;font-size:13.5px;display:block}
+/* CALCULADORA + FORM */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{padding:24px}.panel h3{font-size:19px;margin-bottom:4px}.panel .sub{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.field{margin-bottom:15px}.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fbfcff}
+.field select:focus,.field input:focus,.field textarea:focus{outline:2px solid var(--violet);border-color:transparent}
+.field .err{display:none;color:var(--bad);font-size:12.5px;margin-top:5px;font-weight:600}
+.field.invalid input,.field.invalid select{border-color:var(--bad)}.field.invalid .err{display:block}
+.checks{display:grid;gap:10px;margin-bottom:15px}
+.check{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fbfcff}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--indigo)}
+.check b{font-size:14px;display:block}.check span{font-size:12.5px;color:var(--mut)}
+.check .val{margin-left:auto;font-weight:800;color:var(--indigo);white-space:nowrap;font-size:13.5px}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.calc-out{background:#f2f0ff;border:1px solid #d9d2f7;border-radius:14px;padding:16px;margin-top:6px}
+.calc-out .row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:#3d3670}
+.calc-out .total{border-top:1px dashed #b7ade8;margin-top:8px;padding-top:10px;font-size:16px;font-weight:800;color:var(--navy)}
+.calc-out .total b{font-size:24px;color:var(--indigo)}
+/* PROCESSO */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:900;display:grid;place-items:center;margin-bottom:11px}
+.step b{display:block;font-size:15px}.step p{font-size:13px;color:var(--mut);margin:4px 0 9px}
+.step .prazo{font-size:12px;font-weight:800;color:var(--indigo);background:#eae7fb;border-radius:99px;padding:3px 10px}
+footer{background:var(--navy);color:#b9c6de;margin-top:70px}
+.foot{max-width:1180px;margin:auto;padding:34px 20px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px}
+.foot b{color:#fff}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--navy);color:#fff;border:1px solid rgba(230,200,90,.6);border-radius:14px;padding:14px 20px;font-weight:700;font-size:14.5px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:.35s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.brief-out{display:none;margin-top:16px;background:#eefaf2;border:1px solid #bfe6cf;border-radius:14px;padding:16px;font-size:14px;white-space:pre-line}
+.brief-out.show{display:block}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.board,.packs{grid-template-columns:1fr 1fr}.feat-grid,.timeline{grid-template-columns:1fr 1fr}.two,.feat-detail{grid-template-columns:1fr}}
+@media(max-width:620px){.board,.packs,.feat-grid,.timeline{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.scene{padding:18px 16px 86px}.mock{padding:12px}.nav nav{display:none}.hero{padding-top:30px}.caption{bottom:10px}}
+@media print{.faixa,header,.controls,.script-tools .btn,#toast,.nav{display:none!important}body{background:#fff}section{margin-top:26px}.card,.shot,.pack{box-shadow:none;break-inside:avoid}.player-wrap{background:#fff;color:#000;padding:0}.screen{border:1px solid #999}.caption{position:static;transform:none;width:100%;margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="faixa">Demonstração — Sérgio Murilo</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#topo"><span class="logo-mark">SM</span><span><b>SM — Sérgio Murilo</b><span>Sistemas &amp; Automação</span></span></a>
+    <nav>
+      <a href="#player">Prévia do vídeo</a><a href="#storyboard">Storyboard</a><a href="#roteiro">Roteiro</a>
+      <a href="#recursos">Recursos</a><a href="#pacotes">Pacotes</a><a href="#orcamento">Orçamento</a><a href="#pedido">Pedir o meu</a>
+    </nav>
+  </div>
+  <div class="hero" id="topo">
+    <div>
+      <p class="eyebrow">Vídeo institucional · Proposta de produção</p>
+      <h1>Vídeo de apresentação do <em>Ekklesia Gestão</em></h1>
+      <p class="lead">Um vídeo profissional de <strong>1min45s</strong> para apresentar o sistema de gestão para igrejas no YouTube, no telão do culto e nas redes sociais — com roteiro já pronto, locução, legendas e as telas reais do sistema em cena. Assista à prévia animada abaixo, cena a cena.</p>
+      <div class="hero-meta">
+        <span class="chip">Duração proposta <b>1:45</b></span>
+        <span class="chip"><b>9 cenas</b> roteirizadas</span>
+        <span class="chip">Locução <b>profissional</b></span>
+        <span class="chip">Formatos <b>16:9 · 9:16 · telão</b></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-gold" id="btnWatch" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg> Assistir à prévia</button>
+        <a class="btn btn-ghost" href="#pacotes">Ver pacotes e preços</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <h3>O que já está pronto nesta proposta</h3>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6c85a" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Roteiro completo com falas e tempo de cada cena</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6c85a" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Storyboard visual aprovado antes da gravação</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6c85a" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Prévia animada sincronizada com a legenda da locução</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6c85a" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Orçamento fechado por pacote, sem surpresa</li>
+      </ul>
+      <div class="hero-stats">
+        <div><b>9</b><span>cenas</span></div><div><b>1:45</b><span>duração</span></div><div><b>7 dias</b><span>prazo médio</span></div>
+      </div>
+    </aside>
+  </div>
+</header>
+<main>
+<!-- PLAYER -->
+<section id="player">
+  <div class="sec-head"><p class="k">Prévia animada</p><h2>Assista como o vídeo vai ficar</h2>
+  <p>Player simulado com as telas do sistema desenhadas em cena. Aperte o play: as cenas avançam sozinhas, sincronizadas com a legenda da locução. Você pode pausar, clicar na barra de progresso ou pular de cena.</p></div>
+  <div class="player-wrap">
+    <div class="player-top">
+      <div><b>Ekklesia Gestão — Vídeo de Apresentação</b><br><span>Prévia de produção · dados fictícios de demonstração</span></div>
+      <span class="live-badge" id="sceneBadge">Cena 1 de 9</span>
+    </div>
+    <div class="screen" id="screen">
+      <!-- Cena 1 -->
+      <div class="scene logo-scene" data-scene="0">
+        <div class="bigmark"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3v18M7 8h10M5 21h14M8 21v-6a4 4 0 018 0v6"/></svg></div>
+        <h3>Ekklesia <em>Gestão</em></h3>
+        <p style="color:#c7d3ea;margin-top:8px">A gestão da sua igreja, simples como deve ser.</p>
+      </div>
+      <!-- Cena 2 dashboard -->
+      <div class="scene" data-scene="1"><span class="tag">Dashboard</span><h3>Toda a igreja em <em>uma única tela</em></h3>
+        <div class="mock"><div class="mock-head"><b>Painel da Igreja Vida Nova</b><span>Domingo, 14 de dezembro</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>Membros ativos</span><b>1.284</b><br><small>+32 no mês</small></div>
+            <div class="kpi"><span>Células ativas</span><b>46</b><br><small>92% com relatório</small></div>
+            <div class="kpi"><span>Dízimos (mês)</span><b>R$ 48,2 mil</b><br><small>+8,4% vs. novembro</small></div>
+            <div class="kpi"><span>Visitantes</span><b>57</b><br><small>19 em consolidação</small></div>
+          </div>
+          <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:76%"></i><i class="g" style="height:92%"></i></div>
+        </div></div>
+      <!-- Cena 3 membros -->
+      <div class="scene" data-scene="2"><span class="tag">Membros</span><h3>Cadastro completo, <em>sem planilha perdida</em></h3>
+        <div class="mock"><div class="mock-head"><b>Membros</b><span>1.284 cadastrados · busca instantânea</span></div>
+          <table class="mini"><tr><th>Nome</th><th>Célula</th><th>Ministério</th><th>Status</th></tr>
+          <tr><td><span class="ava" style="background:#4f46a5">MC</span>Maria Clara Souza</td><td>Esperança</td><td>Louvor</td><td><span class="pill p-ok">Ativo</span></td></tr>
+          <tr><td><span class="ava" style="background:#c9a227">JP</span>João Pedro Almeida</td><td>Aliança</td><td>Mídia</td><td><span class="pill p-ok">Ativo</span></td></tr>
+          <tr><td><span class="ava" style="background:#178a50">AR</span>Ana Ribeiro Lima</td><td>—</td><td>Visitante</td><td><span class="pill p-warn">Consolidação</span></td></tr>
+          <tr><td><span class="ava" style="background:#2456b8">CS</span>Carlos Santos</td><td>Renovo</td><td>Diaconato</td><td><span class="pill p-ok">Ativo</span></td></tr></table>
+        </div></div>
+      <!-- Cena 4 células -->
+      <div class="scene" data-scene="3"><span class="tag">Células e grupos</span><h3>Células acompanhadas <em>semana a semana</em></h3>
+        <div class="mock"><div class="mock-head"><b>Células e grupos</b><span>Semana 50 · 46 células</span></div>
+          <div class="grid3">
+            <div class="mini-card"><b>Célula Esperança</b><span>Líder: Maria Clara · Ter 20h</span><div class="big">14 presentes</div><span class="pill p-ok">Relatório enviado</span></div>
+            <div class="mini-card"><b>Célula Aliança</b><span>Líder: João Pedro · Qua 19h30</span><div class="big">11 presentes</div><span class="pill p-ok">Relatório enviado</span></div>
+            <div class="mini-card"><b>Célula Renovo</b><span>Líder: Carlos Santos · Sex 20h</span><div class="big">9 presentes</div><span class="pill p-warn">Aguardando relatório</span></div>
+          </div>
+          <p style="font-size:13px;color:#64748f;margin-top:12px">Presença, visitantes e pedidos de oração registrados pelo líder direto no celular.</p>
+        </div></div>
+      <!-- Cena 5 financeiro -->
+      <div class="scene" data-scene="4"><span class="tag">Dízimos e ofertas</span><h3>Financeiro transparente, <em>do Pix ao relatório</em></h3>
+        <div class="mock"><div class="mock-head"><b>Financeiro · Dezembro</b><span>Conciliação automática</span></div>
+          <div class="grid2">
+            <div class="mini-card"><span>Entradas do mês</span><div class="big">R$ 61.480</div><span>Dízimos R$ 48.210 · Ofertas R$ 9.870 · Campanhas R$ 3.400</span></div>
+            <div class="mini-card"><span>Saídas do mês</span><div class="big">R$ 38.925</div><span>Aluguel, equipe, missões e ação social</span></div>
+          </div>
+          <table class="mini" style="margin-top:10px"><tr><th>Lançamento</th><th>Forma</th><th>Valor</th><th>Status</th></tr>
+          <tr><td>Dízimo — Maria Clara S.</td><td>Pix</td><td>R$ 420,00</td><td><span class="pill p-ok">Conciliado</span></td></tr>
+          <tr><td>Oferta de missões</td><td>Cartão</td><td>R$ 150,00</td><td><span class="pill p-ok">Conciliado</span></td></tr></table>
+        </div></div>
+      <!-- Cena 6 escalas -->
+      <div class="scene" data-scene="5"><span class="tag">Escalas</span><h3>Voluntários escalados <em>sem grupo confuso</em></h3>
+        <div class="mock"><div class="mock-head"><b>Escala do domingo · 21/12</b><span>Culto das 18h</span></div>
+          <div class="grid2">
+            <div class="mini-card"><b>Louvor</b><span>6 voluntários confirmados</span><br><span class="pill p-ok">Equipe completa</span></div>
+            <div class="mini-card"><b>Mídia e som</b><span>4 voluntários confirmados</span><br><span class="pill p-ok">Equipe completa</span></div>
+            <div class="mini-card"><b>Kids</b><span>5 de 6 confirmados</span><br><span class="pill p-warn">1 vaga aberta</span></div>
+            <div class="mini-card"><b>Recepção</b><span>8 voluntários confirmados</span><br><span class="pill p-vi">Lembrete enviado</span></div>
+          </div>
+        </div></div>
+      <!-- Cena 7 eventos -->
+      <div class="scene" data-scene="6"><span class="tag">Eventos</span><h3>Eventos com inscrição <em>e check-in por QR Code</em></h3>
+        <div class="mock"><div class="mock-head"><b>Agenda · Dezembro</b><span>Inscrições abertas</span></div>
+          <div class="cal">
+            <div><b>14</b>Culto</div><div><b>15</b>—</div><div><b>16</b>Células</div><div class="ev"><b>17</b>Vigília</div><div><b>18</b>—</div><div class="ev"><b>19</b>Jovens</div><div><b>20</b>Ensaio</div>
+            <div class="today"><b>21</b>Culto + Ceia</div><div><b>22</b>—</div><div><b>23</b>Células</div><div class="ev"><b>24</b>Cantata</div><div><b>25</b>Natal</div><div><b>26</b>—</div><div class="ev"><b>27</b>Batismo</div>
+          </div>
+          <p style="font-size:13px;color:#64748f;margin-top:12px">Conferência de Jovens: 312 inscritos · 268 check-ins realizados · lista de espera automática.</p>
+        </div></div>
+      <!-- Cena 8 app -->
+      <div class="scene" data-scene="7"><span class="tag">App do membro</span><h3>Na palma da mão <em>de cada membro</em></h3>
+        <div class="mock" style="background:transparent;box-shadow:none;padding:0;display:grid;place-items:center">
+          <div class="phone"><div class="phone-in">
+            <p>Olá, Maria Clara</p><h4>Igreja Vida Nova</h4>
+            <div class="phone-row"><span>Próximo culto</span><b>Dom 18h</b></div>
+            <div class="phone-row"><span>Minha célula</span><b>Ter 20h</b></div>
+            <div class="phone-row"><span>Minha escala</span><b>Louvor · 21/12</b></div>
+            <div class="phone-row" style="background:#eae7fb"><span>Dizimar via Pix</span><b>›</b></div>
+            <div class="phone-row"><span>Pedido de oração</span><b>›</b></div>
+          </div></div>
+        </div></div>
+      <!-- Cena 9 fechamento -->
+      <div class="scene logo-scene" data-scene="8">
+        <div class="bigmark"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3v18M7 8h10M5 21h14M8 21v-6a4 4 0 018 0v6"/></svg></div>
+        <h3>Ekklesia <em>Gestão</em></h3>
+        <p style="color:#c7d3ea;margin-top:8px">Menos papelada. Mais tempo para cuidar de pessoas.</p>
+        <p style="margin-top:16px"><span class="chip">Teste grátis por <b>14 dias</b></span> <span class="chip">ekklesia.exemplo.com.br</span></p>
+      </div>
+      <div class="caption" id="caption"><small>Locução</small><span id="captionText"></span></div>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="btnPrev" type="button" aria-label="Cena anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ctl main" id="btnPlay" type="button" aria-label="Reproduzir ou pausar"><svg id="icoPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><svg id="icoPause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button class="ctl" id="btnNext" type="button" aria-label="Próxima cena"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <div class="progress" id="progress" role="slider" aria-label="Progresso do vídeo"><i id="progFill"></i><em id="progDot" style="left:0%"></em></div>
+      <span class="time"><span id="tNow">0:00</span> / <span id="tTotal">1:45</span></span>
+    </div>
+    <p class="scene-now" style="margin-top:10px">Agora: <b id="sceneNowName">Abertura</b> · <span id="sceneNowDesc"></span></p>
+  </div>
+</section>
+<!-- STORYBOARD -->
+<section id="storyboard">
+  <div class="sec-head"><p class="k">Storyboard</p><h2>As 9 cenas do vídeo, quadro a quadro</h2>
+  <p>Clique em qualquer cena para o player pular direto para ela. É este storyboard que você aprova antes de gravarmos — nada é produzido sem o seu “pode seguir”.</p></div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- ROTEIRO -->
+<section id="roteiro">
+  <div class="sec-head"><p class="k">Roteiro da locução</p><h2>Edite as falas e veja o tempo mudar</h2>
+  <p>Texto completo da locução, cena a cena. Edite qualquer fala: o tempo estimado de leitura (150 palavras por minuto) e a duração total do vídeo são recalculados na hora. Suas edições ficam salvas neste navegador.</p></div>
+  <div class="script-tools">
+    <button class="btn btn-navy" id="btnCsv" type="button">Exportar roteiro em CSV</button>
+    <button class="btn btn-line" id="btnPrint" type="button">Imprimir / salvar em PDF</button>
+    <button class="btn btn-line" id="btnResetScript" type="button">Restaurar roteiro original</button>
+    <div class="script-total">Duração estimada da locução: <b id="scriptTotal">1:45</b> <span id="scriptWords" style="color:#b9c6de"></span></div>
+  </div>
+  <div class="card tbl-wrap">
+    <table class="script">
+      <thead><tr><th style="width:110px">Cena</th><th style="width:120px">Tempo no vídeo</th><th>Fala da locução (editável)</th><th style="width:130px">Leitura</th></tr></thead>
+      <tbody id="scriptBody"></tbody>
+    </table>
+  </div>
+  <p class="note">Referência de produção: locução institucional em português, ritmo calmo e acolhedor, pausas de respiro entre as cenas para a trilha aparecer. Se a duração passar de 2 minutos, sugerimos o pacote Premium ou enxugar duas falas.</p>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="sec-head"><p class="k">O que aparece na tela</p><h2>Recursos do sistema destacados no vídeo</h2>
+  <p>Cada recurso vira uma cena com a tela real do sistema em destaque, zoom suave e chamada na legenda. Clique para ver como cada um é apresentado.</p></div>
+  <div class="feat-grid" id="featGrid"></div>
+  <div class="card feat-detail" id="featDetail"></div>
+</section>
+
+<!-- PACOTES -->
+<section id="pacotes">
+  <div class="sec-head"><p class="k">Pacotes de produção</p><h2>Escolha o tamanho do seu vídeo</h2>
+  <p>Preços fechados de demonstração, já com roteiro, storyboard e edição inclusos. Selecione um pacote para ver o resumo do orçamento.</p></div>
+  <div class="packs" id="packs"></div>
+  <div class="summary" id="packSummary"></div>
+</section>
+
+<!-- CALCULADORA + PROCESSO -->
+<section id="orcamento">
+  <div class="sec-head"><p class="k">Orçamento sob medida</p><h2>Monte o vídeo do seu jeito</h2>
+  <p>Ajuste duração, locução e extras: o preço estimado é calculado na hora, item a item, sem letra miúda.</p></div>
+  <div class="two">
+    <div class="card panel">
+      <h3>Calculadora de orçamento</h3>
+      <p class="sub">Base: produção completa com roteiro, gravação de tela e edição.</p>
+      <div class="field">
+        <label for="calcDur">Duração do vídeo: <span id="calcDurLabel">1min45s</span></label>
+        <input type="range" id="calcDur" min="30" max="300" step="15" value="105">
+      </div>
+      <div class="field">
+        <label for="calcVoice">Locução</label>
+        <select id="calcVoice">
+          <option value="0">Sem locução (só texto na tela e trilha)</option>
+          <option value="180">Voz gerada por IA de alta qualidade (+R$ 180)</option>
+          <option value="450" selected>Locutor profissional (+R$ 450)</option>
+          <option value="780">Locutor profissional + versão em espanhol (+R$ 780)</option>
+        </select>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="calcSubs" checked><span><b>Legendas embutidas</b><span>Português, revisadas à mão</span></span><span class="val">+R$ 120</span></label>
+        <label class="check"><input type="checkbox" id="calcVertical" checked><span><b>Versão vertical 9:16</b><span>Reels, TikTok e Shorts, reenquadrada</span></span><span class="val">+R$ 260</span></label>
+        <label class="check"><input type="checkbox" id="calcTelao"><span><b>Versão para telão</b><span>Sem áudio, letras grandes, loop para o culto</span></span><span class="val">+R$ 190</span></label>
+        <label class="check"><input type="checkbox" id="calcThumb"><span><b>Capa e miniaturas</b><span>Thumbnail do YouTube + capa do Reels</span></span><span class="val">+R$ 90</span></label>
+      </div>
+      <div class="field">
+        <label for="calcRush">Prazo de entrega</label>
+        <select id="calcRush">
+          <option value="1" selected>Normal — 7 dias úteis</option>
+          <option value="1.25">Acelerado — 4 dias úteis (+25%)</option>
+          <option value="1.5">Urgente — 48 horas (+50%)</option>
+        </select>
+      </div>
+      <div class="calc-out" id="calcOut"></div>
+    </div>
+    <div>
+      <div class="card panel" style="margin-bottom:18px">
+        <h3>Como funciona a produção</h3>
+        <p class="sub">Você aprova em duas etapas — roteiro e primeira versão — antes da entrega final.</p>
+        <div class="timeline" style="grid-template-columns:1fr 1fr" id="timeline"></div>
+      </div>
+      <div class="card panel">
+        <h3>Entregáveis padrão</h3>
+        <p class="sub">Arquivos finais prontos para publicar, sem marca d’água.</p>
+        <ul style="list-style:none;display:grid;gap:9px;font-size:14.5px">
+          <li>• Vídeo master em MP4 Full HD (1920×1080)</li>
+          <li>• Versões nos formatos do pacote escolhido</li>
+          <li>• Arquivo de legenda (.srt) para o YouTube</li>
+          <li>• Roteiro final em PDF e planilha</li>
+          <li>• Trilha licenciada para uso comercial</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="sec-head"><p class="k">Briefing rápido</p><h2>Peça o vídeo do seu sistema</h2>
+  <p>Preencha em menos de um minuto. Nesta demonstração nada é enviado de verdade: o pedido fica salvo neste navegador e você vê o resumo na tela.</p></div>
+  <div class="two">
+    <form class="card panel" id="briefForm" novalidate>
+      <h3>Dados do pedido</h3>
+      <p class="sub">Respondemos em até 1 dia útil com a proposta fechada.</p>
+      <div class="field" id="fOrg"><label for="inOrg">Igreja ou empresa *</label>
+        <input id="inOrg" type="text" placeholder="Ex.: Igreja Vida Nova — Umuarama/PR" autocomplete="organization">
+        <p class="err">Informe o nome da igreja ou empresa.</p></div>
+      <div class="field" id="fName"><label for="inName">Seu nome *</label>
+        <input id="inName" type="text" placeholder="Ex.: Pr. Daniel Ferreira" autocomplete="name">
+        <p class="err">Informe o seu nome.</p></div>
+      <div class="field" id="fWhats"><label for="inWhats">WhatsApp (com DDD) *</label>
+        <input id="inWhats" type="tel" placeholder="Ex.: (44) 99999-0000" autocomplete="tel">
+        <p class="err">Informe um WhatsApp válido com DDD (10 ou 11 dígitos).</p></div>
+      <div class="field" id="fPack"><label for="inPack">Pacote escolhido *</label>
+        <select id="inPack">
+          <option value="">Selecione…</option>
+          <option>Essencial — R$ 890</option>
+          <option selected>Profissional — R$ 1.490</option>
+          <option>Premium — R$ 2.490</option>
+          <option>Sob medida (calculadora)</option>
+        </select>
+        <p class="err">Escolha um pacote.</p></div>
+      <div class="field"><label for="inObs">Observações</label>
+        <textarea id="inObs" rows="4" placeholder="Ex.: queremos destacar células e dízimo via Pix; o vídeo vai passar no telão da conferência de jovens."></textarea></div>
+      <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Enviar briefing</button>
+      <div class="brief-out" id="briefOut"></div>
+    </form>
+    <div class="card panel">
+      <h3>Resumo do seu pedido</h3>
+      <p class="sub">Atualizado conforme você escolhe o pacote e usa a calculadora.</p>
+      <div class="calc-out" id="orderSummary"></div>
+      <p class="note">Pagamento facilitado: 50% na aprovação do roteiro e 50% na entrega dos arquivos finais, via Pix. Nota e contrato simples inclusos.</p>
+      <p class="note"><strong>SM — Sérgio Murilo | Sistemas &amp; Automação.</strong> Vídeos de apresentação, sistemas sob medida e automação de processos para igrejas e empresas.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="foot">
+    <div><b>SM — Sérgio Murilo</b> · Sistemas &amp; Automação<br>Demonstração com dados fictícios: “Ekklesia Gestão”, Igreja Vida Nova e valores são exemplos.</div>
+    <div>Vídeo institucional · Roteiro · Storyboard · Locução · Edição</div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const fmtDur=s=>{const m=Math.floor(s/60),r=s%60;return m?m+"min"+(r?String(r).padStart(2,"0")+"s":""):r+"s"};
+const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3600)}
+
+/* ---------- DADOS DAS CENAS ---------- */
+const SCENES=[
+ {name:"Abertura",start:0,end:8,grad:"linear-gradient(140deg,#241d55,#4f46a5)",visual:"Logo do Ekklesia Gestão surge sobre fundo índigo, com a frase de posicionamento e trilha suave subindo.",voice:"Você já imaginou a gestão da sua igreja funcionando sem planilhas, sem papelada e sem retrabalho?"},
+ {name:"Dashboard",start:8,end:22,grad:"linear-gradient(140deg,#0b1e3a,#2456b8)",visual:"Tela do painel principal com membros, células, dízimos e visitantes; gráfico de crescimento em destaque.",voice:"Este é o Ekklesia Gestão. Em uma única tela, a liderança acompanha membros, células, financeiro e visitantes, em tempo real."},
+ {name:"Membros",start:22,end:36,grad:"linear-gradient(140deg,#123a6d,#4f46a5)",visual:"Lista de membros com busca instantânea, foto, célula, ministério e status de consolidação.",voice:"O cadastro de membros é completo: dados pessoais, família, célula, ministério e histórico de participação, sempre atualizados."},
+ {name:"Células e grupos",start:36,end:50,grad:"linear-gradient(140deg,#2b2470,#6d5bd0)",visual:"Cartões das células da semana com presença, líderes e status do relatório de cada grupo.",voice:"As células enviam o relatório direto do celular: presença, visitantes e pedidos de oração chegam na hora para a supervisão."},
+ {name:"Dízimos e ofertas",start:50,end:66,grad:"linear-gradient(140deg,#0b1e3a,#8a6d00)",visual:"Financeiro do mês com entradas e saídas, dízimo via Pix conciliado automaticamente e relatório pronto.",voice:"Dízimos e ofertas entram por Pix ou cartão e são conciliados automaticamente, com relatórios claros para a tesouraria e para a igreja."},
+ {name:"Escalas de voluntários",start:66,end:80,grad:"linear-gradient(140deg,#1a3260,#178a50)",visual:"Escala do culto de domingo por ministério, com confirmações e vaga aberta sinalizada.",voice:"As escalas de voluntários ficam organizadas por ministério, com confirmação e lembrete automático para ninguém faltar."},
+ {name:"Eventos",start:80,end:92,grad:"linear-gradient(140deg,#4f46a5,#9a4fa5)",visual:"Calendário de eventos do mês e números de inscrição e check-in da conferência de jovens.",voice:"Eventos têm inscrição online, pagamento integrado e check-in por QR Code na porta, sem fila e sem lista impressa."},
+ {name:"App do membro",start:92,end:100,grad:"linear-gradient(140deg,#241d55,#c9a227)",visual:"Celular com o app do membro: culto, célula, escala, dízimo via Pix e pedido de oração.",voice:"E cada membro acompanha tudo pelo aplicativo: cultos, célula, escala e dízimo, na palma da mão."},
+ {name:"Fechamento",start:100,end:105,grad:"linear-gradient(140deg,#0b1e3a,#241d55)",visual:"Logo final, slogan, chamada para teste grátis de 14 dias e endereço do site.",voice:"Ekklesia Gestão. Menos papelada, mais tempo para cuidar de pessoas."}
+];
+const TOTAL=105;
+
+/* ---------- PLAYER ---------- */
+let cur=0, playing=false, pos=0, timer=null, lastTick=0;
+const sceneEls=$$(".scene");
+function sceneAt(t){let i=SCENES.findIndex(s=>t>=s.start&&t<s.end);return i<0?SCENES.length-1:i}
+function renderPlayer(){
+  const i=sceneAt(pos);
+  if(i!==cur||!sceneEls[cur].classList.contains("on")){
+    cur=i;
+    sceneEls.forEach((el,j)=>el.classList.toggle("on",j===cur));
+    $("#captionText").textContent=SCENES[cur].voice;
+    $("#sceneBadge").textContent="Cena "+(cur+1)+" de "+SCENES.length;
+    $("#sceneNowName").textContent=SCENES[cur].name;
+    $("#sceneNowDesc").textContent=SCENES[cur].visual;
+    $$(".shot").forEach((el,j)=>el.classList.toggle("on",j===cur));
+  }
+  const pct=(pos/TOTAL)*100;
+  $("#progFill").style.width=pct+"%";
+  $("#progDot").style.left=pct+"%";
+  $("#tNow").textContent=fmtT(pos);
+  $("#tTotal").textContent=fmtT(TOTAL);
+}
+function setPlaying(on){
+  playing=on;
+  $("#icoPlay").style.display=on?"none":"block";
+  $("#icoPause").style.display=on?"block":"none";
+  if(on){
+    if(pos>=TOTAL)pos=0;
+    lastTick=performance.now();
+    clearInterval(timer);
+    timer=setInterval(()=>{
+      const now=performance.now();
+      pos+=(now-lastTick)/1000; lastTick=now;
+      if(pos>=TOTAL){pos=TOTAL;renderPlayer();setPlaying(false);toast("Prévia concluída. Gostou? Veja os pacotes abaixo.");return}
+      renderPlayer();
+    },100);
+  }else clearInterval(timer);
+}
+function jumpToScene(i,play){
+  pos=SCENES[i].start+0.01; cur=-1; renderPlayer();
+  if(play&&!playing)setPlaying(true);
+  if(play)lastTick=performance.now();
+}
+$("#btnPlay").addEventListener("click",()=>setPlaying(!playing));
+$("#btnNext").addEventListener("click",()=>jumpToScene(Math.min(SCENES.length-1,sceneAt(pos)+1),playing));
+$("#btnPrev").addEventListener("click",()=>jumpToScene(Math.max(0,sceneAt(pos)-1),playing));
+$("#progress").addEventListener("click",e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  pos=Math.min(TOTAL,Math.max(0,(e.clientX-r.left)/r.width*TOTAL));
+  cur=-1;renderPlayer();lastTick=performance.now();
+});
+$("#btnWatch").addEventListener("click",()=>{
+  document.getElementById("player").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>{pos=0;cur=-1;renderPlayer();setPlaying(true)},450);
+});
+
+/* ---------- STORYBOARD ---------- */
+$("#board").innerHTML=SCENES.map((s,i)=>`
+ <button type="button" class="shot" data-i="${i}" aria-label="Ir para a cena ${i+1}: ${s.name}">
+   <span class="thumb" style="background:${s.grad}">
+     <span class="num">Cena ${i+1}</span><span class="tc">${fmtT(s.start)}–${fmtT(s.end)}</span>
+     <span class="skel"><i></i><i></i><i></i></span><b>${s.name}</b>
+   </span>
+   <span class="shot-body"><p>${s.visual}</p><blockquote>“${s.voice}”</blockquote></span>
+ </button>`).join("");
+$$(".shot").forEach(el=>el.addEventListener("click",()=>{
+  jumpToScene(+el.dataset.i,true);
+  document.getElementById("player").scrollIntoView({behavior:"smooth"});
+  toast("Cena "+(+el.dataset.i+1)+" — "+SCENES[+el.dataset.i].name);
+}));
+
+/* ---------- ROTEIRO EDITÁVEL ---------- */
+const LS_SCRIPT="sm-video-igrejas-roteiro";
+let scriptVoices=SCENES.map(s=>s.voice);
+try{
+  const saved=JSON.parse(localStorage.getItem(LS_SCRIPT)||"null");
+  if(Array.isArray(saved)&&saved.length===SCENES.length)scriptVoices=saved;
+}catch(e){}
+const wordsOf=t=>(t.trim().match(/\S+/g)||[]).length;
+const readSecs=t=>wordsOf(t)/2.5; /* 150 palavras/min */
+function renderScript(){
+  $("#scriptBody").innerHTML=SCENES.map((s,i)=>`
+   <tr>
+     <td><strong>${i+1}. ${s.name}</strong></td>
+     <td>${fmtT(s.start)}–${fmtT(s.end)}</td>
+     <td><textarea data-i="${i}" aria-label="Fala da cena ${i+1}">${scriptVoices[i].replace(/</g,"&lt;")}</textarea></td>
+     <td><span class="sec-badge" id="sec-${i}">${readSecs(scriptVoices[i]).toFixed(0)}s</span><br><small style="color:#64748f" id="w-${i}">${wordsOf(scriptVoices[i])} palavras</small></td>
+   </tr>`).join("");
+  $$("#scriptBody textarea").forEach(ta=>ta.addEventListener("input",()=>{
+    const i=+ta.dataset.i;
+    scriptVoices[i]=ta.value;
+    $("#sec-"+i).textContent=readSecs(ta.value).toFixed(0)+"s";
+    $("#w-"+i).textContent=wordsOf(ta.value)+" palavras";
+    updateScriptTotal();
+    try{localStorage.setItem(LS_SCRIPT,JSON.stringify(scriptVoices))}catch(e){}
+  }));
+  updateScriptTotal();
+}
+function updateScriptTotal(){
+  const secs=scriptVoices.reduce((a,t)=>a+readSecs(t),0);
+  const words=scriptVoices.reduce((a,t)=>a+wordsOf(t),0);
+  $("#scriptTotal").textContent=fmtT(secs);
+  $("#scriptWords").textContent="· "+words+" palavras";
+}
+$("#btnResetScript").addEventListener("click",()=>{
+  scriptVoices=SCENES.map(s=>s.voice);
+  try{localStorage.removeItem(LS_SCRIPT)}catch(e){}
+  renderScript();toast("Roteiro original restaurado.");
+});
+$("#btnPrint").addEventListener("click",()=>window.print());
+$("#btnCsv").addEventListener("click",()=>{
+  const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[["Cena","Nome","Tempo no video","Descricao visual","Fala da locucao","Palavras","Leitura estimada (s)"].join(";")];
+  SCENES.forEach((s,i)=>lines.push([i+1,esc(s.name),esc(fmtT(s.start)+"-"+fmtT(s.end)),esc(s.visual),esc(scriptVoices[i]),wordsOf(scriptVoices[i]),readSecs(scriptVoices[i]).toFixed(0)].join(";")));
+  const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="roteiro-storyboard-ekklesia-gestao.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("CSV do roteiro e storyboard exportado.");
+});
+
+/* ---------- RECURSOS ---------- */
+const CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#178a50" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>';
+const ICONS={
+ users:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5a3.5 3.5 0 010 6.6M18.5 15.4c1.6.7 2.6 2.2 3 4.6"/></svg>',
+ home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>',
+ money:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
+ cal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ ticket:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/></svg>',
+ chart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+ phone:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+ shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+const FEATURES=[
+ {icon:"users",name:"Membros e consolidação",short:"Cadastro completo e acompanhamento de visitantes.",scene:"Cena 3 · 0:22–0:36",desc:"Na tela: a lista de membros com busca instantânea, enquanto a legenda destaca o fim das planilhas soltas. Um visitante em consolidação aparece sinalizado para a equipe de integração.",points:["Cadastro com família, célula e ministério","Funil de consolidação de visitantes","Aniversariantes e alertas automáticos","Busca instantânea por nome ou telefone"]},
+ {icon:"home",name:"Células e grupos",short:"Relatório semanal direto do celular do líder.",scene:"Cena 4 · 0:36–0:50",desc:"Na tela: os cartões das células da semana ganham o selo “relatório enviado” um a um, mostrando a supervisão enxergando tudo sem cobrar ninguém no grupo de mensagens.",points:["Presença e visitantes por reunião","Pedidos de oração registrados","Multiplicação e árvore de supervisão","Alerta de célula sem relatório"]},
+ {icon:"money",name:"Financeiro: dízimos e ofertas",short:"Pix e cartão conciliados automaticamente.",scene:"Cena 5 · 0:50–1:06",desc:"Na tela: entradas e saídas do mês, com o dízimo via Pix sendo conciliado ao vivo. A cena reforça transparência para a tesouraria e para a igreja.",points:["Dízimo e oferta por Pix ou cartão","Conciliação bancária automática","Centros de custo e campanhas","Relatório mensal pronto para apresentar"]},
+ {icon:"cal",name:"Escalas de voluntários",short:"Equipes completas, sem confusão no grupo.",scene:"Cena 6 · 1:06–1:20",desc:"Na tela: a escala do culto de domingo por ministério, com confirmações chegando e a única vaga aberta destacada para ser preenchida.",points:["Escala por ministério e culto","Confirmação e troca entre voluntários","Lembrete automático no WhatsApp","Histórico de quem serviu"]},
+ {icon:"ticket",name:"Eventos e inscrições",short:"Inscrição online e check-in por QR Code.",scene:"Cena 7 · 1:20–1:32",desc:"Na tela: o calendário do mês e os números da conferência — inscritos e check-ins subindo — para mostrar o evento organizado do início ao fim.",points:["Página de inscrição do evento","Pagamento integrado e lista de espera","Check-in por QR Code na porta","Certificado e pesquisa pós-evento"]},
+ {icon:"chart",name:"Relatórios da liderança",short:"Crescimento da igreja em gráficos claros.",scene:"Cena 2 · 0:08–0:22",desc:"Na tela: o dashboard de abertura do vídeo, com os quatro números que a liderança olha toda semana e o gráfico de crescimento em destaque.",points:["Painel com os indicadores-chave","Frequência de cultos e células","Comparativo mês a mês","Exportação para reunião de liderança"]},
+ {icon:"phone",name:"App do membro",short:"Culto, célula, escala e dízimo no celular.",scene:"Cena 8 · 1:32–1:40",desc:"Na tela: o celular do membro com a próxima escala e o botão de dizimar via Pix — a cena que conecta o sistema à vida real da igreja.",points:["Agenda pessoal e da célula","Escala e confirmação de presença","Dízimo e oferta pelo app","Pedido de oração e avisos"]},
+ {icon:"shield",name:"Segurança e permissões",short:"Cada equipe vê só o que precisa ver.",scene:"Citado no fechamento · 1:40–1:45",desc:"Na tela: entra como selo de confiança no fechamento, junto da chamada para o teste grátis — dado de membro e financeiro protegido por perfil de acesso.",points:["Permissões por função e ministério","Backup automático diário","Registro de quem alterou o quê","Acesso protegido por senha e código"]}
+];
+let featSel=0;
+function renderFeatures(){
+  $("#featGrid").innerHTML=FEATURES.map((f,i)=>`
+   <button type="button" class="feat ${i===featSel?"on":""}" data-i="${i}">
+     <span class="ic">${ICONS[f.icon]}</span><b>${f.name}</b><span>${f.short}</span>
+   </button>`).join("");
+  $$(".feat").forEach(el=>el.addEventListener("click",()=>{featSel=+el.dataset.i;renderFeatures()}));
+  const f=FEATURES[featSel];
+  $("#featDetail").innerHTML=`
+   <div><span class="pill p-vi">${f.scene}</span><h3 style="margin-top:10px">${f.name}</h3><p>${f.desc}</p></div>
+   <ul>${f.points.map(p=>"<li>"+p+"</li>").join("")}</ul>`;
+}
+
+/* ---------- PACOTES ---------- */
+const PACKS=[
+ {name:"Essencial",price:890,sub:"Para apresentar o sistema de forma direta",items:[["Vídeo de até 60 segundos",1],["Locução gerada por IA",1],["Legendas embutidas",1],["Trilha licenciada",1],["1 revisão",1],["Formato YouTube 16:9",1],["Versão vertical Reels/TikTok",0],["Versão para telão sem áudio",0]]},
+ {name:"Profissional",price:1490,sub:"O formato desta proposta, completo",pop:1,items:[["Vídeo de até 2 minutos (1:45)",1],["Locutor profissional",1],["Legendas embutidas + arquivo .srt",1],["Trilha licenciada premium",1],["2 revisões",1],["YouTube 16:9 Full HD",1],["Versão vertical 9:16 (Reels/TikTok)",1],["Versão para telão sem áudio",0]]},
+ {name:"Premium",price:2490,sub:"Campanha completa de lançamento",items:[["Vídeo de até 3 minutos",1],["Locutor profissional + espanhol",1],["Legendas PT + ES + arquivo .srt",1],["Trilha licenciada premium",1],["Revisões ilimitadas por 15 dias",1],["YouTube 16:9 Full HD",1],["Versão vertical 9:16 + cortes de 15s",1],["Versão para telão sem áudio",1]]}
+];
+let packSel=1;
+function renderPacks(){
+  $("#packs").innerHTML=PACKS.map((p,i)=>`
+   <article class="pack ${p.pop?"pop":""} ${i===packSel?"sel":""}">
+     ${p.pop?'<span class="flag">Mais escolhido</span>':""}
+     <h3>${p.name}</h3><p class="sub">${p.sub}</p>
+     <p class="price">${BRL(p.price)} <small>/ vídeo</small></p>
+     <ul>${p.items.map(it=>`<li class="${it[1]?"":"off"}">${it[1]?CHECK:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a5b0c4" stroke-width="3"><path d="M5 5l14 14M19 5L5 19"/></svg>'}${it[0]}</li>`).join("")}</ul>
+     <button type="button" class="btn ${i===packSel?"btn-gold":"btn-navy"}" data-pack="${i}">${i===packSel?"Pacote selecionado":"Selecionar "+p.name}</button>
+   </article>`).join("");
+  $$("[data-pack]").forEach(b=>b.addEventListener("click",()=>{
+    packSel=+b.dataset.pack;renderPacks();renderOrder();
+    const sel=$("#inPack");sel.selectedIndex=packSel+1;
+    toast("Pacote "+PACKS[packSel].name+" selecionado: "+BRL(PACKS[packSel].price)+".");
+  }));
+  const p=PACKS[packSel];
+  $("#packSummary").innerHTML=`
+   <div><span>Pacote escolhido</span><b class="big">${p.name}</b></div>
+   <div><span>Investimento</span><b class="big">${BRL(p.price)}</b></div>
+   <div><span>Entrada (50% no roteiro)</span><b class="big">${BRL(p.price/2)}</b></div>
+   <div style="margin-left:auto"><a class="btn btn-gold" href="#pedido">Pedir este pacote</a></div>`;
+}
+
+/* ---------- CALCULADORA ---------- */
+function calc(){
+  const dur=+$("#calcDur").value;
+  $("#calcDurLabel").textContent=fmtDur(dur);
+  const base=590+Math.round(dur*3.2);
+  const voice=+$("#calcVoice").value;
+  const extras=($("#calcSubs").checked?120:0)+($("#calcVertical").checked?260:0)+($("#calcTelao").checked?190:0)+($("#calcThumb").checked?90:0);
+  const rush=+$("#calcRush").value;
+  const subtotal=base+voice+extras;
+  const total=Math.round(subtotal*rush);
+  const rushVal=total-subtotal;
+  const voiceName=$("#calcVoice").selectedOptions[0].textContent.split(" (+")[0];
+  $("#calcOut").innerHTML=`
+   <div class="row"><span>Produção base (${fmtDur(dur)} · roteiro, gravação e edição)</span><b>${BRL(base)}</b></div>
+   <div class="row"><span>Locução — ${voiceName}</span><b>${BRL(voice)}</b></div>
+   <div class="row"><span>Extras selecionados</span><b>${BRL(extras)}</b></div>
+   ${rushVal?`<div class="row"><span>Taxa de prazo acelerado</span><b>${BRL(rushVal)}</b></div>`:""}
+   <div class="row total"><span>Preço estimado</span><b>${BRL(total)}</b></div>
+   <div class="row"><span>Entrada de 50% na aprovação do roteiro</span><b>${BRL(total/2)}</b></div>`;
+  return total;
+}
+["calcDur","calcVoice","calcSubs","calcVertical","calcTelao","calcThumb","calcRush"].forEach(id=>{
+  $("#"+id).addEventListener("input",()=>{calc();renderOrder()});
+  $("#"+id).addEventListener("change",()=>{calc();renderOrder()});
+});
+
+/* ---------- PROCESSO ---------- */
+const STEPS=[
+ ["Briefing","Conversa rápida para entender o sistema, o público e onde o vídeo vai passar.","Dia 1"],
+ ["Roteiro","Falas escritas e aprovadas por você antes de qualquer gravação.","Dias 1–2"],
+ ["Storyboard","Cada cena desenhada e aprovada, como nesta página.","Dia 2"],
+ ["Gravação de tela","Captura das telas reais do sistema, com dados de exemplo.","Dia 3"],
+ ["Edição","Montagem, zooms, chamadas na tela e trilha licenciada.","Dias 3–5"],
+ ["Locução","Gravação da voz e sincronização com as cenas.","Dia 5"],
+ ["Revisão","Você assiste à primeira versão e pede os ajustes do pacote.","Dias 5–6"],
+ ["Entrega","Arquivos finais em todos os formatos contratados.","Dia 7"]
+];
+$("#timeline").innerHTML=STEPS.map((s,i)=>`
+ <div class="step"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p><span class="prazo">${s[2]}</span></div>`).join("");
+
+/* ---------- RESUMO DO PEDIDO + FORM ---------- */
+function renderOrder(){
+  const p=PACKS[packSel];
+  const calcTotal=calc();
+  $("#orderSummary").innerHTML=`
+   <div class="row"><span>Vídeo</span><b>Ekklesia Gestão — apresentação</b></div>
+   <div class="row"><span>Pacote selecionado</span><b>${p.name} · ${BRL(p.price)}</b></div>
+   <div class="row"><span>Na calculadora sob medida</span><b>${BRL(calcTotal)}</b></div>
+   <div class="row"><span>Prazo estimado</span><b>7 dias úteis</b></div>
+   <div class="row total"><span>Entrada para começar</span><b>${BRL(p.price/2)}</b></div>`;
+}
+const LS_BRIEF="sm-video-igrejas-briefing";
+function setInvalid(id,bad){$("#"+id).classList.toggle("invalid",bad);return !bad}
+$("#briefForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const org=$("#inOrg").value.trim(), name=$("#inName").value.trim(),
+        whats=$("#inWhats").value.replace(/\D/g,""), pack=$("#inPack").value,
+        obs=$("#inObs").value.trim();
+  let ok=true;
+  ok=setInvalid("fOrg",org.length<3)&&ok;
+  ok=setInvalid("fName",name.length<3)&&ok;
+  ok=setInvalid("fWhats",!(whats.length===10||whats.length===11))&&ok;
+  ok=setInvalid("fPack",!pack)&&ok;
+  if(!ok){toast("Confira os campos destacados do briefing.");return}
+  const data={igrejaEmpresa:org,nome:name,whatsapp:$("#inWhats").value.trim(),pacote:pack,observacoes:obs,calculadora:BRL(calc()),enviadoEm:new Date().toLocaleString("pt-BR")};
+  try{localStorage.setItem(LS_BRIEF,JSON.stringify(data))}catch(err){}
+  const out=$("#briefOut");
+  out.textContent="Briefing registrado (demonstração — nada foi enviado de verdade).\n"
+    +"Igreja/empresa: "+org+"\nResponsável: "+name+"\nWhatsApp: "+data.whatsapp
+    +"\nPacote: "+pack+"\nEstimativa na calculadora: "+data.calculadora
+    +(obs?"\nObservações: "+obs:"")
+    +"\nPróximo passo: proposta fechada em até 1 dia útil e início pelo roteiro.";
+  out.classList.add("show");
+  toast("Briefing recebido, "+name.split(" ")[0]+"! Resumo salvo nesta página.");
+});
+["inOrg","inName","inWhats","inPack"].forEach(id=>{
+  $("#"+id).addEventListener("input",e=>e.target.closest(".field").classList.remove("invalid"));
+});
+try{
+  const prev=JSON.parse(localStorage.getItem(LS_BRIEF)||"null");
+  if(prev){
+    $("#inOrg").value=prev.igrejaEmpresa||"";$("#inName").value=prev.nome||"";
+    $("#inWhats").value=prev.whatsapp||"";$("#inObs").value=prev.observacoes||"";
+    if(prev.pacote)$("#inPack").value=prev.pacote;
+  }
+}catch(e){}
+
+/* ---------- INÍCIO ---------- */
+renderScript();
+renderFeatures();
+renderPacks();
+renderOrder();
+cur=-1;renderPlayer();
+</script>
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetLaudos — Cadastro Veterinário e Emissão de Laudos | SM — Sérgio Murilo</title>
+<meta name="description" content="Demonstração de sistema de cadastro veterinário e emissão de laudos clínicos e laboratoriais. SM — Sérgio Murilo | Sistemas & Automação.">
+<style>:root{--navy:#0b2340;--navy2:#12325c;--teal:#0e7c6b;--teal2:#0a5f52;--ts:#e3f3ef;--gold:#c9a227;--gs:#fbf3d9;--bg:#eef3f2;--ink:#17242e;--muted:#63727e;--line:#d9e3e0;--red:#b3261e;--rs:#fdecea;--amber:#9a6a00;--as:#fff4d6;--green:#177245;--gns:#e5f4ec;--bs:#e7eefb;--rad:14px;--shadow:0 8px 28px rgba(11,35,64,.12);--shs:0 2px 10px rgba(11,35,64,.07)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid rgba(14,124,107,.45);outline-offset:2px}.ds{background:linear-gradient(90deg,var(--navy),var(--navy2) 55%,var(--teal2));color:#fff;text-align:center;padding:9px 14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}.ds .dot{color:var(--gold);margin:0 8px}.ds small{display:block;text-transform:none;letter-spacing:0;font-weight:500;opacity:.88;font-size:12px}.app{display:flex;min-height:calc(100vh - 52px)}.sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,var(--navy),#0d2c50 62%,var(--teal2) 130%);color:#dbe7f2;padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:calc(100vh - 52px);overflow-y:auto}.brand{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}.bm{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#e6c85a);color:var(--navy);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}.brand h1{font-size:16.5px;color:#fff}.brand p{font-size:11.5px;color:#a9c3d8;margin-top:2px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#cfe0ee;padding:10.5px 12px;border-radius:10px;font-weight:600;font-size:14px}.nav button svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.nav button:hover{background:rgba(255,255,255,.09);color:#fff}.nav button.active{background:linear-gradient(90deg,rgba(201,162,39,.24),rgba(14,124,107,.34));color:#fff;box-shadow:inset 3px 0 0 var(--gold)}.nav .badge{margin-left:auto;background:var(--gold);color:var(--navy);font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}.sf{margin-top:auto;display:flex;flex-direction:column;gap:9px}.sf .hint{font-size:11.5px;color:#9db8cc}.main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1320px;margin:0 auto;width:100%}.ph{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}.ph h2{font-size:27px;color:var(--navy);line-height:1.15}.ph .sub{color:var(--muted);margin-top:4px;max-width:680px}.eb{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}.section{display:none}.section.active{display:block;}to{opacity:1;transform:none}}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 17px;font-weight:700;font-size:14px;background:var(--teal);color:#fff;text-decoration:none}.btn:hover{filter:brightness(1.08)}.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.btn.navy{background:var(--navy)}.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#fff;border-color:var(--line);color:var(--navy)}.btn.danger{background:var(--red)}.btn.light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;width:100%}.card{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shs);padding:20px}.card h3{font-size:16.5px;color:var(--navy);margin-bottom:4px}.card .cs{color:var(--muted);font-size:13px;margin-bottom:14px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12.5px;font-weight:700;color:var(--navy)}.field label .req{color:var(--red)}.field .help{font-size:11.5px;color:var(--muted)}input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=search],select,textarea{border:1px solid #c6d4d0;border-radius:9px;padding:9.5px 12px;background:#fff;width:100%}textarea{resize:vertical;min-height:76px}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,107,.16);outline:none}input.invalid,select.invalid,textarea.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,38,30,.14)}.sbx{position:relative;min-width:230px;flex:1;max-width:380px}.sbx svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}.sbx input{padding-left:36px}.fsel{width:auto;min-width:150px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{display:inline-flex;font-size:11.5px;font-weight:800;border-radius:99px;padding:2.5px 10px;white-space:nowrap}.pill.green{background:var(--gns);color:var(--green)}.pill.amber{background:var(--as);color:var(--amber)}.pill.red{background:var(--rs);color:var(--red)}.pill.blue{background:var(--bs);color:var(--navy2)}.pill.teal{background:var(--ts);color:var(--teal2)}.pill.gray{background:#edf1f0;color:var(--muted)}.pill.gold{background:var(--gs);color:#7d6308}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line);white-space:nowrap}td{padding:11px 12px;border-bottom:1px solid #e7eeec;vertical-align:middle}tbody tr:hover{background:#f5faf8}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rad);background:#fff;box-shadow:var(--shs)}.tw table{min-width:720px}.ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ib{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--navy)}.ib:hover{border-color:var(--teal);color:var(--teal2)}.ib.danger:hover{border-color:var(--red);color:var(--red)}.empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--navy);font-size:16px;margin-bottom:5px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 42px}.avatar.pet{background:linear-gradient(135deg,var(--gold),#a87f14);border-radius:13px}.avatar.cat{background:linear-gradient(135deg,#5b4a8a,#12325c)}.cm{display:flex;gap:11px;align-items:center;min-width:0}.cm .name{font-weight:700;color:var(--navy)}.cm .meta{font-size:12.5px;color:var(--muted)}.muted{color:var(--muted)}.small{font-size:12.5px}.right{text-align:right}.nowrap{white-space:nowrap}.money{font-weight:800;color:var(--navy)}.kg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--rad);padding:16px 17px;box-shadow:var(--shs)}.kpi:nth-child(2){border-top-color:var(--gold)}.kpi:nth-child(3){border-top-color:var(--navy2)}.kpi:nth-child(4){border-top-color:#d98a00}.kpi:nth-child(5){border-top-color:var(--green)}.kpi .kl{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.kpi .kv{font-size:29px;font-weight:900;color:var(--navy);line-height:1.15;margin:4px 0 2px}.kpi .kn{font-size:12.5px;color:var(--muted)}.dg{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}#chart{width:100%;height:250px;display:block}.sbs{display:flex;flex-direction:column;gap:13px;margin-top:6px}.spb .sbh{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}.spb .track{height:12px;background:#e8efed;border-radius:99px;overflow:hidden}.spb .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#14a58c)}.spb.gato .fill{background:linear-gradient(90deg,var(--navy2),#2f5b96)}.spb.outro .fill{background:linear-gradient(90deg,var(--gold),#e0bd4e)}.ll{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pb{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fbfdfc}.pb.alto{background:var(--rs);border-color:#f2b8b3}.pb.baixo{background:var(--as);border-color:#eed68e}.pb .pbh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.pb label{font-weight:700;font-size:13px;color:var(--navy)}.pb .ref{font-size:11.5px;color:var(--muted)}.pb .pbi{display:flex;align-items:center;gap:8px}.pb input{flex:1}.pb .unit{font-size:12px;color:var(--muted);min-width:52px}.pf{font-size:11px;font-weight:900;text-transform:uppercase;display:none}.pb.alto .pf{display:inline;color:var(--red)}.pb.baixo .pf{display:inline;color:var(--amber)}.cl{display:flex;flex-direction:column;gap:9px}.ci{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}.ci:hover{border-color:var(--teal)}.ci input{width:17px;height:17px;margin-top:2px;accent-color:var(--teal)}.ci .cim{flex:1}.ci strong{font-size:13.5px;color:var(--navy);display:block}.ci span{font-size:12px;color:var(--muted)}.sc{position:sticky;top:18px}.sl{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.sl.total{border-bottom:0;font-size:17px;font-weight:900;color:var(--navy);padding-top:12px}.pc{background:var(--ts);border:1px solid #bfe0d6;border-radius:11px;padding:12px 14px;font-size:13.5px;margin-bottom:14px;display:none}.pc.show{display:block}.pc strong{color:var(--teal2)}.ld{background:#fff;color:#1c2a35;font-size:14px}.ld .dh{background:linear-gradient(90deg,var(--navy),var(--teal2));color:#fff;padding:22px 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.ld .dh h3{color:#fff;font-size:21px;margin:0}.ld .dh p{color:#cfe4dc;font-size:12.5px;margin-top:2px}.ld .dc{text-align:right;font-size:12.5px;color:#cfe4dc}.ld .dc strong{display:block;color:#fff;font-size:16px}.ld .db{padding:24px 28px 28px}.dgr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.dbx{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fbfdfc}.dbx h4{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal2);margin-bottom:7px}.dbx p{font-size:13.5px;margin:2px 0}.dbx p strong{color:var(--navy)}.ld h4.dsec{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:5px;margin:20px 0 10px}.ld table{min-width:0}.ld td.fa{color:var(--red);font-weight:900}.ld td.fb{color:var(--amber);font-weight:900}.dt{white-space:pre-wrap;background:#fbfdfc;border:1px solid var(--line);border-radius:11px;padding:13px 15px;font-size:14px}.dsg{margin-top:34px;display:flex;justify-content:flex-end}.dsg .sgb{text-align:center;min-width:260px}.dsg .sgn{font-family:"Segoe Script","Brush Script MT",cursive;font-size:24px;color:var(--navy);transform:rotate(-2deg)}.dsg .sgl{border-top:1.6px solid var(--navy);margin:6px 0 7px}.dsg p{font-size:12.5px;color:var(--muted)}.df{margin-top:26px;border-top:1px solid var(--line);padding-top:11px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.rt input{padding:7px 9px;text-align:center}.rtb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rtb button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:13.5px;color:var(--navy)}.rtb button.active{background:var(--teal);border-color:var(--teal);color:#fff}.rtb button.active.gold-tab{background:var(--gold);border-color:var(--gold);color:var(--navy)}.mb{position:fixed;inset:0;background:rgba(8,26,46,.58);display:none;align-items:flex-start;justify-content:center;padding:26px 16px;z-index:100;overflow-y:auto}.mb.open{display:flex}.modal{background:#fff;border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:640px;animation:fade .2s ease;overflow:hidden}.modal.wide{max-width:880px}.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:19px 22px 0}.mh h3{font-size:19px;color:var(--navy)}.mh p{color:var(--muted);font-size:13px;margin-top:2px}.mc{border:1px solid var(--line);background:#fff;width:34px;height:34px;border-radius:9px;font-size:17px;color:var(--muted);flex:0 0 34px}.mbd{padding:17px 22px 22px}.mf{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:0 22px 20px}.fe{display:none;background:var(--rs);border:1px solid #f2b8b3;color:var(--red);border-radius:10px;padding:10px 13px;font-size:13.5px;margin-bottom:14px;font-weight:600}.fe.show{display:block}#toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:9px;max-width:min(360px,calc(100vw - 36px))}.toast{background:var(--navy);color:#fff;border-left:5px solid var(--teal);border-radius:11px;padding:13px 16px;box-shadow:var(--shadow);font-size:14px;}.toast.warn{border-left-color:var(--gold)}.toast.error{border-left-color:var(--red)}.toast strong{display:block}to{opacity:1;transform:none}}#pArea{display:none}@media(max-width:1080px){.kg{grid-template-columns:repeat(3,1fr)}.dg,.ll{grid-template-columns:1fr}.sc{position:static}}@media(max-width:820px){.app{flex-direction:column}.sidebar{width:100%;flex:none;height:auto;position:static;padding:16px}.nav{flex-direction:row;flex-wrap:wrap}.nav button{width:auto;padding:8px 11px;font-size:13px}.nav button svg{display:none}.nav .badge{margin-left:4px}.sf .hint{display:none}.main{padding:20px 15px 46px}.kg{grid-template-columns:repeat(2,1fr)}.grid-2,.pg,.dgr{grid-template-columns:1fr}.ph h2{font-size:23px}.ld .db,.ld .dh{padding:18px}.fsel{width:100%}.sbx{max-width:none}}@media(max-width:460px){.kg{grid-template-columns:1fr}.kpi .kv{font-size:25px}}@media print{body{background:#fff}body>*{display:none!important}#pArea{display:block!important}#pArea .ld{box-shadow:none;border:0}@page{margin:12mm}}</style>
+</head>
+<body>
+<div class="ds">Demonstração — Sérgio Murilo<span class="dot">•</span>SM — Sérgio Murilo | Sistemas &amp; Automação
+<small>Dados fictícios para apresentação. Nenhum dado real de tutores, pacientes ou veterinários é usado nesta página.</small>
+</div>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<div class="bm" aria-hidden="true">SM</div>
+<div>
+<h1>VetLaudos</h1>
+<p>SM — Sérgio Murilo<br>Sistemas &amp; Automação</p>
+</div>
+</div>
+
+<nav class="nav" id="mNav" aria-label="Navegação principal">
+<button data-nav="dashboard" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+<button data-nav="tutores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6M18.5 14.9c1.7.8 2.8 2.5 2.8 5.1"/></svg>Tutores<span class="badge" id="bTut">0</span></button>
+<button data-nav="pacientes"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.4"/><circle cx="12" cy="5" r="2.4"/><circle cx="17" cy="7" r="2.4"/><path d="M12 11c3.4 0 6 2.6 6 5.4 0 2-1.5 3.1-3.4 3.1-1 0-1.6-.4-2.6-.4s-1.6.4-2.6.4C7.5 19.5 6 18.4 6 16.4 6 13.6 8.6 11 12 11z"/></svg>Pacientes<span class="badge" id="bPac">0</span></button>
+<button data-nav="vets"><svg viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="11" r="2.2"/></svg>Veterinários</button>
+<button data-nav="refs"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Referências clínicas</button>
+<button data-nav="novo-laudo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Emitir laudo</button>
+<button data-nav="historico"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Histórico de laudos<span class="badge" id="bLau">0</span></button>
+</nav>
+<div class="sf">
+<p class="hint">Cadastros salvos no navegador (localStorage).</p>
+<button class="btn light" id="bReset" type="button">Restaurar demonstração</button>
+</div>
+</aside>
+<main class="main">
+<!-- ================= DASHBOARD ================= -->
+<section class="section active" id="sec-dashboard">
+<div class="ph">
+<div>
+<div class="eb">Visão geral da clínica</div>
+<h2>Dashboard veterinário</h2>
+<p class="sub">Tutores, pacientes, laudos e receita estimada em tempo real.</p>
+</div>
+<button class="btn" data-goto="novo-laudo" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Emitir novo laudo</button>
+</div>
+<div class="kg" id="kGrid"></div>
+<div class="dg">
+<div class="card">
+<h3>Laudos emitidos por mês</h3>
+<p class="cs">Últimos 6 meses — apenas laudos com status “Emitido”.</p>
+<canvas id="chart" width="760" height="250" aria-label="Gráfico de barras de laudos emitidos por mês"></canvas>
+
+</div>
+<div class="card">
+<h3>Pacientes por espécie</h3>
+<p class="cs">Distribuição da base cadastrada.</p>
+<div class="sbs" id="spBars"></div>
+
+</div>
+</div>
+<div class="card">
+<h3>Laudos recentes</h3>
+<p class="cs">Clique em “Abrir” para ver o documento formatado.</p>
+<div class="tw" style="border:0;box-shadow:none">
+<table><thead><tr><th>Código</th><th>Paciente / Tutor</th><th>Tipo de exame</th><th>Veterinário(a)</th><th>Data</th><th>Status</th><th class="right">Valor</th><th class="right">Ações</th></tr></thead>
+<tbody id="recLau"></tbody></table>
+</div>
+</div>
+</section>
+<!-- ================= TUTORES ================= -->
+<section class="section" id="sec-tutores">
+<div class="ph">
+<div><div class="eb">Cadastro</div><h2>Tutores</h2>
+<p class="sub">Busque por nome, telefone, e-mail ou cidade e veja os animais de cada tutor.</p></div>
+<button class="btn" id="nTut" type="button">+ Novo tutor</button>
+</div>
+<div class="toolbar">
+<div class="sbx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="qTut" placeholder="Buscar tutor..."></div>
+<span class="muted small" id="cTut"></span>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Tutor</th><th>CPF (fictício)</th><th>Contato</th><th>Cidade/UF</th><th>Animais</th><th class="right">Ações</th></tr></thead>
+<tbody id="tbTut"></tbody></table></div>
+</section>
+<!-- ================= PACIENTES ================= -->
+<section class="section" id="sec-pacientes">
+<div class="ph">
+<div><div class="eb">Cadastro</div><h2>Pacientes</h2>
+<p class="sub">Idade e faixa etária calculadas do nascimento, usadas nas referências clínicas.</p></div>
+<button class="btn" id="nPac" type="button">+ Novo paciente</button>
+</div>
+<div class="toolbar">
+<div class="sbx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="qPac" placeholder="Buscar animal, raça ou tutor..."></div>
+<select class="fsel" id="fEsp" aria-label="Filtrar por espécie">
+<option value="">Todas as espécies</option><option value="cao">Cão</option><option value="gato">Gato</option><option value="outro">Outro</option>
+</select>
+<select class="fsel" id="fTutPac" aria-label="Filtrar por tutor"></select>
+<span class="muted small" id="cPac"></span>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Paciente</th><th>Espécie / Raça</th><th>Sexo</th><th>Idade</th><th>Peso</th><th>Tutor</th><th>Laudos</th><th class="right">Ações</th></tr></thead>
+<tbody id="tbPac"></tbody></table></div>
+</section>
+<!-- ================= VETERINÁRIOS ================= -->
+<section class="section" id="sec-vets">
+<div class="ph">
+<div><div class="eb">Equipe clínica</div><h2>Veterinários</h2>
+<p class="sub">Apenas veterinários ativos aparecem na tela de emissão.</p></div>
+<button class="btn" id="nVet" type="button">+ Novo veterinário</button>
+</div>
+<div class="toolbar">
+<div class="sbx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="qVet" placeholder="Buscar nome, CRMV, especialidade..."></div>
+<select class="fsel" id="fVetSt" aria-label="Filtrar por situação">
+<option value="">Ativos e inativos</option><option value="ativo">Somente ativos</option><option value="inativo">Somente inativos</option>
+</select>
+<span class="muted small" id="cVet"></span>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Veterinário(a)</th><th>CRMV (fictício)</th><th>Especialidade</th><th>Contato</th><th>Laudos</th><th>Situação</th><th class="right">Ações</th></tr></thead>
+<tbody id="tbVet"></tbody></table></div>
+</section>
+<!-- ================= REFERÊNCIAS ================= -->
+<section class="section" id="sec-refs">
+<div class="ph">
+<div><div class="eb">Parâmetros clínicos</div><h2>Referências clínicas</h2>
+<p class="sub">Ao emitir, cada valor é comparado a esta tabela e destacado como <strong>alto</strong> ou <strong>baixo</strong> fora da faixa.</p></div>
+</div>
+<div class="card">
+<div class="rtb" id="rEspTabs">
+<button type="button" data-ref-especie="cao" class="active">Cão</button>
+<button type="button" data-ref-especie="gato">Gato</button>
+<button type="button" data-ref-especie="outro">Outro (usa referência de cão adulto)</button>
+</div>
+<div class="rtb" id="rFxTabs">
+<button type="button" data-ref-faixa="filhote">Filhote (até 1 ano)</button>
+<button type="button" data-ref-faixa="adulto" class="active gold-tab">Adulto</button>
+<button type="button" data-ref-faixa="idoso">Idoso (8 anos ou mais)</button>
+</div>
+<p class="cs" id="rCtx"></p>
+<div class="tw" style="box-shadow:none"><table class="rt">
+<thead><tr><th>Parâmetro</th><th>Unidade</th><th style="text-align:center">Mínimo normal</th><th style="text-align:center">Máximo normal</th><th>Observação clínica</th></tr></thead>
+<tbody id="tbRefs"></tbody></table></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" id="saveRefs" type="button">Salvar referências</button>
+<button class="btn ghost" id="refsPad" type="button">Restaurar valores padrão desta tabela</button>
+</div>
+<p class="small muted" style="margin-top:12px">Faixas fictícias de demonstração — em uso real, a clínica cadastra as do seu laboratório.</p>
+</div>
+</section>
+<!-- ================= EMITIR LAUDO ================= -->
+<section class="section" id="sec-novo-laudo">
+<div class="ph">
+<div><div class="eb">Emissão</div><h2 id="lTitle">Emitir laudo</h2>
+<p class="sub">Parâmetros fora da referência são destacados na hora; o valor soma exame + adicionais.</p></div>
+<button class="btn ghost" id="limparL" type="button">Limpar formulário</button>
+</div>
+<div class="ll">
+<form class="card" id="fLaudo" novalidate>
+<div class="fe" id="lErr" role="alert"></div>
+<input type="hidden" id="lId">
+<h3>1. Identificação</h3>
+<p class="cs">O paciente é filtrado automaticamente pelo tutor escolhido.</p>
+<div class="grid-2">
+<div class="field"><label for="lTut">Tutor <span class="req">*</span></label>
+<select id="lTut" required></select></div>
+<div class="field"><label for="lPac">Paciente <span class="req">*</span></label>
+<select id="lPac" required></select>
+<span class="help" id="lPacHelp">Escolha primeiro o tutor.</span></div>
+<div class="field"><label for="lVet">Veterinário(a) responsável <span class="req">*</span></label>
+<select id="lVet" required></select></div>
+<div class="field"><label for="lTipo">Tipo de exame <span class="req">*</span></label>
+<select id="lTipo" required></select></div>
+<div class="field"><label for="lData">Data do exame <span class="req">*</span></label>
+<input type="date" id="lData" required></div>
+<div class="field"><label for="lStatus">Status</label>
+<select id="lStatus"><option value="rascunho">Rascunho (pendente)</option><option value="emitido">Emitido</option></select></div>
+</div>
+<h3 style="margin-top:24px">2. Queixa e anamnese</h3>
+<p class="cs">Motivo, histórico e achados do exame físico.</p>
+<div class="field"><label for="lQueixa">Queixa / anamnese <span class="req">*</span></label>
+<textarea id="lQueixa" placeholder="Ex.: Tutor relata apatia e redução do apetite há 3 dias. Ao exame: mucosas levemente pálidas, sem dor à palpação abdominal..."></textarea></div>
+<h3 style="margin-top:24px">3. Parâmetros medidos</h3>
+<p class="cs">Preencha só os avaliados; a referência é da espécie/idade do paciente.</p>
+<div class="pc" id="pCtx"></div>
+<div class="pg" id="pGrid"></div>
+<h3 style="margin-top:24px">4. Conclusão e recomendações</h3>
+<p class="cs">Texto do documento entregue ao tutor.</p>
+<div class="field" style="margin-bottom:14px"><label for="lConcl">Conclusão <span class="req">*</span></label>
+<textarea id="lConcl" placeholder="Ex.: Quadro compatível com anemia leve e desidratação discreta. Demais parâmetros dentro da faixa de referência para a espécie e idade."></textarea></div>
+<div class="field"><label for="lRecom">Recomendações</label>
+<textarea id="lRecom" placeholder="Ex.: Retorno em 7 dias para reavaliação; manter hidratação e dieta habitual; procurar a clínica se houver vômito ou prostração."></textarea></div>
+</form>
+<aside class="card sc">
+<h3>Valor do laudo</h3>
+<p class="cs">Marque os itens adicionais aplicáveis.</p>
+<div class="cl" id="adList"></div>
+<div style="margin-top:16px">
+<div class="sl"><span id="sTipo">Exame</span><strong id="sBase">R$ 0,00</strong></div>
+<div class="sl"><span>Itens adicionais</span><strong id="sAd">R$ 0,00</strong></div>
+<div class="sl total"><span>Total</span><span id="sTotal">R$ 0,00</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px;margin-top:18px">
+<button class="btn gold" id="emitirL" type="button">Emitir laudo</button>
+<button class="btn ghost" id="rascL" type="button">Salvar como rascunho</button>
+</div>
+<p class="small muted" style="margin-top:13px">Rascunhos ficam pendentes; emitidos entram na receita do mês.</p>
+</aside>
+</div>
+</section>
+<!-- ================= HISTÓRICO ================= -->
+<section class="section" id="sec-historico">
+<div class="ph">
+<div><div class="eb">Documentos</div><h2>Histórico de laudos</h2>
+<p class="sub">Busque, filtre por status/tipo/período, abra, duplique ou exporte em CSV.</p></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="btn ghost" id="expCsv" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg>Exportar CSV</button>
+<button class="btn" data-goto="novo-laudo" type="button">+ Novo laudo</button>
+</div>
+</div>
+<div class="toolbar">
+<div class="sbx"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="qLau" placeholder="Buscar paciente, tutor, veterinário, código..."></div>
+<select class="fsel" id="fLauSt" aria-label="Filtrar por status">
+<option value="">Todos os status</option><option value="emitido">Emitido</option><option value="rascunho">Rascunho / pendente</option></select>
+<select class="fsel" id="fLauTipo" aria-label="Filtrar por tipo de exame"></select>
+<div class="field" style="flex-direction:row;align-items:center;gap:7px">
+<label for="fIni" class="small">De</label><input type="date" id="fIni" style="width:auto">
+<label for="fFim" class="small">até</label><input type="date" id="fFim" style="width:auto">
+</div>
+<span class="muted small" id="cLau"></span>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Código</th><th>Paciente / Tutor</th><th>Tipo</th><th>Veterinário(a)</th><th>Data</th><th>Alertas</th><th>Status</th><th class="right">Valor</th><th class="right">Ações</th></tr></thead>
+<tbody id="tbLau"></tbody></table></div>
+</section>
+
+</main>
+</div>
+<!-- modal genérico -->
+<div class="mb" id="mBack" role="dialog" aria-modal="true">
+<div class="modal" id="mBox">
+<div class="mh">
+<div><h3 id="mTitle"></h3><p id="mSub"></p></div>
+<button class="mc" id="mClose" type="button" aria-label="Fechar">&times;</button>
+</div>
+<div class="mbd" id="mBody"></div>
+<div class="mf" id="mFoot"></div>
+</div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="pArea" aria-hidden="true"></div>
+<script>
+"use strict";
+const LS_KEY="sm_vetlaudos_demo_v2";
+const ESPS={cao:"Cão",gato:"Gato",outro:"Outro"};
+const FAIXAS={filhote:"Filhote",adulto:"Adulto",idoso:"Idoso"};
+const TIPOS={
+clinico:{label:"Exame clínico geral",preco:180},hematologico:{label:"Hematológico (hemograma)",preco:220},bioquimico:{label:"Bioquímico sérico",preco:260},ultrassom:{label:"Ultrassonografia",preco:350},raiox:{label:"Radiografia (raio-X)",preco:320}
+};
+const ADICS=[{id:"urgencia",label:"Taxa de urgência",desc:"Prioridade no mesmo dia",preco:80},{id:"coleta",label:"Coleta domiciliar",desc:"Na casa do tutor",preco:60},{id:"sedacao",label:"Sedação para exame",desc:"Contenção monitorada",preco:120},{id:"contraste",label:"Contraste",desc:"Para exame de imagem",preco:95},{id:"copia",label:"Cópia impressa encadernada",desc:"Via física além do PDF",preco:25}
+];
+const PARAMS=[{id:"fc",label:"Frequência cardíaca",unidade:"bpm",obs:"Em repouso."},{id:"fr",label:"Frequência respiratória",unidade:"mpm",obs:"Contar 30 s × 2."},{id:"temp",label:"Temperatura corporal",unidade:"°C",obs:"Via retal."},{id:"hematocrito",label:"Hematócrito (VG)",unidade:"%",obs:"Baixo: anemia. Alto: desidratação."},{id:"leucocitos",label:"Leucócitos totais",unidade:"/µL",obs:"Alto: infecção/inflamação."},{id:"ureia",label:"Ureia",unidade:"mg/dL",obs:"Interpretar com creatinina."},{id:"creatinina",label:"Creatinina",unidade:"mg/dL",obs:"Função renal."},{id:"glicose",label:"Glicose",unidade:"mg/dL",obs:"Jejum; estresse eleva em gatos."}
+];
+function refsPadrao(){
+return{
+cao:{
+filhote:{fc:[120,180],fr:[20,40],temp:[37.5,39.2],hematocrito:[28,42],leucocitos:[6000,17000],ureia:[10,40],creatinina:[0.4,1.0],glicose:[70,140]},adulto:{fc:[70,120],fr:[15,30],temp:[37.8,39.2],hematocrito:[37,55],leucocitos:[6000,17000],ureia:[15,45],creatinina:[0.5,1.4],glicose:[70,130]},idoso:{fc:[70,115],fr:[15,30],temp:[37.5,39.0],hematocrito:[35,52],leucocitos:[5500,16000],ureia:[18,55],creatinina:[0.6,1.6],glicose:[70,135]}
+},gato:{
+filhote:{fc:[160,220],fr:[25,45],temp:[37.8,39.3],hematocrito:[26,40],leucocitos:[6000,18000],ureia:[15,45],creatinina:[0.5,1.2],glicose:[75,150]},adulto:{fc:[140,220],fr:[20,40],temp:[38.0,39.3],hematocrito:[30,45],leucocitos:[5500,19500],ureia:[20,60],creatinina:[0.8,1.8],glicose:[75,140]},idoso:{fc:[140,210],fr:[20,40],temp:[37.8,39.0],hematocrito:[28,43],leucocitos:[5000,18000],ureia:[25,70],creatinina:[0.9,2.0],glicose:[75,145]}
+}
+};
+}
+const $=(s,el)=>(el||document).querySelector(s);
+const $$=(s,el)=>Array.from((el||document).querySelectorAll(s));
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uid(p){return p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function num(v){const n=parseFloat(String(v).replace(",","."));return isNaN(n)?null:n}
+function fmtNum(v){if(v==null||v==="")return"—";const n=Number(v);
+return n.toLocaleString("pt-BR",{maximumFractionDigits:n>=100?0:2})}
+function isoDate(d){const p=n=>String(n).padStart(2,"0");
+return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return isoDate(d)}
+function fmtDate(iso){if(!iso)return"—";const p=iso.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:iso}
+function idadeTxt(nasc){
+if(!nasc)return"—";
+const n=new Date(nasc+"T12:00:00"),hoje=new Date();
+let anos=hoje.getFullYear()-n.getFullYear();
+let meses=hoje.getMonth()-n.getMonth();
+if(hoje.getDate()<n.getDate())meses--;
+if(meses<0){anos--;meses+=12}
+if(anos<=0)return meses<=0?"menos de 1 mês":meses+(meses===1?" mês":" meses");
+return anos+(anos===1?" ano":" anos")+(meses?" e "+meses+(meses===1?" mês":" meses"):"");
+}
+function idadeAnos(nasc){if(!nasc)return 0;
+return(Date.now()-new Date(nasc+"T12:00:00").getTime())/(365.25*24*3600*1000)}
+function faixaEt(paciente){
+const a=idadeAnos(paciente&&paciente.nascimento);
+if(a<1)return"filhote";
+if(a>=8)return"idoso";
+return"adulto";
+}
+function iniciais(nome){return String(nome||"?").trim().split(/\s+/).slice(0,2).map(p=>p[0].toUpperCase()).join("")}
+function toast(titulo,msg,tipo){
+const box=$("#toasts"),el=document.createElement("div");
+el.className="toast"+(tipo?" "+tipo:"");
+el.innerHTML="<strong>"+esc(titulo)+"</strong>"+esc(msg||"");
+box.appendChild(el);
+setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .3s";
+setTimeout(()=>el.remove(),320)},4200);
+}
+function seed(){
+const tutores=[["Mariana Costa Almeida","(44) 99812-4410","Umuarama"],["Roberto Ferreira Lima","(44) 99745-2081","Umuarama"],["Fernanda Souza Prado","(44) 99120-7734","Iporã"],["Carlos Eduardo Mendes","(44) 98831-5520","Umuarama"],["Juliana Ribeiro Santos","(44) 99904-1187","Maria Helena"],["Paulo Henrique Duarte","(44) 99766-9032","Umuarama"],["Aline Cristina Barros","(44) 99155-6648","Perobal"],["Thiago Nascimento Rocha","(44) 98807-3319","Umuarama"],["Beatriz Oliveira Nunes","(44) 99938-4471","Alto Piquiri"],["Marcos Vinícius Teixeira","(44) 99721-8890","Umuarama"]].map((t,i)=>({id:"tut"+(i+1),nome:t[0],telefone:t[1],cidade:t[2],uf:"PR",cpf:"***."+String(100+i*37).slice(0,3)+"."+String(200+i*53).slice(0,3)+"-**",email:t[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(" ")[0]+"."+t[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(" ").slice(-1)[0]+"@exemplo.com"}));
+const pacientes=[["Thor","cao","Golden Retriever","M","2021-03-14",31.5,"tut1"],["Mel","cao","Poodle Toy","F","2023-08-02",4.2,"tut1"],["Simba","gato","SRD","M","2020-11-20",5.1,"tut2"],["Luna","gato","Siamês","F","2024-01-09",3.4,"tut3"],["Rex","cao","Pastor Alemão","M","2017-05-30",36.8,"tut4"],["Nina","cao","Shih-tzu","F","2022-06-18",6.7,"tut5"],["Fred","cao","Bulldog Francês","M","2021-10-05",12.3,"tut6"],["Mia","gato","Persa","F","2019-02-11",4.6,"tut7"],["Bob","cao","Labrador","M","2025-09-21",14.9,"tut8"],["Frida","gato","Maine Coon","F","2022-04-27",6.2,"tut9"],["Pingo","cao","SRD","M","2018-12-03",11.4,"tut10"],["Cacau","cao","Dachshund","F","2020-07-16",8.1,"tut3"],["Oliver","gato","SRD","M","2025-11-30",1.8,"tut5"],["Zeca","outro","Calopsita","M","2023-05-08",0.09,"tut9"]].map((p,i)=>({id:"pac"+(i+1),nome:p[0],especie:p[1],raca:p[2],sexo:p[3],nascimento:p[4],peso:p[5],tutorId:p[6]}));
+const vets=[["Dra. Camila Ferraz","12.345","Clínica geral e medicina interna","(44) 99911-2020",true],["Dr. Rafael Antunes","15.802","Diagnóstico por imagem","(44) 99788-4135",true],["Dra. Patrícia Lemos","18.417","Patologia clínica (laboratório)","(44) 99147-6602",true],["Dr. André Vieira","09.276","Cirurgia e ortopedia","(44) 98852-1974",false]].map((v,i)=>({id:"vet"+(i+1),nome:v[0],crmv:"CRMV-PR "+v[1]+" (fictício)",especialidade:v[2],telefone:v[3],ativo:v[4],assinatura:v[0].replace(/^(Dra?\.)\s*/,""),email:v[0].replace(/^(Dra?\.)\s*/,"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,".")+"@exemplo.com"}));
+const specs=[["pac1","vet1","clinico",2,"emitido",[],"Check-up anual; apetite e disposição normais, vacinação em dia.","Exame clínico dentro da normalidade para espécie e idade.","Manter dieta e exercícios; retorno em 12 meses.",{fc:96,fr:22,temp:38.6,glicose:98}],["pac3","vet3","hematologico",4,"emitido",["urgencia"],"Apatia e pouco apetite há 3 dias; mucosas pálidas.","Anemia leve com leucocitose discreta, sugestiva de processo inflamatório/infeccioso.","Repetir hemograma em 7 dias; manter hidratação; voltar se houver prostração.",{fc:188,fr:32,temp:39.4,hematocrito:26,leucocitos:21400,glicose:132}],["pac5","vet1","bioquimico",6,"emitido",[],"Idoso em acompanhamento renal; bebe mais água.","Ureia e creatinina acima da referência: doença renal crônica inicial/moderada.","Dieta renal, água à vontade e reavaliação em 30 dias.",{fc:88,fr:20,temp:38.4,ureia:78,creatinina:2.1,glicose:104}],["pac6","vet2","ultrassom",9,"emitido",["sedacao"],"Vômitos intermitentes há uma semana.","Ultrassom sem alterações relevantes; discreto espessamento gástrico (gastrite leve).","Dieta leve por 5 dias; retorno se vômitos passarem de 48h.",{fc:118,fr:26,temp:38.8}],["pac2","vet1","clinico",12,"emitido",[],"Coceira intensa e odor nas orelhas.","Otite externa bilateral leve; demais parâmetros normais.","Limpeza auricular orientada e retorno em 10 dias.",{fc:132,fr:28,temp:38.9}],["pac8","vet3","bioquimico",15,"emitido",["coleta"],"Coleta domiciliar semestral; ganho de peso.","Glicose alta (considerar estresse em felinos); função renal preservada.","Repetir glicemia em jejum em 15 dias; ajustar ração.",{fc:196,fr:34,temp:38.7,ureia:48,creatinina:1.5,glicose:186}],["pac9","vet1","clinico",18,"rascunho",[],"Filhote, primeira consulta; fezes amolecidas após troca de ração.","Rascunho — aguardando exame parasitológico para concluir.","Transição gradual da ração em 7 dias.",{fc:148,fr:34,temp:38.9,glicose:112}],["pac7","vet2","raiox",21,"emitido",["sedacao","contraste"],"Claudicação do membro torácico direito após passeio.","Sem fratura ou luxação; reação periosteal compatível com contusão.","Repouso relativo por 10 dias, sem escadas ou saltos.",{fc:112,fr:30,temp:38.7}],["pac4","vet3","hematologico",26,"emitido",[],"Pré-operatório de castração; ativa, apetite normal.","Hemograma dentro da referência; apta ao procedimento do ponto de vista laboratorial.","Jejum de 8h antes da cirurgia; trazer carteira de vacinação.",{fc:172,fr:28,temp:38.5,hematocrito:38,leucocitos:9200,glicose:118}],["pac11","vet1","bioquimico",34,"emitido",[],"Idoso com perda de peso progressiva.","Ureia elevada e creatinina no limite superior; investigar doença renal.","Nova coleta em 20 dias; pesar semanalmente.",{fc:92,fr:22,temp:38.2,ureia:64,creatinina:1.7,glicose:96}],["pac10","vet2","ultrassom",41,"emitido",[],"Triagem cardíaca de rotina da raça.","Ecocardiograma de triagem sem alterações estruturais evidentes.","Repetir triagem em 12 meses; controlar peso.",{fc:164,fr:26,temp:38.6}],["pac12","vet3","hematologico",48,"emitido",["coleta"],"Coleta domiciliar; cansaço em passeios curtos.","Hematócrito no limite inferior; leucócitos normais. Acompanhar.","Repetir hemograma em 21 dias; evitar esforço intenso.",{fc:104,fr:24,temp:38.5,hematocrito:37,leucocitos:7800}],["pac1","vet2","raiox",57,"emitido",[],"Avaliação de quadril (raça predisposta).","Boa congruência coxofemoral, sem sinais de displasia neste exame.","Controlar peso; exercícios moderados de baixo impacto.",{fc:94,fr:20,temp:38.5}],["pac13","vet1","clinico",63,"rascunho",[],"Filhote recém-adotado, primeira avaliação.","Rascunho — aguardando definição do protocolo vacinal.","Definir vacinação e vermifugação no retorno.",{fc:196,fr:38,temp:38.8}],["pac6","vet3","bioquimico",72,"emitido",[],"Controle após episódio gastrointestinal.","Bioquímicos dentro da referência; boa evolução clínica.","Manter dieta; retorno de rotina em 6 meses.",{fc:116,fr:24,temp:38.6,ureia:32,creatinina:0.9,glicose:92}],["pac3","vet1","clinico",84,"emitido",[],"Retorno após tratamento de quadro infeccioso.","Ativo, mucosas normocoradas e vitais normais. Boa resposta ao tratamento.","Alta clínica; retorno se os sinais voltarem.",{fc:176,fr:28,temp:38.6}],["pac5","vet2","ultrassom",96,"emitido",["sedacao"],"Ultrassom abdominal de acompanhamento renal.","Perda discreta da definição corticomedular, compatível com nefropatia crônica inicial.","Acompanhamento laboratorial trimestral e dieta renal.",{fc:90,fr:20,temp:38.3}],["pac14","vet1","clinico",110,"emitido",[],"Ave com redução de vocalização há alguns dias.","Sem alterações evidentes; peso estável. Referências numéricas não se aplicam a aves.","Observar apetite e fezes por 7 dias; enriquecer o ambiente.",{}]];
+const laudos=specs.map((s,i)=>{
+const tipo=s[2],adicionais=s[5];
+const base=TIPOS[tipo].preco;
+const extra=adicionais.reduce((acc,id)=>acc+(ADICS.find(a=>a.id===id)||{preco:0}).preco,0);
+const paciente=pacientes.find(p=>p.id===s[0]);
+const valores={};
+Object.keys(s[9]).forEach(k=>{if(s[9][k]!=="")valores[k]=s[9][k]});
+return{id:"lau"+(i+1),codigo:"LAU-"+String(1042-(specs.length-1-i)).padStart(4,"0"),tutorId:paciente.tutorId,pacienteId:s[0],vetId:s[1],tipo,data:daysAgo(s[3]),status:s[4],adicionais,queixa:s[6],conclusao:s[7],recomendacoes:s[8],valores,base:base,total:base+extra};
+});
+return{tuts:tutores,pacs:pacientes,vets,laus:laudos,refs:refsPadrao(),seq:1043};
+}
+let db;
+function load(){
+try{
+const raw=localStorage.getItem(LS_KEY);
+db=raw?JSON.parse(raw):seed();
+if(!db.tuts||!db.pacs||!db.laus||!db.refs)db=seed();
+}catch(e){db=seed()}
+save();
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(db))}catch(e){}}
+const tutById=id=>db.tuts.find(t=>t.id===id);
+const pacById=id=>db.pacs.find(p=>p.id===id);
+const vetById=id=>db.vets.find(v=>v.id===id);
+const lauById=id=>db.laus.find(l=>l.id===id);
+function refPaciente(paciente){
+if(!paciente)return null;
+const especie=paciente.especie==="gato"?"gato":"cao";
+const faixa=paciente.especie==="outro"?"adulto":faixaEt(paciente);
+return{especie,faixa,tabela:db.refs[especie][faixa]};
+}
+function flagValor(paciente,paramId,valor){
+if(valor==null||valor===""||!paciente)return"";
+const ref=refPaciente(paciente).tabela[paramId];
+if(!ref)return"";
+const v=Number(valor);
+if(isNaN(v))return"";
+if(v>ref[1])return"alto";
+if(v<ref[0])return"baixo";
+return"normal";
+}
+function alertasLaudo(laudo){
+const paciente=pacById(laudo.pacienteId);
+if(!paciente)return 0;
+return Object.keys(laudo.valores||{}).filter(k=>{
+const f=flagValor(paciente,k,laudo.valores[k]);
+return f==="alto"||f==="baixo";
+}).length;
+}
+function valorLaudo(tipo,adicionais){
+const base=(TIPOS[tipo]||{preco:0}).preco;
+const extra=(adicionais||[]).reduce((acc,id)=>acc+(ADICS.find(a=>a.id===id)||{preco:0}).preco,0);
+return{base,extra,total:base+extra};
+}
+function goTo(sec){
+$$("#mNav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===sec));
+$$(".section").forEach(s=>s.classList.toggle("active",s.id==="sec-"+sec));
+window.scrollTo({top:0,behavior:"smooth"});
+if(sec==="dashboard")drawChart();
+}
+$("#mNav").addEventListener("click",e=>{
+const b=e.target.closest("[data-nav]");if(b)goTo(b.dataset.nav);
+});
+document.addEventListener("click",e=>{
+const g=e.target.closest("[data-goto]");
+if(g)goTo(g.dataset.goto);
+});
+function renderDash(){
+const hoje=new Date();
+const mesAtual=isoDate(hoje).slice(0,7);
+const emitidosMes=db.laus.filter(l=>l.status==="emitido"&&(l.data||"").slice(0,7)===mesAtual);
+const pendentes=db.laus.filter(l=>l.status==="rascunho");
+const receitaMes=emitidosMes.reduce((a,l)=>a+Number(l.total||0),0);
+const receitaTotal=db.laus.filter(l=>l.status==="emitido").reduce((a,l)=>a+Number(l.total||0),0);
+const kpis=[["Tutores cadastrados",db.tuts.length,"responsáveis pelos pacientes"],["Pacientes",db.pacs.length,db.pacs.filter(p=>p.especie==="cao").length+" cães · "+db.pacs.filter(p=>p.especie==="gato").length+" gatos · "+db.pacs.filter(p=>p.especie==="outro").length+" outro"],["Laudos emitidos no mês",emitidosMes.length,"mês de "+hoje.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})],["Pendentes / rascunho",pendentes.length,pendentes.length?"aguardando conclusão e emissão":"nenhum laudo pendente"],["Receita estimada do mês",money(receitaMes),"total emitido: "+money(receitaTotal)]];
+$("#kGrid").innerHTML=kpis.map(k=>'<div class="kpi"><div class="kl">'+esc(k[0])+'</div><div class="kv">'+esc(k[1])+'</div><div class="kn">'+esc(k[2])+"</div></div>").join("");
+const total=db.pacs.length||1;
+$("#spBars").innerHTML=["cao","gato","outro"].map(esp=>{
+const n=db.pacs.filter(p=>p.especie===esp).length;
+const pct=Math.round(n/total*100);
+return'<div class="spb '+esp+'"><div class="sbh"><span>'+ESPS[esp]+(esp==="cao"?"es":"s")+'</span><span>'+n+" ("+pct+'%)</span></div>'+'<div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+}).join("");
+const recentes=db.laus.slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")).slice(0,6);
+$("#recLau").innerHTML=recentes.length?recentes.map(l=>laudoRow(l,true)).join(""):'<tr><td colspan="8"><div class="empty"><strong>Nenhum laudo ainda</strong>Emita o primeiro laudo pelo botão acima.</div></td></tr>';
+drawChart();
+}
+function drawChart(){
+const canvas=$("#chart");if(!canvas||!canvas.getContext)return;
+const ctx=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height;
+ctx.clearRect(0,0,W,H);
+const meses=[];
+const hoje=new Date();
+for(let i=5;i>=0;i--){
+const d=new Date(hoje.getFullYear(),hoje.getMonth()-i,1);
+const chave=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+meses.push({chave,rotulo:d.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""),n:db.laus.filter(l=>l.status==="emitido"&&(l.data||"").slice(0,7)===chave).length,atual:i===0});
+}
+const max=Math.max(4,...meses.map(m=>m.n));
+const padL=38,padB=34,padT=26,chartW=W-padL-16,chartH=H-padB-padT;
+ctx.font="12px Segoe UI, sans-serif";ctx.fillStyle="#63727e";ctx.strokeStyle="#d9e3e0";
+for(let g=0;g<=4;g++){
+const y=padT+chartH-(chartH*g/4);
+ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-16,y);ctx.stroke();
+ctx.textAlign="right";ctx.fillText(String(Math.round(max*g/4)),padL-8,y+4);
+}
+const slot=chartW/meses.length,barW=Math.min(64,slot*0.55);
+meses.forEach((m,i)=>{
+const h=chartH*m.n/max;
+const x=padL+slot*i+(slot-barW)/2,y=padT+chartH-h;
+ctx.fillStyle=m.atual?"#c9a227":"#0e7c6b";
+ctx.beginPath();
+if(ctx.roundRect)ctx.roundRect(x,y,barW,Math.max(h,3),[6,6,0,0]);else ctx.rect(x,y,barW,Math.max(h,3));
+ctx.fill();
+ctx.fillStyle="#0b2340";ctx.font="bold 14px Segoe UI, sans-serif";ctx.textAlign="center";
+ctx.fillText(String(m.n),x+barW/2,y-8);
+ctx.fillStyle="#63727e";ctx.font="12.5px Segoe UI, sans-serif";
+ctx.fillText(m.rotulo+(m.atual?" (atual)":""),x+barW/2,H-12);
+});
+}
+function statusPill(l){
+return l.status==="emitido"?'<span class="pill green">Emitido</span>':'<span class="pill amber">Rascunho</span>';
+}
+function laudoRow(l,compacta){
+const p=pacById(l.pacienteId)||{},t=tutById(l.tutorId)||{},v=vetById(l.vetId)||{};
+const alertas=alertasLaudo(l);
+const alertaCell=alertas?'<span class="pill red">'+alertas+(alertas===1?" parâmetro":" parâmetros")+"</span>":'<span class="pill teal">na faixa</span>';
+const acoes='<div class="ra">'+'<button class="ib" data-act="abrir-laudo" data-id="'+l.id+'">Abrir</button>'+(compacta?"":'<button class="ib" data-act="editar-laudo" data-id="'+l.id+'">Editar</button>'+'<button class="ib" data-act="duplicar-laudo" data-id="'+l.id+'">Duplicar</button>'+'<button class="ib danger" data-act="excluir-laudo" data-id="'+l.id+'">Excluir</button>')+"</div>";
+if(compacta)return"<tr><td class='nowrap'><strong>"+esc(l.codigo)+"</strong></td>"+"<td><strong>"+esc(p.nome||"—")+"</strong><div class='meta muted small'>"+esc(t.nome||"—")+"</div></td>"+"<td>"+esc((TIPOS[l.tipo]||{}).label||l.tipo)+"</td><td>"+esc(v.nome||"—")+"</td>"+"<td class='nowrap'>"+fmtDate(l.data)+"</td><td>"+statusPill(l)+"</td>"+"<td class='right money nowrap'>"+money(l.total)+"</td><td>"+acoes+"</td></tr>";
+return"<tr><td class='nowrap'><strong>"+esc(l.codigo)+"</strong></td>"+"<td><strong>"+esc(p.nome||"—")+"</strong> <span class='pill gray'>"+esc(ESPS[p.especie]||"")+"</span>"+"<div class='meta muted small'>"+esc(t.nome||"—")+"</div></td>"+"<td>"+esc((TIPOS[l.tipo]||{}).label||l.tipo)+"</td><td>"+esc(v.nome||"—")+"</td>"+"<td class='nowrap'>"+fmtDate(l.data)+"</td><td>"+alertaCell+"</td><td>"+statusPill(l)+"</td>"+"<td class='right money nowrap'>"+money(l.total)+"</td><td>"+acoes+"</td></tr>";
+}
+function renderTuts(){
+const q=($("#qTut").value||"").toLowerCase().trim();
+const lista=db.tuts.filter(t=>!q||[t.nome,t.telefone,t.email,t.cidade,t.uf].join(" ").toLowerCase().includes(q));
+$("#cTut").textContent=lista.length+" de "+db.tuts.length+" tutor(es)";
+$("#tbTut").innerHTML=lista.length?lista.map(t=>{
+const animais=db.pacs.filter(p=>p.tutorId===t.id);
+return"<tr><td><div class='cm'><span class='avatar'>"+esc(iniciais(t.nome))+"</span>"+"<div><div class='name'>"+esc(t.nome)+"</div><div class='meta'>desde o cadastro demo</div></div></div></td>"+"<td class='nowrap'>"+esc(t.cpf||"—")+"</td>"+"<td>"+esc(t.telefone)+"<div class='muted small'>"+esc(t.email)+"</div></td>"+"<td class='nowrap'>"+esc(t.cidade)+"/"+esc(t.uf)+"</td>"+"<td><span class='pill teal'>"+animais.length+(animais.length===1?" animal":" animais")+"</span>"+(animais.length?"<div class='muted small'>"+esc(animais.map(a=>a.nome).join(", "))+"</div>":"")+"</td>"+"<td><div class='ra'>"+'<button class="ib" data-act="editar-tutor" data-id="'+t.id+'">Editar</button>'+'<button class="ib danger" data-act="excluir-tutor" data-id="'+t.id+'">Excluir</button>'+"</div></td></tr>";
+}).join(""):'<tr><td colspan="6"><div class="empty"><strong>Nenhum tutor encontrado</strong>Ajuste a busca ou cadastre um novo tutor.</div></td></tr>';
+}
+function renderPacs(){
+const q=($("#qPac").value||"").toLowerCase().trim();
+const esp=$("#fEsp").value,tut=$("#fTutPac").value;
+const lista=db.pacs.filter(p=>{
+const t=tutById(p.tutorId)||{};
+return(!q||[p.nome,p.raca,t.nome].join(" ").toLowerCase().includes(q))&&(!esp||p.especie===esp)&&(!tut||p.tutorId===tut);
+});
+$("#cPac").textContent=lista.length+" de "+db.pacs.length+" paciente(s)";
+$("#tbPac").innerHTML=lista.length?lista.map(p=>{
+const t=tutById(p.tutorId)||{};
+const nLaudos=db.laus.filter(l=>l.pacienteId===p.id).length;
+return"<tr><td><div class='cm'><span class='avatar pet"+(p.especie==="gato"?" cat":"")+"'>"+esc(iniciais(p.nome))+"</span><div><div class='name'>"+esc(p.nome)+"</div>"+"<div class='meta'>nasc. "+fmtDate(p.nascimento)+"</div></div></div></td>"+"<td><span class='pill "+(p.especie==="gato"?"blue":p.especie==="cao"?"teal":"gold")+"'>"+ESPS[p.especie]+"</span><div class='muted small'>"+esc(p.raca)+"</div></td>"+"<td>"+(p.sexo==="M"?"Macho":"Fêmea")+"</td>"+"<td class='nowrap'>"+idadeTxt(p.nascimento)+"<div class='muted small'>"+FAIXAS[faixaEt(p)]+"</div></td>"+"<td class='nowrap'>"+fmtNum(p.peso)+" kg</td>"+"<td>"+esc(t.nome||"—")+"</td>"+"<td><span class='pill gray'>"+nLaudos+(nLaudos===1?" laudo":" laudos")+"</span></td>"+"<td><div class='ra'>"+'<button class="ib" data-act="historico-paciente" data-id="'+p.id+'">Histórico</button>'+'<button class="ib" data-act="editar-paciente" data-id="'+p.id+'">Editar</button>'+'<button class="ib danger" data-act="excluir-paciente" data-id="'+p.id+'">Excluir</button>'+"</div></td></tr>";
+}).join(""):'<tr><td colspan="8"><div class="empty"><strong>Nenhum paciente encontrado</strong>Ajuste busca/filtros ou cadastre um novo paciente.</div></td></tr>';
+}
+function renderVets(){
+const q=($("#qVet").value||"").toLowerCase().trim();
+const st=$("#fVetSt").value;
+const lista=db.vets.filter(v=>(!q||[v.nome,v.crmv,v.especialidade].join(" ").toLowerCase().includes(q))&&(!st||(st==="ativo")===!!v.ativo));
+$("#cVet").textContent=lista.length+" de "+db.vets.length+" veterinário(s)";
+$("#tbVet").innerHTML=lista.length?lista.map(v=>{
+const n=db.laus.filter(l=>l.vetId===v.id).length;
+return"<tr><td><div class='cm'><span class='avatar'>"+esc(iniciais(v.nome.replace(/^(Dra?\.)\s*/,"")))+"</span>"+"<div><div class='name'>"+esc(v.nome)+"</div><div class='meta'>assinatura: "+esc(v.assinatura||"—")+"</div></div></div></td>"+"<td class='nowrap'>"+esc(v.crmv)+"</td><td>"+esc(v.especialidade)+"</td>"+"<td>"+esc(v.telefone)+"<div class='muted small'>"+esc(v.email)+"</div></td>"+"<td><span class='pill gray'>"+n+(n===1?" laudo":" laudos")+"</span></td>"+"<td>"+(v.ativo?'<span class="pill green">Ativo</span>':'<span class="pill gray">Inativo</span>')+"</td>"+"<td><div class='ra'>"+'<button class="ib" data-act="editar-vet" data-id="'+v.id+'">Editar</button>'+'<button class="ib" data-act="alternar-vet" data-id="'+v.id+'">'+(v.ativo?"Inativar":"Ativar")+"</button>"+'<button class="ib danger" data-act="excluir-vet" data-id="'+v.id+'">Excluir</button>'+"</div></td></tr>";
+}).join(""):'<tr><td colspan="7"><div class="empty"><strong>Nenhum veterinário encontrado</strong>Ajuste a busca ou cadastre um novo profissional.</div></td></tr>';
+}
+let refEspecieSel="cao",refFaixaSel="adulto";
+function renderRefs(){
+$$("#rEspTabs button").forEach(b=>b.classList.toggle("active",b.dataset.refEspecie===refEspecieSel));
+$$("#rFxTabs button").forEach(b=>{
+b.classList.toggle("active",b.dataset.refFaixa===refFaixaSel);
+b.classList.toggle("gold-tab",b.dataset.refFaixa===refFaixaSel);
+});
+const editavel=refEspecieSel!=="outro";
+const esp=editavel?refEspecieSel:"cao";
+const faixa=editavel?refFaixaSel:"adulto";
+$("#rCtx").textContent=editavel?"Editando: "+ESPS[esp]+" — faixa "+FAIXAS[faixa].toLowerCase()+". Altere mínimo/máximo e clique em salvar.":"Espécie “Outro” não tem tabela própria nesta demonstração: usa a referência de cão adulto, exibida abaixo (somente leitura).";
+const tabela=db.refs[esp][faixa];
+$("#tbRefs").innerHTML=PARAMS.map(p=>{
+const r=tabela[p.id]||["",""];
+return"<tr><td><strong>"+esc(p.label)+"</strong></td><td class='nowrap'>"+esc(p.unidade)+"</td>"+'<td><input type="number" step="any" min="0" data-ref-min="'+p.id+'" value="'+r[0]+'"'+(editavel?"":" disabled")+' aria-label="Mínimo de '+esc(p.label)+'"></td>'+'<td><input type="number" step="any" min="0" data-ref-max="'+p.id+'" value="'+r[1]+'"'+(editavel?"":" disabled")+' aria-label="Máximo de '+esc(p.label)+'"></td>'+"<td class='muted small'>"+esc(p.obs)+"</td></tr>";
+}).join("");
+$("#saveRefs").disabled=!editavel;
+$("#saveRefs").style.opacity=editavel?"1":".5";
+}
+$("#rEspTabs").addEventListener("click",e=>{
+const b=e.target.closest("[data-ref-especie]");if(!b)return;
+refEspecieSel=b.dataset.refEspecie;renderRefs();
+});
+$("#rFxTabs").addEventListener("click",e=>{
+const b=e.target.closest("[data-ref-faixa]");if(!b)return;
+refFaixaSel=b.dataset.refFaixa;renderRefs();
+});
+$("#saveRefs").addEventListener("click",()=>{
+if(refEspecieSel==="outro")return;
+const nova={};
+for(const p of PARAMS){
+const min=num($('[data-ref-min="'+p.id+'"]').value);
+const max=num($('[data-ref-max="'+p.id+'"]').value);
+if(min==null||max==null||min<0||max<=min){
+toast("Referência inválida","Confira “"+p.label+"”: o máximo precisa ser maior que o mínimo.","error");
+return;
+}
+nova[p.id]=[min,max];
+}
+db.refs[refEspecieSel][refFaixaSel]=nova;
+save();renderAll();
+toast("Referências salvas",ESPS[refEspecieSel]+" ("+FAIXAS[refFaixaSel].toLowerCase()+") atualizado. Novos laudos já usam a nova faixa.");
+});
+$("#refsPad").addEventListener("click",()=>{
+if(refEspecieSel==="outro"){toast("Tabela somente leitura","“Outro” usa a referência de cão adulto.","warn");return}
+db.refs[refEspecieSel][refFaixaSel]=refsPadrao()[refEspecieSel][refFaixaSel];
+save();renderAll();
+toast("Valores padrão restaurados",ESPS[refEspecieSel]+" ("+FAIXAS[refFaixaSel].toLowerCase()+") voltou ao padrão da demonstração.");
+});
+function laudosFiltro(){
+const q=($("#qLau").value||"").toLowerCase().trim();
+const st=$("#fLauSt").value,tipo=$("#fLauTipo").value;
+const ini=$("#fIni").value,fim=$("#fFim").value;
+return db.laus.filter(l=>{
+const p=pacById(l.pacienteId)||{},t=tutById(l.tutorId)||{},v=vetById(l.vetId)||{};
+return(!q||[l.codigo,p.nome,t.nome,v.nome].join(" ").toLowerCase().includes(q))&&(!st||l.status===st)&&(!tipo||l.tipo===tipo)&&(!ini||(l.data||"")>=ini)&&(!fim||(l.data||"")<=fim);
+}).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+}
+function renderHist(){
+const lista=laudosFiltro();
+const soma=lista.reduce((a,l)=>a+Number(l.total||0),0);
+$("#cLau").textContent=lista.length+" laudo(s) · "+money(soma);
+$("#tbLau").innerHTML=lista.length?lista.map(l=>laudoRow(l,false)).join(""):'<tr><td colspan="9"><div class="empty"><strong>Nenhum laudo encontrado</strong>Ajuste busca, status, tipo ou período.</div></td></tr>';
+}
+$("#expCsv").addEventListener("click",()=>{
+const lista=laudosFiltro();
+if(!lista.length){toast("Nada para exportar","Nenhum laudo corresponde aos filtros atuais.","warn");return}
+const cel=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+const linhas=[["Codigo","Data","Paciente","Especie","Tutor","Veterinario","Tipo de exame","Status","Valor base","Valor total","Parametros fora da faixa"]];
+lista.forEach(l=>{
+const p=pacById(l.pacienteId)||{},t=tutById(l.tutorId)||{},v=vetById(l.vetId)||{};
+linhas.push([l.codigo,fmtDate(l.data),p.nome||"",ESPS[p.especie]||"",t.nome||"",v.nome||"",(TIPOS[l.tipo]||{}).label||l.tipo,l.status==="emitido"?"Emitido":"Rascunho",Number(l.base||0).toFixed(2).replace(".",","),Number(l.total||0).toFixed(2).replace(".",","),alertasLaudo(l)]);
+});
+const csv="\uFEFF"+linhas.map(r=>r.map(cel).join(";")).join("\r\n");
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="laudos-vets-demo.csv";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+toast("CSV exportado",lista.length+" laudo(s) exportado(s) com os filtros atuais.");
+});
+function fillSelects(){
+const manter=(sel,html)=>{const v=sel.value;sel.innerHTML=html;
+if(v&&Array.from(sel.options).some(o=>o.value===v))sel.value=v};
+manter($("#fTutPac"),'<option value="">Todos os tutores</option>'+db.tuts.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+"</option>").join(""));
+manter($("#fLauTipo"),'<option value="">Todos os tipos</option>'+Object.keys(TIPOS).map(k=>'<option value="'+k+'">'+esc(TIPOS[k].label)+"</option>").join(""));
+manter($("#lTut"),'<option value="">Selecione o tutor...</option>'+db.tuts.map(t=>'<option value="'+t.id+'">'+esc(t.nome)+" — "+esc(t.cidade)+"/"+esc(t.uf)+"</option>").join(""));
+manter($("#lVet"),'<option value="">Selecione o(a) veterinário(a)...</option>'+db.vets.filter(v=>v.ativo).map(v=>'<option value="'+v.id+'">'+esc(v.nome)+" — "+esc(v.especialidade)+"</option>").join(""));
+manter($("#lTipo"),Object.keys(TIPOS).map(k=>'<option value="'+k+'">'+esc(TIPOS[k].label)+" — "+money(TIPOS[k].preco)+"</option>").join(""));
+fillPacsTutor();
+}
+function fillPacsTutor(){
+const tutorId=$("#lTut").value;
+const sel=$("#lPac"),atual=sel.value;
+const lista=tutorId?db.pacs.filter(p=>p.tutorId===tutorId):[];
+sel.innerHTML='<option value="">'+(tutorId?"Selecione o paciente...":"Escolha primeiro o tutor")+"</option>"+lista.map(p=>'<option value="'+p.id+'">'+esc(p.nome)+" — "+ESPS[p.especie]+", "+esc(p.raca)+" ("+idadeTxt(p.nascimento)+")</option>").join("");
+if(atual&&lista.some(p=>p.id===atual))sel.value=atual;
+$("#lPacHelp").textContent=!tutorId?"Escolha primeiro o tutor.":lista.length?lista.length+" animal(is) deste tutor.":"Este tutor ainda não tem paciente cadastrado — cadastre em Pacientes.";
+ctxPaciente();
+}
+function renderParamsForm(){
+$("#pGrid").innerHTML=PARAMS.map(p=>'<div class="pb" id="pbox-'+p.id+'">'+'<div class="pbh"><label for="param-'+p.id+'">'+esc(p.label)+"</label>"+'<span class="pf" id="pflag-'+p.id+'"></span></div>'+'<div class="pbi"><input type="number" step="any" min="0" id="param-'+p.id+'" data-param="'+p.id+'" placeholder="—" inputmode="decimal">'+'<span class="unit">'+esc(p.unidade)+"</span></div>"+'<div class="ref" id="pref-'+p.id+'">Referência: selecione o paciente</div>'+"</div>").join("");
+$$("#pGrid [data-param]").forEach(inp=>inp.addEventListener("input",()=>destacarParam(inp.dataset.param)));
+}
+function renderAdicionais(){
+$("#adList").innerHTML=ADICS.map(a=>'<label class="ci"><input type="checkbox" data-adicional="'+a.id+'">'+'<span class="cim"><strong>'+esc(a.label)+"</strong><span>"+esc(a.desc)+"</span></span>"+"<strong>"+money(a.preco)+"</strong></label>").join("");
+$$("#adList [data-adicional]").forEach(c=>c.addEventListener("change",resumoValor));
+}
+function adicsSel(){
+return $$("#adList [data-adicional]:checked").map(c=>c.dataset.adicional);
+}
+function resumoValor(){
+const tipo=$("#lTipo").value||"clinico";
+const v=valorLaudo(tipo,adicsSel());
+$("#sTipo").textContent=(TIPOS[tipo]||{}).label||"Exame";
+$("#sBase").textContent=money(v.base);
+$("#sAd").textContent=money(v.extra);
+$("#sTotal").textContent=money(v.total);
+}
+function pacSel(){return pacById($("#lPac").value)}
+function ctxPaciente(){
+const p=pacSel(),box=$("#pCtx");
+if(!p){
+box.className="pc";box.innerHTML="";
+PARAMS.forEach(par=>{$("#pref-"+par.id).textContent="Referência: selecione o paciente";destacarParam(par.id)});
+return;
+}
+const ref=refPaciente(p);
+box.className="pc show";
+box.innerHTML="<strong>"+esc(p.nome)+"</strong> — "+ESPS[p.especie]+", "+esc(p.raca)+", "+(p.sexo==="M"?"macho":"fêmea")+", "+idadeTxt(p.nascimento)+" ("+FAIXAS[faixaEt(p)].toLowerCase()+"), "+fmtNum(p.peso)+" kg. Referências aplicadas: <strong>"+ESPS[ref.especie]+" "+FAIXAS[ref.faixa].toLowerCase()+"</strong>"+(p.especie==="outro"?" (espécie “outro” usa cão adulto nesta demo)":"")+".";
+PARAMS.forEach(par=>{
+const r=ref.tabela[par.id];
+$("#pref-"+par.id).textContent="Referência: "+fmtNum(r[0])+" a "+fmtNum(r[1])+" "+par.unidade;
+destacarParam(par.id);
+});
+}
+function destacarParam(paramId){
+const inp=$("#param-"+paramId),box=$("#pbox-"+paramId),flag=$("#pflag-"+paramId);
+if(!inp||!box)return;
+const p=pacSel();
+const f=inp.value===""?"":flagValor(p,paramId,inp.value);
+box.classList.toggle("alto",f==="alto");
+box.classList.toggle("baixo",f==="baixo");
+flag.textContent=f==="alto"?"▲ Alto":f==="baixo"?"▼ Baixo":"";
+}
+function coletarVals(){
+const valores={};
+PARAMS.forEach(par=>{
+const v=$("#param-"+par.id).value;
+if(v!==""&&num(v)!=null)valores[par.id]=num(v);
+});
+return valores;
+}
+function limparLaudo(){
+$("#lId").value="";
+$("#lTitle").textContent="Emitir laudo";
+$("#fLaudo").reset();
+$("#lData").value=isoDate(new Date());
+$("#lStatus").value="rascunho";
+$$("#adList [data-adicional]").forEach(c=>{c.checked=false});
+$("#lErr").className="fe";$("#lErr").textContent="";
+fillPacsTutor();resumoValor();
+}
+function preencherLaudo(l){
+$("#lId").value=l.id;
+$("#lTitle").textContent="Editar laudo "+l.codigo;
+$("#lTut").value=l.tutorId;
+fillPacsTutor();
+$("#lPac").value=l.pacienteId;
+const vetSel=$("#lVet");
+if(!Array.from(vetSel.options).some(o=>o.value===l.vetId)){
+const v=vetById(l.vetId);
+if(v)vetSel.insertAdjacentHTML("beforeend",'<option value="'+v.id+'">'+esc(v.nome)+" (inativo)</option>");
+}
+vetSel.value=l.vetId;
+$("#lTipo").value=l.tipo;
+$("#lData").value=l.data;
+$("#lStatus").value=l.status;
+$("#lQueixa").value=l.queixa||"";
+$("#lConcl").value=l.conclusao||"";
+$("#lRecom").value=l.recomendacoes||"";
+PARAMS.forEach(par=>{
+$("#param-"+par.id).value=(l.valores&&l.valores[par.id]!=null)?l.valores[par.id]:"";
+});
+$$("#adList [data-adicional]").forEach(c=>{c.checked=(l.adicionais||[]).includes(c.dataset.adicional)});
+ctxPaciente();resumoValor();
+}
+function validarLaudo(){
+const erros=[];
+const marcar=(id,ruim)=>{const el=$(id);if(el)el.classList.toggle("invalid",!!ruim);return ruim};
+if(marcar("#lTut",!$("#lTut").value))erros.push("selecione o tutor");
+if(marcar("#lPac",!$("#lPac").value))erros.push("selecione o paciente");
+if(marcar("#lVet",!$("#lVet").value))erros.push("selecione o(a) veterinário(a)");
+if(marcar("#lData",!$("#lData").value))erros.push("informe a data do exame");
+if(marcar("#lQueixa",!$("#lQueixa").value.trim()))erros.push("descreva a queixa/anamnese");
+if(marcar("#lConcl",!$("#lConcl").value.trim()))erros.push("escreva a conclusão");
+const box=$("#lErr");
+if(erros.length){
+box.textContent="Para continuar: "+erros.join("; ")+".";
+box.className="fe show";
+box.scrollIntoView({behavior:"smooth",block:"center"});
+return false;
+}
+box.className="fe";box.textContent="";
+return true;
+}
+function salvarLaudo(statusForcado){
+if(!validarLaudo())return null;
+const tipo=$("#lTipo").value;
+const adicionais=adicsSel();
+const v=valorLaudo(tipo,adicionais);
+const idAtual=$("#lId").value;
+const dados={
+tutorId:$("#lTut").value,pacienteId:$("#lPac").value,vetId:$("#lVet").value,tipo,data:$("#lData").value,status:statusForcado||$("#lStatus").value,queixa:$("#lQueixa").value.trim(),conclusao:$("#lConcl").value.trim(),recomendacoes:$("#lRecom").value.trim(),valores:coletarVals(),adicionais,base:v.base,total:v.total};
+let laudo;
+if(idAtual&&lauById(idAtual)){
+laudo=Object.assign(lauById(idAtual),dados);
+}else{
+laudo=Object.assign({id:uid("lau"),codigo:"LAU-"+String(db.seq++).padStart(4,"0")},dados);
+db.laus.unshift(laudo);
+}
+save();renderAll();
+const p=pacById(laudo.pacienteId)||{};
+toast(laudo.status==="emitido"?"Laudo emitido":"Rascunho salvo",laudo.codigo+" — "+(p.nome||"")+" · "+money(laudo.total)+(alertasLaudo(laudo)?" · "+alertasLaudo(laudo)+" parâmetro(s) fora da faixa.":"."));
+return laudo;
+}
+function laudoDocHtml(l){
+const p=pacById(l.pacienteId)||{},t=tutById(l.tutorId)||{},v=vetById(l.vetId)||{};
+const ref=p.id?refPaciente(p):null;
+const linhas=PARAMS.filter(par=>l.valores&&l.valores[par.id]!=null).map(par=>{
+const valor=l.valores[par.id];
+const r=ref?ref.tabela[par.id]:null;
+const f=flagValor(p,par.id,valor);
+const flagTxt=f==="alto"?"▲ Alto":f==="baixo"?"▼ Baixo":"Normal";
+return"<tr><td><strong>"+esc(par.label)+"</strong></td>"+"<td class='"+(f==="alto"?"fa":f==="baixo"?"fb":"")+"'>"+fmtNum(valor)+" "+esc(par.unidade)+"</td>"+"<td>"+(r?fmtNum(r[0])+" a "+fmtNum(r[1])+" "+esc(par.unidade):"—")+"</td>"+"<td class='"+(f==="alto"?"fa":f==="baixo"?"fb":"")+"'>"+flagTxt+"</td></tr>";
+}).join("");
+const adicionaisTxt=(l.adicionais||[]).map(id=>{
+const a=ADICS.find(x=>x.id===id);
+return a?esc(a.label)+" ("+money(a.preco)+")":"";
+}).filter(Boolean).join(" · ");
+return'<article class="ld">'+'<header class="dh"><div><h3>Clínica Veterinária Vida Animal</h3>'+"<p>Av. das Palmeiras, 1230 — Umuarama/PR · (44) 3622-0000 · contato@vidaanimal.exemplo.com</p>"+"<p>Laudo veterinário — "+esc((TIPOS[l.tipo]||{}).label||l.tipo)+"</p></div>"+'<div class="dc">Código do laudo<strong>'+esc(l.codigo)+"</strong>"+"Data do exame: "+fmtDate(l.data)+"<br>Status: "+(l.status==="emitido"?"Emitido":"Rascunho")+"</div></header>"+'<div class="db">'+'<div class="dgr">'+'<div class="dbx"><h4>Paciente</h4><p><strong>'+esc(p.nome||"—")+"</strong></p>"+"<p>"+esc(ESPS[p.especie]||"")+" · "+esc(p.raca||"")+"</p>"+"<p>"+(p.sexo==="M"?"Macho":"Fêmea")+" · "+idadeTxt(p.nascimento)+" · "+fmtNum(p.peso)+" kg</p></div>"+'<div class="dbx"><h4>Tutor responsável</h4><p><strong>'+esc(t.nome||"—")+"</strong></p>"+"<p>"+esc(t.telefone||"")+"</p><p>"+esc(t.cidade||"")+"/"+esc(t.uf||"")+"</p></div>"+'<div class="dbx"><h4>Veterinário(a) responsável</h4><p><strong>'+esc(v.nome||"—")+"</strong></p>"+"<p>"+esc(v.crmv||"")+"</p><p>"+esc(v.especialidade||"")+"</p></div>"+"</div>"+'<h4 class="dsec">Queixa e anamnese</h4><div class="dt">'+esc(l.queixa||"—")+"</div>"+'<h4 class="dsec">Parâmetros avaliados'+(ref?" — referência: "+ESPS[ref.especie]+" "+FAIXAS[ref.faixa].toLowerCase():"")+"</h4>"+(linhas?'<div class="tw" style="box-shadow:none"><table><thead><tr><th>Parâmetro</th><th>Resultado</th><th>Faixa de referência</th><th>Interpretação</th></tr></thead><tbody>'+linhas+"</tbody></table></div>":'<div class="dt">Nenhum parâmetro numérico registrado neste laudo (avaliação qualitativa).</div>')+'<h4 class="dsec">Conclusão</h4><div class="dt">'+esc(l.conclusao||"—")+"</div>"+(l.recomendacoes?'<h4 class="dsec">Recomendações</h4><div class="dt">'+esc(l.recomendacoes)+"</div>":"")+'<h4 class="dsec">Valores</h4><div class="dt">'+esc((TIPOS[l.tipo]||{}).label||l.tipo)+": "+money(l.base)+(adicionaisTxt?"\nItens adicionais: "+adicionaisTxt:"")+"\n<strong>Total: "+money(l.total)+"</strong></div>"+'<div class="dsg"><div class="sgb"><div class="sgn">'+esc(v.assinatura||v.nome||"")+"</div>"+'<div class="sgl"></div><p><strong>'+esc(v.nome||"")+"</strong><br>"+esc(v.crmv||"")+"</p></div></div>"+'<div class="df"><span>Documento gerado pelo sistema VetLaudos — demonstração SM | Sérgio Murilo, Sistemas &amp; Automação.</span>'+"<span>Dados fictícios · "+esc(l.codigo)+" · "+fmtDate(l.data)+"</span></div>"+"</div></article>";
+}
+function abrirLaudo(l){
+openModal("Laudo "+l.codigo,(TIPOS[l.tipo]||{}).label+" · "+fmtDate(l.data)+" · "+(l.status==="emitido"?"Emitido":"Rascunho"),'<div class="tw" style="box-shadow:none;padding:0">'+laudoDocHtml(l)+"</div>",[{label:"Fechar",cls:"ghost",fn:closeModal},{label:"Editar",cls:"navy",fn:()=>{closeModal();preencherLaudo(l);goTo("novo-laudo")}},{label:"Imprimir / salvar PDF",cls:"gold",fn:()=>imprimirLaudo(l)}
+],true);
+}
+function imprimirLaudo(l){
+$("#pArea").innerHTML=laudoDocHtml(l);
+toast("Preparando impressão","Escolha “Salvar como PDF” para gerar o laudo "+l.codigo+".");
+setTimeout(()=>window.print(),60);
+}
+function openModal(titulo,sub,bodyHtml,botoes,wide){
+$("#mTitle").textContent=titulo;
+$("#mSub").textContent=sub||"";
+$("#mBody").innerHTML=bodyHtml;
+$("#mBox").classList.toggle("wide",!!wide);
+const foot=$("#mFoot");
+foot.innerHTML="";
+(botoes||[{label:"Fechar",cls:"ghost",fn:closeModal}]).forEach(b=>{
+const btn=document.createElement("button");
+btn.type="button";btn.className="btn "+(b.cls||"");btn.textContent=b.label;
+btn.addEventListener("click",b.fn);
+foot.appendChild(btn);
+});
+$("#mBack").classList.add("open");
+const primeiro=$("#mBody input, #mBody select, #mBody textarea");
+if(primeiro)setTimeout(()=>primeiro.focus(),60);
+}
+function closeModal(){$("#mBack").classList.remove("open");$("#mBody").innerHTML=""}
+$("#mClose").addEventListener("click",closeModal);
+$("#mBack").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function confirmar(titulo,msg,rotulo,fn){
+openModal(titulo,"",'<p style="font-size:15px">'+esc(msg)+"</p>",[{label:"Cancelar",cls:"ghost",fn:closeModal},{label:rotulo||"Confirmar",cls:"danger",fn:()=>{closeModal();fn()}}]);
+}
+function campo(id,label,valor,opts){
+opts=opts||{};
+const tipo=opts.type||"text";
+return'<div class="field"><label for="'+id+'">'+esc(label)+(opts.req?' <span class="req">*</span>':"")+"</label>"+(opts.options?'<select id="'+id+'">'+opts.options+"</select>":'<input type="'+tipo+'" id="'+id+'" value="'+esc(valor==null?"":valor)+'"'+(opts.placeholder?' placeholder="'+esc(opts.placeholder)+'"':"")+(opts.step?' step="'+opts.step+'"':"")+(opts.min!=null?' min="'+opts.min+'"':"")+">")+(opts.help?'<span class="help">'+esc(opts.help)+"</span>":"")+"</div>";
+}
+function erroForm(msg){
+const el=$("#mErr");
+if(el){el.textContent=msg;el.className="fe show"}
+toast("Confira o formulário",msg,"error");
+}
+const emailValido=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||"");
+function formTutor(t){
+const editando=!!t;t=t||{};
+openModal(editando?"Editar tutor":"Novo tutor","CPF fictício/mascarado nesta demonstração.",'<div class="fe" id="mErr" role="alert"></div><div class="grid-2">'+campo("f-nome","Nome completo",t.nome,{req:true,placeholder:"Ex.: Mariana Costa Almeida"})+campo("f-cpf","CPF (fictício, mascarado)",t.cpf,{placeholder:"***.000.000-**"})+campo("f-telefone","Telefone / WhatsApp",t.telefone,{req:true,type:"tel",placeholder:"(44) 99999-0000"})+campo("f-email","E-mail",t.email,{req:true,type:"email",placeholder:"nome@exemplo.com"})+campo("f-cidade","Cidade",t.cidade,{req:true,placeholder:"Umuarama"})+campo("f-uf","UF",t.uf||"PR",{req:true,placeholder:"PR"})+"</div>",[{label:"Cancelar",cls:"ghost",fn:closeModal},{label:editando?"Salvar alterações":"Cadastrar tutor",cls:"",fn:()=>{
+const nome=$("#f-nome").value.trim(),telefone=$("#f-telefone").value.trim(),email=$("#f-email").value.trim(),cidade=$("#f-cidade").value.trim(),uf=$("#f-uf").value.trim().toUpperCase();
+if(!nome||!telefone||!cidade||uf.length!==2)return erroForm("Preencha nome, telefone, cidade e UF (2 letras).");
+if(!emailValido(email))return erroForm("Informe um e-mail válido.");
+const dados={nome,cpf:$("#f-cpf").value.trim(),telefone,email,cidade,uf};
+if(editando)Object.assign(tutById(t.id),dados);
+else db.tuts.push(Object.assign({id:uid("tut")},dados));
+save();closeModal();renderAll();
+toast(editando?"Tutor atualizado":"Tutor cadastrado",nome+" — "+cidade+"/"+uf+".");
+}}]);
+}
+function excluirTutor(t){
+const animais=db.pacs.filter(p=>p.tutorId===t.id);
+if(animais.length){
+toast("Tutor com pacientes",t.nome+" possui "+animais.length+" paciente(s). Exclua ou transfira os animais antes de excluir o tutor.","warn");
+return;
+}
+confirmar("Excluir tutor?","Excluir "+t.nome+"? Laudos antigos deste tutor serão mantidos no histórico apenas se existirem; esta ação não pode ser desfeita.","Excluir tutor",()=>{
+db.tuts=db.tuts.filter(x=>x.id!==t.id);
+save();renderAll();toast("Tutor excluído",t.nome+" foi removido do cadastro.");
+});
+}
+function formPaciente(p){
+const editando=!!p;p=p||{};
+if(!db.tuts.length){toast("Cadastre um tutor primeiro","Todo paciente precisa de um tutor responsável.","warn");return}
+const optsTutor=db.tuts.map(t=>'<option value="'+t.id+'"'+(p.tutorId===t.id?" selected":"")+">"+esc(t.nome)+"</option>").join("");
+const optsEsp=Object.keys(ESPS).map(k=>'<option value="'+k+'"'+(p.especie===k?" selected":"")+">"+ESPS[k]+"</option>").join("");
+const optsSexo='<option value="M"'+(p.sexo==="M"?" selected":"")+'>Macho</option>'+'<option value="F"'+(p.sexo==="F"?" selected":"")+">Fêmea</option>";
+openModal(editando?"Editar paciente":"Novo paciente","Idade/faixa calculadas do nascimento.",'<div class="fe" id="mErr" role="alert"></div><div class="grid-2">'+campo("f-nome","Nome do animal",p.nome,{req:true,placeholder:"Ex.: Thor"})+campo("f-tutor","Tutor responsável","",{req:true,options:optsTutor})+campo("f-especie","Espécie","",{req:true,options:optsEsp})+campo("f-raca","Raça",p.raca,{req:true,placeholder:"Ex.: Golden Retriever"})+campo("f-sexo","Sexo","",{options:optsSexo})+campo("f-nascimento","Data de nascimento",p.nascimento,{req:true,type:"date"})+campo("f-peso","Peso (kg)",p.peso,{req:true,type:"number",step:"0.01",min:"0",placeholder:"Ex.: 12,5".replace(",",".")})+"</div>",[{label:"Cancelar",cls:"ghost",fn:closeModal},{label:editando?"Salvar alterações":"Cadastrar paciente",cls:"",fn:()=>{
+const nome=$("#f-nome").value.trim(),raca=$("#f-raca").value.trim(),nascimento=$("#f-nascimento").value,peso=num($("#f-peso").value);
+if(!nome||!raca||!nascimento)return erroForm("Preencha nome, raça e data de nascimento.");
+if(nascimento>isoDate(new Date()))return erroForm("A data de nascimento não pode estar no futuro.");
+if(peso==null||peso<=0)return erroForm("Informe um peso válido em kg.");
+const dados={nome,raca,nascimento,peso,tutorId:$("#f-tutor").value,especie:$("#f-especie").value,sexo:$("#f-sexo").value};
+if(editando)Object.assign(pacById(p.id),dados);
+else db.pacs.push(Object.assign({id:uid("pac")},dados));
+save();closeModal();renderAll();
+toast(editando?"Paciente atualizado":"Paciente cadastrado",nome+" — "+ESPS[dados.especie]+", "+idadeTxt(nascimento)+".");
+}}]);
+}
+function excluirPaciente(p){
+const n=db.laus.filter(l=>l.pacienteId===p.id).length;
+confirmar("Excluir paciente?","Excluir "+p.nome+"?"+(n?" Os "+n+" laudo(s) dele também serão excluídos do histórico.":"")+" Esta ação não pode ser desfeita.","Excluir paciente",()=>{
+db.pacs=db.pacs.filter(x=>x.id!==p.id);
+db.laus=db.laus.filter(l=>l.pacienteId!==p.id);
+save();renderAll();toast("Paciente excluído",p.nome+" foi removido do cadastro.");
+});
+}
+function histPaciente(p){
+const lista=db.laus.filter(l=>l.pacienteId===p.id).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+const t=tutById(p.tutorId)||{};
+const corpo=lista.length?'<div class="tw" style="box-shadow:none"><table><thead><tr><th>Código</th><th>Tipo</th><th>Data</th><th>Status</th><th class="right">Valor</th><th class="right">Ações</th></tr></thead><tbody>'+lista.map(l=>"<tr><td><strong>"+esc(l.codigo)+"</strong></td><td>"+esc((TIPOS[l.tipo]||{}).label||l.tipo)+"</td><td class='nowrap'>"+fmtDate(l.data)+"</td><td>"+statusPill(l)+"</td><td class='right money nowrap'>"+money(l.total)+"</td>"+'<td><div class="ra"><button class="ib" data-act="abrir-laudo" data-id="'+l.id+'">Abrir</button></div></td></tr>').join("")+"</tbody></table></div>":'<div class="empty"><strong>Nenhum laudo para '+esc(p.nome)+'</strong>Emita o primeiro laudo na tela “Emitir laudo”.</div>';
+openModal("Histórico de "+p.nome,ESPS[p.especie]+" · "+p.raca+" · "+idadeTxt(p.nascimento)+" · tutor(a): "+(t.nome||"—"),corpo,[{label:"Fechar",cls:"ghost",fn:closeModal},{label:"Emitir laudo para "+p.nome,cls:"gold",fn:()=>{
+closeModal();limparLaudo();
+$("#lTut").value=p.tutorId;fillPacsTutor();
+$("#lPac").value=p.id;ctxPaciente();
+goTo("novo-laudo");
+}}],true);
+}
+function formVet(v){
+const editando=!!v;v=v||{};
+const optsAtivo='<option value="1"'+(v.ativo!==false?" selected":"")+'>Ativo</option>'+'<option value="0"'+(v.ativo===false?" selected":"")+">Inativo</option>";
+openModal(editando?"Editar veterinário(a)":"Novo(a) veterinário(a)","CRMV fictício; a assinatura aparece no laudo.",'<div class="fe" id="mErr" role="alert"></div><div class="grid-2">'+campo("f-nome","Nome (com Dr./Dra.)",v.nome,{req:true,placeholder:"Ex.: Dra. Camila Ferraz"})+campo("f-crmv","CRMV (fictício)",v.crmv,{req:true,placeholder:"CRMV-PR 00.000 (fictício)"})+campo("f-especialidade","Especialidade",v.especialidade,{req:true,placeholder:"Ex.: Clínica geral"})+campo("f-assinatura","Assinatura (texto)",v.assinatura,{placeholder:"Como assina no laudo"})+campo("f-telefone","Telefone",v.telefone,{type:"tel",placeholder:"(44) 99999-0000"})+campo("f-email","E-mail",v.email,{type:"email",placeholder:"nome@exemplo.com"})+campo("f-ativo","Situação","",{options:optsAtivo})+"</div>",[{label:"Cancelar",cls:"ghost",fn:closeModal},{label:editando?"Salvar alterações":"Cadastrar veterinário",cls:"",fn:()=>{
+const nome=$("#f-nome").value.trim(),crmv=$("#f-crmv").value.trim(),esp=$("#f-especialidade").value.trim(),email=$("#f-email").value.trim();
+if(!nome||!crmv||!esp)return erroForm("Preencha nome, CRMV e especialidade.");
+if(email&&!emailValido(email))return erroForm("Informe um e-mail válido ou deixe em branco.");
+const dados={nome,crmv,especialidade:esp,email,telefone:$("#f-telefone").value.trim(),assinatura:$("#f-assinatura").value.trim()||nome.replace(/^(Dra?\.)\s*/,""),ativo:$("#f-ativo").value==="1"};
+if(editando)Object.assign(vetById(v.id),dados);
+else db.vets.push(Object.assign({id:uid("vet")},dados));
+save();closeModal();renderAll();
+toast(editando?"Veterinário atualizado":"Veterinário cadastrado",nome+" — "+esp+(dados.ativo?".":" (inativo)."));
+}}]);
+}
+function excluirVet(v){
+const n=db.laus.filter(l=>l.vetId===v.id).length;
+if(n){
+toast("Veterinário com laudos",v.nome+" assina "+n+" laudo(s) no histórico. Use “Inativar” para tirar da emissão sem apagar o histórico.","warn");
+return;
+}
+confirmar("Excluir veterinário?","Excluir "+v.nome+"? Esta ação não pode ser desfeita.","Excluir veterinário",()=>{
+db.vets=db.vets.filter(x=>x.id!==v.id);
+save();renderAll();toast("Veterinário excluído",v.nome+" foi removido do cadastro.");
+});
+}
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-act]");
+if(!b)return;
+const id=b.dataset.id,act=b.dataset.act;
+if(act==="editar-tutor")formTutor(tutById(id));
+else if(act==="excluir-tutor")excluirTutor(tutById(id));
+else if(act==="editar-paciente")formPaciente(pacById(id));
+else if(act==="excluir-paciente")excluirPaciente(pacById(id));
+else if(act==="historico-paciente")histPaciente(pacById(id));
+else if(act==="editar-vet")formVet(vetById(id));
+else if(act==="excluir-vet")excluirVet(vetById(id));
+else if(act==="alternar-vet"){
+const v=vetById(id);v.ativo=!v.ativo;save();renderAll();
+toast(v.ativo?"Veterinário ativado":"Veterinário inativado",v.nome+(v.ativo?" voltou a aparecer na emissão de laudos.":" não aparece mais na emissão de laudos."));
+}
+else if(act==="abrir-laudo")abrirLaudo(lauById(id));
+else if(act==="editar-laudo"){preencherLaudo(lauById(id));goTo("novo-laudo")}
+else if(act==="duplicar-laudo"){
+const orig=lauById(id);
+const copia=JSON.parse(JSON.stringify(orig));
+copia.id=uid("lau");
+copia.codigo="LAU-"+String(db.seq++).padStart(4,"0");
+copia.data=isoDate(new Date());
+copia.status="rascunho";
+db.laus.unshift(copia);
+save();renderAll();
+toast("Laudo duplicado",orig.codigo+" copiado como "+copia.codigo+" (rascunho, data de hoje). Edite e emita quando estiver pronto.");
+}
+else if(act==="excluir-laudo"){
+const l=lauById(id);
+confirmar("Excluir laudo?","Excluir o laudo "+l.codigo+" de "+((pacById(l.pacienteId)||{}).nome||"paciente")+"? Esta ação não pode ser desfeita.","Excluir laudo",()=>{
+db.laus=db.laus.filter(x=>x.id!==id);
+save();renderAll();toast("Laudo excluído",l.codigo+" foi removido do histórico.");
+});
+}
+});
+["qTut"].forEach(id=>$("#"+id).addEventListener("input",renderTuts));
+["qPac","fEsp","fTutPac"].forEach(id=>{
+$("#"+id).addEventListener("input",renderPacs);
+$("#"+id).addEventListener("change",renderPacs);
+});
+["qVet","fVetSt"].forEach(id=>{
+$("#"+id).addEventListener("input",renderVets);
+$("#"+id).addEventListener("change",renderVets);
+});
+["qLau","fLauSt","fLauTipo","fIni","fFim"].forEach(id=>{
+$("#"+id).addEventListener("input",renderHist);
+$("#"+id).addEventListener("change",renderHist);
+});
+$("#nTut").addEventListener("click",()=>formTutor(null));
+$("#nPac").addEventListener("click",()=>formPaciente(null));
+$("#nVet").addEventListener("click",()=>formVet(null));
+$("#lTut").addEventListener("change",fillPacsTutor);
+$("#lPac").addEventListener("change",ctxPaciente);
+$("#lTipo").addEventListener("change",resumoValor);
+$("#limparL").addEventListener("click",()=>{
+limparLaudo();
+toast("Formulário limpo","Pronto para um novo laudo.");
+});
+$("#emitirL").addEventListener("click",()=>{
+const l=salvarLaudo("emitido");
+if(l){limparLaudo();abrirLaudo(l)}
+});
+$("#rascL").addEventListener("click",()=>{
+const l=salvarLaudo("rascunho");
+if(l){limparLaudo();goTo("historico")}
+});
+$("#fLaudo").addEventListener("submit",e=>e.preventDefault());
+$("#bReset").addEventListener("click",()=>{
+confirmar("Restaurar demonstração?","Apagar alterações e restaurar os dados fictícios originais (10 tutores, 14 pacientes, 4 veterinários, 18 laudos)?","Restaurar demo",()=>{
+db=seed();save();
+["qTut","qPac","qVet","qLau"].forEach(id=>{$("#"+id).value=""});
+["fEsp","fTutPac","fVetSt","fLauSt","fLauTipo","fIni","fFim"].forEach(id=>{$("#"+id).value=""});
+refEspecieSel="cao";refFaixaSel="adulto";
+renderAll();limparLaudo();goTo("dashboard");
+toast("Demonstração restaurada","Dados fictícios originais recarregados.");
+});
+});
+function renderAll(){
+$("#bTut").textContent=db.tuts.length;
+$("#bPac").textContent=db.pacs.length;
+$("#bLau").textContent=db.laus.filter(l=>l.status==="rascunho").length||db.laus.length;
+fillSelects();
+renderDash();
+renderTuts();
+renderPacs();
+renderVets();
+renderRefs();
+renderHist();
+ctxPaciente();
+resumoValor();
+}
+load();
+renderParamsForm();
+renderAdicionais();
+renderAll();
+limparLaudo();
+window.addEventListener("resize",drawChart);
+</script>
+</body>
+</html>
