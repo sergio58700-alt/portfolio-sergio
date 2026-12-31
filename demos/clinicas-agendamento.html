@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SorrisoVida — Rede de Clínicas Odontológicas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0e7c86;--teal2:#0a5f68;--blue:#1565c0;--ink:#17313a;--mut:#64808a;--bg:#eef5f6;--card:#fff;--line:#d9e8ea;--ok:#1b8a5a;--warn:#d98a00;--bad:#c93a3a;--vio:#6a5acd;--rad:14px;--sh:0 2px 10px rgba(14,80,90,.08)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit}
+.strip{background:#0b3d44;color:#cfeef1;text-align:center;font-size:12.5px;letter-spacing:.04em;padding:6px 10px}
+.strip b{color:#fff}
+.layout{display:flex;min-height:calc(100vh - 31px)}
+/* sidebar */
+.side{width:228px;flex:0 0 228px;background:linear-gradient(180deg,#0a5f68,#0e7c86 55%,#12919d);color:#e6f6f7;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:calc(100vh - 31px)}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--teal2);display:grid;place-items:center;font-size:21px;font-weight:800}
+.logo h1{font-size:19px;line-height:1.1}.logo small{opacity:.8;font-size:11.5px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#dff3f4;padding:11px 12px;border-radius:10px;font-weight:600}
+.navbtn:hover{background:rgba(255,255,255,.12)}
+.navbtn.on{background:#fff;color:var(--teal2)}
+.navbtn .ic{width:20px;text-align:center}
+.side .sp{flex:1}
+.side .unitbox{background:rgba(255,255,255,.12);border-radius:12px;padding:12px;font-size:12.5px}
+.side .unitbox b{display:block;font-size:13px;margin-bottom:2px}
+.restore{margin-top:10px;width:100%;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;padding:9px;font-weight:600}
+.restore:hover{background:rgba(255,255,255,.14)}
+/* main */
+main{flex:1;min-width:0;padding:22px 26px 60px;max-width:1280px;margin:0 auto;width:100%}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:18px}
+.head h2{font-size:26px;letter-spacing:-.01em}
+.head p{color:var(--mut)}
+.head .grow{flex:1}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;box-shadow:var(--sh)}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:#fff;color:var(--teal2);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.danger{background:#fdecec;color:var(--bad);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.view{display:none}.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;box-shadow:var(--sh)}
+.kpi .lab{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
+.kpi .val{font-size:30px;font-weight:800;margin:4px 0 2px;color:var(--teal2)}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.kpi .sub b.up{color:var(--ok)}.kpi .sub b.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:16px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:var(--sh);margin-bottom:16px}
+.grid2 .card,.grid2b .card{margin-bottom:0}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .hint{color:var(--mut);font-size:13px;margin-bottom:12px}
+canvas.chart{width:100%;height:230px;display:block}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.bar-row:last-child{border-bottom:0}
+.bar{height:12px;background:#e3eff1;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#19b3a6)}
+.bar i.blue{background:linear-gradient(90deg,var(--blue),#4a9be0)}
+.bar i.warn{background:linear-gradient(90deg,#e0a100,#f2c14e)}
+.bar i.bad{background:linear-gradient(90deg,#c93a3a,#e57373)}
+.bar-row .num{text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4fafb}
+.tblwrap{overflow-x:auto}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.t-conf{background:#e3f0fd;color:var(--blue)}.t-agu{background:#fff3d6;color:#9a6a00}
+.t-ate{background:#e2f4ea;color:var(--ok)}.t-fal{background:#fde7e7;color:var(--bad)}
+.t-can{background:#eceff1;color:#607d8b}.t-conv{background:#eef6f7;color:var(--teal2)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.mut{color:var(--mut);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar .grow{flex:1}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=search],input[type=date],input[type=time],input[type=tel],input[type=email],input[type=number],select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd8dc;border-color:var(--teal)}
+/* agenda grade */
+.slot{display:grid;grid-template-columns:64px 1fr;gap:0;border-bottom:1px solid var(--line);min-height:56px}
+.slot .hora{padding:10px 8px;font-weight:800;color:var(--teal2);font-size:13.5px;border-right:1px dashed var(--line);text-align:center}
+.slot .cel{padding:7px 9px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.slot .livre{color:#a7bfc4;font-size:13px;padding:8px 2px}
+.appt{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:8px 11px;background:#fbfdfe;min-width:230px;flex:1;max-width:430px}
+.appt .t1{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.appt .t2{color:var(--mut);font-size:13px;margin:2px 0 7px}
+.appt .acts{display:flex;gap:6px;flex-wrap:wrap}
+.appt.st-faltou,.appt.st-cancelado{opacity:.55}
+.appt.st-atendido{border-left-color:var(--ok)}
+.appt.st-faltou{border-left-color:var(--bad)}
+.appt.st-aguardando{border-left-color:var(--warn)}
+.chipbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;color:var(--teal2)}
+.chipbtn:hover{background:#eaf5f6}
+.chipbtn.red{color:var(--bad)}
+/* profissionais */
+.progrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;box-shadow:var(--sh)}
+.pro .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;flex:0 0 48px}
+.pro h4{font-size:15.5px}.pro .esp{color:var(--teal);font-weight:700;font-size:13px}
+.pro .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;background:#f4fafb;border-radius:10px;padding:10px 4px;margin:10px 0}
+.pro .stats b{display:block;font-size:17px;color:var(--teal2)}
+.pro .stats span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.pro .hoje{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:9px}
+.pro .hoje li{margin-left:16px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(9,45,52,.55);display:none;place-items:center;padding:16px;z-index:50}
+.overlay.on{display:grid}
+.modal{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modal h3{font-size:19px;margin-bottom:4px}
+.modal .hint{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+.form textarea{resize:vertical;min-height:64px}
+.macts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.erro{display:none;background:#fdecec;color:var(--bad);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:12px}
+.erro.on{display:block}
+.hist li{margin:0 0 9px 18px;font-size:14px}
+.hist .mut{display:block}
+/* toast */
+#toasts{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:9px;max-width:min(360px,92vw)}
+.toast{background:#0b3d44;color:#e8f7f8;border-radius:12px;padding:12px 15px;box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:14px;animation:fade .2s ease}
+.toast b{color:#7fe3d4}
+.toast.err{background:#6d1d1d}.toast.err b{color:#ffb3b3}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.progrid{grid-template-columns:repeat(2,1fr)}.grid2,.grid2b{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .layout{flex-direction:column}
+ .side{width:100%;flex:none;height:auto;position:static;padding:12px;flex-direction:row;flex-wrap:wrap;align-items:center}
+ .logo{border:0;margin:0;padding:0 8px 0 0}.logo small{display:none}
+ .navbtn{width:auto;padding:8px 11px;font-size:13.5px}.navbtn .ic{display:none}
+ .side .sp{display:none}.side .unitbox{display:none}
+ .restore{width:auto;margin:0 0 0 auto;padding:8px 11px;font-size:13px}
+ main{padding:16px 13px 50px}.head h2{font-size:22px}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi .val{font-size:24px}
+ .progrid{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+ .bar-row{grid-template-columns:104px 1fr 54px}
+ .slot{grid-template-columns:52px 1fr}.appt{min-width:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="strip">Demonstração — <b>Sérgio Murilo</b> | Sistemas e Automação</div>
+<div class="layout">
+<aside class="side">
+  <div class="logo"><div class="mark">S</div><div><h1>SorrisoVida</h1><small>Rede de clínicas odontológicas</small></div></div>
+  <button class="navbtn on" data-view="dash"><span class="ic">▦</span>Dashboard</button>
+  <button class="navbtn" data-view="agenda"><span class="ic">▤</span>Agenda</button>
+  <button class="navbtn" data-view="pac"><span class="ic">◉</span>Pacientes</button>
+  <button class="navbtn" data-view="pro"><span class="ic">✚</span>Profissionais</button>
+  <button class="navbtn" data-view="rel"><span class="ic">▥</span>Relatórios</button>
+  <div class="sp"></div>
+  <div class="unitbox"><b id="sideUnits">4 unidades</b><span id="sideInfo">Carregando…</span></div>
+  <button class="restore" id="btnRestore">↺ Restaurar demo</button>
+</aside>
+<main>
+<!-- DASHBOARD -->
+<section class="view on" id="view-dash">
+  <div class="head"><div><h2>Dashboard de ocupação</h2><p id="dashDate"></p></div><div class="grow"></div>
+  <button class="btn ghost" id="btnGoAgenda">Ver agenda de hoje</button>
+  <button class="btn" data-new-appt>+ Novo agendamento</button></div>
+  <div class="kpis" id="dashKpis"></div>
+  <div class="grid2">
+    <div class="card"><h3>Agendamentos da semana</h3><p class="hint">Últimos 7 dias (barras) e receita estimada por dia (linha).</p>
+      <canvas class="chart" id="chartWeek" width="720" height="230"></canvas>
+      <div class="legend"><span><i style="background:#0e7c86"></i>Agendamentos</span><span><i style="background:#d98a00"></i>Receita estimada</span></div></div>
+    <div class="card"><h3>Ranking de unidades — hoje</h3><p class="hint">Ocupação da grade do dia por unidade.</p><div id="rankUnits"></div></div>
+  </div>
+  <div class="grid2b">
+    <div class="card"><h3>Próximos atendimentos de hoje</h3><p class="hint">Ordenados por horário, todas as unidades.</p><div class="tblwrap" id="dashNext"></div></div>
+    <div class="card"><h3>Alertas da operação</h3><p class="hint">Pontos que pedem atenção da recepção.</p><div id="dashAlerts"></div></div>
+  </div>
+</section>
+<!-- AGENDA -->
+<section class="view" id="view-agenda">
+  <div class="head"><div><h2>Agenda multiunidade</h2><p>Grade do dia com status e bloqueio de conflito por profissional.</p></div><div class="grow"></div>
+  <button class="btn" data-new-appt>+ Novo agendamento</button></div>
+  <div class="card">
+    <div class="toolbar">
+      <div class="field"><label>Data</label><input type="date" id="agDate"></div>
+      <div class="field"><label>Unidade</label><select id="agUnit"></select></div>
+      <div class="field"><label>Profissional</label><select id="agPro"></select></div>
+      <div class="field"><label>Status</label><select id="agStatus">
+        <option value="">Todos</option><option value="confirmado">Confirmado</option><option value="aguardando">Aguardando</option>
+        <option value="atendido">Atendido</option><option value="faltou">Faltou</option><option value="cancelado">Cancelado</option></select></div>
+      <div class="grow"></div>
+      <button class="btn ghost small" id="agPrev">← Dia anterior</button>
+      <button class="btn ghost small" id="agToday">Hoje</button>
+      <button class="btn ghost small" id="agNext">Próximo dia →</button>
+    </div>
+    <div id="agSummary" class="hint" style="margin-bottom:10px"></div>
+    <div id="agGrid"></div>
+  </div>
+</section>
+<!-- PACIENTES -->
+<section class="view" id="view-pac">
+  <div class="head"><div><h2>Pacientes</h2><p>Cadastro, convênio, histórico e próxima consulta da rede.</p></div><div class="grow"></div>
+  <button class="btn" id="btnNewPac">+ Novo paciente</button></div>
+  <div class="card">
+    <div class="toolbar">
+      <div class="field" style="flex:1;min-width:200px"><label>Buscar</label><input type="search" id="pacSearch" placeholder="Nome, telefone ou convênio…"></div>
+      <div class="field"><label>Convênio</label><select id="pacConv"></select></div>
+      <div class="field"><label>Unidade de origem</label><select id="pacUnit"></select></div>
+    </div>
+    <div class="tblwrap" id="pacTable"></div>
+  </div>
+</section>
+<!-- PROFISSIONAIS -->
+<section class="view" id="view-pro">
+  <div class="head"><div><h2>Profissionais</h2><p>Dentistas por unidade e especialidade, com ocupação individual.</p></div></div>
+  <div class="toolbar">
+    <div class="field" style="flex:1;min-width:190px"><label>Buscar</label><input type="search" id="proSearch" placeholder="Nome ou especialidade…"></div>
+    <div class="field"><label>Unidade</label><select id="proUnit"></select></div>
+    <div class="field"><label>Especialidade</label><select id="proEsp"></select></div>
+  </div>
+  <div class="progrid" id="proGrid"></div>
+</section>
+<!-- RELATORIOS -->
+<section class="view" id="view-rel">
+  <div class="head"><div><h2>Relatórios</h2><p>Últimos 30 dias da rede — ocupação, procedimentos, faltas e origem.</p></div><div class="grow"></div>
+  <button class="btn ghost" id="btnCsvAppt">Exportar agendamentos (CSV)</button>
+  <button class="btn" id="btnCsvPac">Exportar pacientes (CSV)</button></div>
+  <div class="kpis" id="relKpis"></div>
+  <div class="grid2b">
+    <div class="card"><h3>Ocupação por unidade — hoje</h3><p class="hint">Agendamentos ativos de hoje ÷ capacidade da grade do dia.</p><div id="relUnits"></div></div>
+    <div class="card"><h3>Origem dos pacientes</h3><p class="hint">Como os pacientes cadastrados chegaram à rede.</p><div id="relOrigin"></div></div>
+  </div>
+  <div class="grid2b">
+    <div class="card"><h3>Procedimentos mais realizados</h3><p class="hint">Atendimentos concluídos nos últimos 30 dias.</p><div id="relProc"></div></div>
+    <div class="card"><h3>Faltas (no-show) por unidade</h3><p class="hint">Faltas ÷ agendamentos encerrados nos últimos 30 dias.</p><div id="relNoShow"></div></div>
+  </div>
+  <div class="card"><h3>Desempenho por profissional</h3><p class="hint">Atendimentos e faltas dos últimos 30 dias; ocupação da grade de hoje.</p>
+    <div class="tblwrap" id="relProTable"></div></div>
+</section>
+<p class="foot">Dados fictícios para demonstração. As alterações ficam salvas neste navegador (localStorage).</p>
+</main>
+</div>
+<!-- MODAL AGENDAMENTO -->
+<div class="overlay" id="ovAppt"><div class="modal">
+  <h3 id="apptTitle">Novo agendamento</h3><p class="hint">O sistema bloqueia conflito de horário do mesmo profissional.</p>
+  <form class="form" id="formAppt">
+    <div class="field full"><label>Paciente *</label><select id="fApptPac" required></select></div>
+    <div class="field"><label>Unidade *</label><select id="fApptUnit" required></select></div>
+    <div class="field"><label>Profissional *</label><select id="fApptPro" required></select></div>
+    <div class="field"><label>Procedimento *</label><select id="fApptProc" required></select></div>
+    <div class="field"><label>Status</label><select id="fApptStatus">
+      <option value="confirmado">Confirmado</option><option value="aguardando">Aguardando confirmação</option>
+      <option value="atendido">Atendido</option><option value="faltou">Faltou</option><option value="cancelado">Cancelado</option></select></div>
+    <div class="field"><label>Data *</label><input type="date" id="fApptDate" required></div>
+    <div class="field"><label>Horário *</label><input type="time" id="fApptTime" required step="1800" min="08:00" max="18:30"></div>
+    <div class="field full"><label>Observações</label><textarea id="fApptObs" placeholder="Ex.: paciente pediu confirmação por WhatsApp"></textarea></div>
+  </form>
+  <div class="erro" id="apptErro"></div>
+  <div class="macts"><button class="btn danger" id="btnDelAppt" style="margin-right:auto;display:none">Excluir</button>
+  <button class="btn ghost" data-close="ovAppt">Cancelar</button><button class="btn" id="btnSaveAppt">Salvar agendamento</button></div>
+</div></div>
+<!-- MODAL PACIENTE -->
+<div class="overlay" id="ovPac"><div class="modal">
+  <h3 id="pacTitle">Novo paciente</h3><p class="hint">Cadastro compartilhado entre as 4 unidades da rede.</p>
+  <form class="form" id="formPac">
+    <div class="field full"><label>Nome completo *</label><input type="text" id="fPacNome" required placeholder="Ex.: Maria Clara Souza"></div>
+    <div class="field"><label>Telefone / WhatsApp *</label><input type="tel" id="fPacTel" required placeholder="(44) 99999-0000"></div>
+    <div class="field"><label>E-mail</label><input type="email" id="fPacEmail" placeholder="nome@email.com"></div>
+    <div class="field"><label>Convênio</label><select id="fPacConv"></select></div>
+    <div class="field"><label>Unidade de origem</label><select id="fPacUnit"></select></div>
+    <div class="field"><label>Origem</label><select id="fPacOrigem"></select></div>
+    <div class="field"><label>Nascimento</label><input type="date" id="fPacNasc"></div>
+    <div class="field full"><label>Observações clínicas</label><textarea id="fPacObs" placeholder="Alergias, tratamentos em andamento…"></textarea></div>
+  </form>
+  <div class="erro" id="pacErro"></div>
+  <div class="macts"><button class="btn danger" id="btnDelPac" style="margin-right:auto;display:none">Excluir</button>
+  <button class="btn ghost" data-close="ovPac">Cancelar</button><button class="btn" id="btnSavePac">Salvar paciente</button></div>
+</div></div>
+<!-- MODAL HISTORICO -->
+<div class="overlay" id="ovHist"><div class="modal">
+  <h3 id="histTitle">Histórico</h3><p class="hint" id="histSub"></p>
+  <ul class="hist" id="histList"></ul>
+  <div class="macts"><button class="btn ghost" data-close="ovHist">Fechar</button>
+  <button class="btn" id="btnHistNew">+ Agendar consulta</button></div>
+</div></div>
+<div id="toasts"></div>
+<script>
+"use strict";
+/* ============ utilidades ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pad=n=>String(n).padStart(2,"0");
+function isoOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function todayIso(){return isoOf(new Date());}
+function offsetIso(days){const d=new Date();d.setDate(d.getDate()+days);return isoOf(d);}
+function fmtDate(iso){if(!iso)return"—";const p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function fmtDateShort(iso){const p=iso.split("-");return p[2]+"/"+p[1];}
+const DIAS=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+function weekday(iso){return DIAS[new Date(iso+"T12:00:00").getDay()];}
+function mins(t){const p=t.split(":");return (+p[0])*60+(+p[1]);}
+function toast(msg,err){const t=document.createElement("div");t.className="toast"+(err?" err":"");t.innerHTML=msg;$("toasts").appendChild(t);setTimeout(()=>t.remove(),4200);}
+const STATUS={confirmado:{l:"Confirmado",c:"t-conf"},aguardando:{l:"Aguardando",c:"t-agu"},atendido:{l:"Atendido",c:"t-ate"},faltou:{l:"Faltou",c:"t-fal"},cancelado:{l:"Cancelado",c:"t-can"}};
+const tagStatus=s=>'<span class="tag '+STATUS[s].c+'">'+STATUS[s].l+"</span>";
+/* ============ dados fictícios (seed) ============ */
+const CONVENIOS=["Particular","OdontoPrev","Amil Dental","SulAmérica Odonto","Bradesco Dental","Uniodonto"];
+const ORIGENS=["Indicação","Google","Instagram","Convênio","Passou na frente","Site da rede"];
+const PROCEDIMENTOS=[
+ {id:"aval",nome:"Avaliação inicial",preco:120,dur:30},{id:"limp",nome:"Limpeza e profilaxia",preco:180,dur:45},
+ {id:"rest",nome:"Restauração em resina",preco:320,dur:60},{id:"endo",nome:"Tratamento de canal",preco:950,dur:90},
+ {id:"impl",nome:"Implante dentário",preco:2800,dur:90},{id:"orto",nome:"Manutenção ortodôntica",preco:220,dur:30},
+ {id:"clar",nome:"Clareamento dental",preco:890,dur:60},{id:"extr",nome:"Extração simples",preco:350,dur:45},
+ {id:"prot",nome:"Prótese / coroa",preco:1450,dur:60},{id:"pedi",nome:"Odontopediatria",preco:200,dur:45}];
+function seed(){
+ const units=[
+  {id:"u1",nome:"Unidade Centro",bairro:"Centro",cadeiras:6},
+  {id:"u2",nome:"Unidade Jardim América",bairro:"Jardim América",cadeiras:4},
+  {id:"u3",nome:"Unidade Zona Sul",bairro:"Parque Industrial",cadeiras:4},
+  {id:"u4",nome:"Unidade Parque das Flores",bairro:"Parque das Flores",cadeiras:3}];
+ const pros=[
+  {id:"p1",nome:"Dra. Camila Ferraz",esp:"Implantodontia",unit:"u1",cro:"CRO-PR 18.442",cor:"#0e7c86"},
+  {id:"p2",nome:"Dr. Rafael Nogueira",esp:"Ortodontia",unit:"u1",cro:"CRO-PR 21.907",cor:"#1565c0"},
+  {id:"p3",nome:"Dra. Beatriz Lemos",esp:"Clínica geral",unit:"u1",cro:"CRO-PR 24.318",cor:"#1b8a5a"},
+  {id:"p4",nome:"Dr. Thiago Sales",esp:"Endodontia",unit:"u2",cro:"CRO-PR 19.664",cor:"#6a5acd"},
+  {id:"p5",nome:"Dra. Larissa Prado",esp:"Odontopediatria",unit:"u2",cro:"CRO-PR 26.105",cor:"#c2185b"},
+  {id:"p6",nome:"Dr. Fernando Aoki",esp:"Prótese",unit:"u2",cro:"CRO-PR 17.820",cor:"#00838f"},
+  {id:"p7",nome:"Dra. Juliana Mota",esp:"Clínica geral",unit:"u3",cro:"CRO-PR 23.556",cor:"#ef6c00"},
+  {id:"p8",nome:"Dr. André Vasques",esp:"Implantodontia",unit:"u3",cro:"CRO-PR 20.193",cor:"#2e7d32"},
+  {id:"p9",nome:"Dra. Patrícia Reis",esp:"Estética / Clareamento",unit:"u4",cro:"CRO-PR 22.740",cor:"#8e24aa"},
+  {id:"p10",nome:"Dr. Gustavo Peixoto",esp:"Ortodontia",unit:"u4",cro:"CRO-PR 25.481",cor:"#3949ab"}];
+ const nomes=["Maria Clara Souza","João Pedro Almeida","Ana Beatriz Rocha","Carlos Eduardo Lima","Fernanda Oliveira","Lucas Gabriel Santos","Juliana Castro","Marcos Vinícius Prado","Patrícia Gomes","Roberto Ferreira","Camila Duarte","Felipe Barbosa","Aline Rodrigues","Bruno Carvalho","Tatiane Mendes","Diego Martins","Vanessa Ribeiro","Thiago Almeida","Renata Fonseca","Paulo Henrique Dias","Larissa Teixeira","André Luiz Moraes","Beatriz Cardoso","Rafael Monteiro","Simone Aparecida Vieira"];
+ const patients=nomes.map((nome,i)=>({
+   id:"c"+(i+1),nome:nome,tel:"(44) 99"+pad(800+i*7%199)+"-"+String(1000+i*137%9000),
+   email:nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(" ").slice(0,2).join(".")+"@email.com",
+   convenio:CONVENIOS[i%CONVENIOS.length],unit:units[i%4].id,origem:ORIGENS[(i*2+1)%ORIGENS.length],
+   nasc:(1978+(i*3)%32)+"-"+pad(1+i%12)+"-"+pad(1+i*5%28),
+   obs:i%5===0?"Sensibilidade a anestésico — avisar o profissional.":(i%4===0?"Em tratamento ortodôntico.":"")}));
+ /* agendamentos relativos a hoje: [dias, hora, paciente, profissional, procedimento, status?] */
+ const raw=[
+  [-6,"10:00",4,"p1","rest"],[-6,"15:00",18,"p6","prot"],[-5,"13:30",6,"p9","aval"],[-4,"09:00",8,"p7","limp"],
+  [-3,"10:30",10,"p2","orto"],[-2,"09:30",12,"p3","limp"],[-1,"11:00",14,"p8","aval"],[-1,"14:00",16,"p5","pedi"],
+  [-7,"10:00",17,"p6","prot"],[-7,"13:30",19,"p10","orto"],[-6,"08:00",21,"p3","rest"],[-6,"14:30",23,"p1","aval"],
+  [-5,"09:00",2,"p7","limp"],[-5,"10:30",4,"p4","endo"],[-5,"15:00",6,"p2","orto"],[-4,"11:30",8,"p9","clar"],
+  [-4,"16:30",10,"p8","impl"],[-3,"09:30",12,"p5","pedi"],[-3,"14:00",14,"p3","extr"],[-2,"08:30",16,"p6","prot"],
+  [-2,"13:00",18,"p10","orto"],[-2,"17:00",20,"p7","rest"],[-1,"09:00",22,"p1","impl"],[-1,"10:00",24,"p3","limp"],
+  [-1,"15:30",25,"p4","aval"],[-1,"16:30",1,"p9","clar"],
+  [0,"08:00",3,"p3","limp","atendido"],[0,"08:30",5,"p1","aval","atendido"],[0,"09:00",7,"p2","orto","atendido"],
+  [0,"09:30",9,"p7","rest","faltou"],[0,"10:00",11,"p4","endo","confirmado"],[0,"10:30",13,"p5","pedi","confirmado"],
+  [0,"11:00",15,"p9","clar","aguardando"],[0,"13:30",17,"p8","impl","confirmado"],[0,"14:00",19,"p6","prot","confirmado"],
+  [0,"14:30",21,"p10","orto","aguardando"],[0,"15:30",23,"p3","extr","confirmado"],[0,"17:30",4,"p2","orto","confirmado"],
+  [1,"09:00",6,"p3","aval","confirmado"],[1,"10:30",8,"p8","impl","confirmado"],[1,"14:00",10,"p5","pedi","aguardando"],
+  [1,"15:30",12,"p9","clar","confirmado"],[2,"08:30",14,"p4","endo","confirmado"],[2,"11:00",16,"p2","orto","aguardando"],
+  [2,"16:00",18,"p7","rest","confirmado"],[3,"09:30",20,"p1","impl","confirmado"],[3,"13:30",22,"p10","orto","aguardando"],
+  [4,"10:00",24,"p6","prot","confirmado"]];
+ const appts=raw.map((r,i)=>{
+   const pro=pros.find(p=>p.id===r[3]);
+   let st=r[5];
+   if(!st)st=(i%9===4)?"faltou":((i%13===6)?"cancelado":"atendido");
+   return{id:"a"+(i+1),date:offsetIso(r[0]),time:r[1],pac:"c"+r[2],pro:r[3],unit:pro.unit,proc:r[4],status:st,obs:""};
+ });
+ return{units:units,pros:pros,patients:patients,appts:appts,seq:1000};
+}
+/* ============ estado / persistência ============ */
+const LS="sorrisovida-demo-v1";
+let DB;
+function load(){try{const s=localStorage.getItem(LS);if(s){DB=JSON.parse(s);if(DB&&DB.units&&DB.appts)return;}}catch(e){}DB=seed();save();}
+function save(){try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}}
+const unitById=id=>DB.units.find(u=>u.id===id);
+const proById=id=>DB.pros.find(p=>p.id===id);
+const pacById=id=>DB.patients.find(p=>p.id===id);
+const procById=id=>PROCEDIMENTOS.find(p=>p.id===id);
+const ativos=a=>a.status!=="cancelado";
+function apptsOn(date,unit){return DB.appts.filter(a=>a.date===date&&(!unit||a.unit===unit));}
+function capacityDay(unitId){return DB.pros.filter(p=>p.unit===unitId).length*3;} /* turno de 3 horários por profissional/dia */
+function occupancy(date,unitId){
+ const cap=unitId?capacityDay(unitId):DB.units.reduce((s,u)=>s+capacityDay(u.id),0);
+ const n=apptsOn(date,unitId).filter(ativos).length;
+ return cap?Math.min(100,Math.round(n/cap*100)):0;
+}
+function revenue(list){return list.filter(a=>a.status==="atendido"||a.status==="confirmado"||a.status==="aguardando")
+  .reduce((s,a)=>s+(procById(a.proc)?procById(a.proc).preco:0),0);}
+function nextAppt(pacId){const t=todayIso();
+ return DB.appts.filter(a=>a.pac===pacId&&a.date>=t&&(a.status==="confirmado"||a.status==="aguardando"))
+  .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];}
+function last30(){const from=offsetIso(-29),to=todayIso();return DB.appts.filter(a=>a.date>=from&&a.date<=to);}
+function initials(nome){return nome.replace(/^(Dra?\.|Sr\.|Sra\.)\s*/,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();}
+/* ============ navegação ============ */
+function showView(v){
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+ if(v==="dash")renderDash();if(v==="agenda")renderAgenda();if(v==="pac")renderPac();
+ if(v==="pro")renderPro();if(v==="rel")renderRel();
+ window.scrollTo({top:0});
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+$("btnGoAgenda").addEventListener("click",()=>{$("agDate").value=todayIso();showView("agenda");});
+$("btnRestore").addEventListener("click",()=>{
+ if(!confirm("Restaurar a demonstração? Todas as alterações feitas nesta demo serão apagadas."))return;
+ DB=seed();save();fillSelects();showView(document.querySelector(".navbtn.on").dataset.view);
+ toast("<b>Demo restaurada.</b> Dados fictícios originais recarregados.");
+});
+/* ============ selects ============ */
+function opts(list,sel,allLabel){
+ return (allLabel?'<option value="">'+allLabel+"</option>":"")+
+  list.map(o=>'<option value="'+o.id+'"'+(o.id===sel?" selected":"")+">"+esc(o.nome)+"</option>").join("");
+}
+function fillSelects(){
+ $("agUnit").innerHTML=opts(DB.units,"","Todas as unidades");
+ $("agPro").innerHTML=opts(DB.pros,"","Todos os profissionais");
+ $("pacUnit").innerHTML=opts(DB.units,"","Todas");
+ $("proUnit").innerHTML=opts(DB.units,"","Todas as unidades");
+ const convs=[...new Set(DB.patients.map(p=>p.convenio))].sort();
+ $("pacConv").innerHTML='<option value="">Todos</option>'+convs.map(c=>'<option>'+esc(c)+"</option>").join("");
+ const esps=[...new Set(DB.pros.map(p=>p.esp))].sort();
+ $("proEsp").innerHTML='<option value="">Todas</option>'+esps.map(c=>'<option>'+esc(c)+"</option>").join("");
+ $("fApptPac").innerHTML=DB.patients.slice().sort((a,b)=>a.nome.localeCompare(b.nome))
+   .map(p=>'<option value="'+p.id+'">'+esc(p.nome)+" — "+esc(p.convenio)+"</option>").join("");
+ $("fApptUnit").innerHTML=opts(DB.units);
+ $("fApptProc").innerHTML=PROCEDIMENTOS.map(p=>'<option value="'+p.id+'">'+esc(p.nome)+" ("+p.dur+" min · "+money(p.preco)+")</option>").join("");
+ $("fPacConv").innerHTML=CONVENIOS.map(c=>"<option>"+esc(c)+"</option>").join("");
+ $("fPacUnit").innerHTML=opts(DB.units);
+ $("fPacOrigem").innerHTML=ORIGENS.map(c=>"<option>"+esc(c)+"</option>").join("");
+ fillApptPros();
+ $("sideUnits").textContent=DB.units.length+" unidades · "+DB.pros.length+" dentistas";
+ $("sideInfo").textContent=DB.patients.length+" pacientes cadastrados na rede.";
+}
+function fillApptPros(){
+ const unit=$("fApptUnit").value;
+ const list=DB.pros.filter(p=>!unit||p.unit===unit);
+ const cur=$("fApptPro").value;
+ $("fApptPro").innerHTML=list.map(p=>'<option value="'+p.id+'">'+esc(p.nome)+" — "+esc(p.esp)+"</option>").join("");
+ if(list.some(p=>p.id===cur))$("fApptPro").value=cur;
+}
+$("fApptUnit").addEventListener("change",fillApptPros);
+/* ============ dashboard ============ */
+function kpi(lab,val,sub){return '<div class="kpi"><div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="sub">'+sub+"</div></div>";}
+function renderDash(){
+ const t=todayIso(),hoje=apptsOn(t),ontem=apptsOn(offsetIso(-1));
+ const occ=occupancy(t),occOntem=occupancy(offsetIso(-1));
+ const faltas=last30().filter(a=>a.status==="faltou").length;
+ const encerrados=last30().filter(a=>a.status==="atendido"||a.status==="faltou").length;
+ const noShow=encerrados?Math.round(faltas/encerrados*100):0;
+ const recHoje=revenue(hoje);
+ $("dashDate").textContent="Hoje, "+weekday(t)+", "+fmtDate(t)+" · rede com "+DB.units.length+" unidades";
+ $("dashKpis").innerHTML=
+  kpi("Ocupação de hoje",occ+"%",(occ>=occOntem?'<b class="up">▲ '+(occ-occOntem)+" p.p.</b>":'<b class="down">▼ '+(occOntem-occ)+" p.p.</b>")+" vs. ontem ("+occOntem+"%)")+
+  kpi("Agendamentos hoje",hoje.filter(ativos).length,hoje.filter(a=>a.status==="atendido").length+" atendidos · "+hoje.filter(a=>a.status==="aguardando").length+" aguardando confirmação")+
+  kpi("Faltas / no-show (30 dias)",noShow+"%",faltas+" faltas em "+encerrados+" atendimentos encerrados")+
+  kpi("Receita estimada hoje",money(recHoje),"Ontem: "+money(revenue(ontem))+" · procedimentos do dia");
+ /* ranking unidades */
+ const rank=DB.units.map(u=>({u:u,occ:occupancy(t,u.id),n:apptsOn(t,u.id).filter(ativos).length,cap:capacityDay(u.id)}))
+   .sort((a,b)=>b.occ-a.occ);
+ $("rankUnits").innerHTML=rank.map((r,i)=>
+  '<div class="bar-row"><span>'+(i+1)+"º "+esc(r.u.nome.replace("Unidade ",""))+'<br><span class="mut">'+r.n+" de "+r.cap+' horários</span></span>'+
+  '<span class="bar"><i class="'+(r.occ>=60?"":r.occ>=35?"blue":"warn")+'" style="width:'+r.occ+'%"></i></span>'+
+  '<span class="num">'+r.occ+"%</span></div>").join("");
+ /* próximos de hoje */
+ const prox=hoje.filter(a=>a.status==="confirmado"||a.status==="aguardando")
+   .sort((a,b)=>a.time.localeCompare(b.time)).slice(0,7);
+ $("dashNext").innerHTML=prox.length?'<table><thead><tr><th>Hora</th><th>Paciente</th><th>Unidade</th><th>Status</th></tr></thead><tbody>'+
+  prox.map(a=>{const pac=pacById(a.pac),pro=proById(a.pro);return "<tr><td><b>"+a.time+"</b></td><td>"+esc(pac?pac.nome:"—")+
+   '<br><span class="mut">'+esc(pro?pro.nome:"")+" · "+esc(procById(a.proc).nome)+"</span></td><td>"+esc(unitById(a.unit).nome.replace("Unidade ",""))+"</td><td>"+tagStatus(a.status)+"</td></tr>";}).join("")+"</tbody></table>"
+  :'<div class="empty">Nenhum atendimento restante hoje. 🎉</div>';
+ /* alertas */
+ const aguardando=DB.appts.filter(a=>a.date>=t&&a.status==="aguardando").length;
+ const livres=DB.units.reduce((s,u)=>s+capacityDay(u.id),0)-hoje.filter(ativos).length;
+ const pior=rank[rank.length-1];
+ const alerts=[];
+ if(aguardando)alerts.push(["⏳",aguardando+" agendamento(s) aguardando confirmação","Ligar/WhatsApp para confirmar e reduzir faltas."]);
+ alerts.push(["🪑",livres+" horários livres hoje na rede","Oportunidade de encaixe para avaliações e urgências."]);
+ alerts.push(["📍",pior.u.nome+" com menor ocupação ("+pior.occ+"%)","Avaliar campanha local ou remanejar profissionais."]);
+ if(noShow>=15)alerts.push(["⚠️","No-show de "+noShow+"% nos últimos 30 dias","Reforçar lembrete automático na véspera."]);
+ $("dashAlerts").innerHTML=alerts.map(a=>'<div class="bar-row" style="grid-template-columns:34px 1fr"><span style="font-size:19px">'+a[0]+
+  "</span><span><b>"+esc(a[1])+'</b><br><span class="mut">'+esc(a[2])+"</span></span></div>").join("");
+ drawWeekChart();
+}
+function drawWeekChart(){
+ const cv=$("chartWeek"),ctx=cv.getContext("2d");
+ const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ const days=[];for(let i=6;i>=0;i--){const d=offsetIso(-i);const list=apptsOn(d).filter(ativos);
+   days.push({d:d,n:list.length,rec:revenue(list)});}
+ const maxN=Math.max(6,...days.map(x=>x.n)),maxR=Math.max(1000,...days.map(x=>x.rec));
+ const base=H-34,top=18,bw=(W-70)/7;
+ ctx.strokeStyle="#d9e8ea";ctx.fillStyle="#64808a";ctx.font="12px system-ui";ctx.lineWidth=1;
+ for(let g=0;g<=3;g++){const y=base-(base-top)*g/3;ctx.beginPath();ctx.moveTo(44,y);ctx.lineTo(W-14,y);ctx.stroke();
+   ctx.fillText(String(Math.round(maxN*g/3)),22,y+4);}
+ days.forEach((x,i)=>{
+   const cx=44+bw*i+bw/2,bh=(base-top)*x.n/maxN;
+   ctx.fillStyle=i===6?"#0a5f68":"#19b3a6";
+   ctx.beginPath();ctx.roundRect(cx-19,base-bh,38,bh,6);ctx.fill();
+   ctx.fillStyle="#17313a";ctx.font="bold 13px system-ui";ctx.textAlign="center";
+   ctx.fillText(String(x.n),cx,base-bh-7);
+   ctx.fillStyle="#64808a";ctx.font="12px system-ui";
+   ctx.fillText(fmtDateShort(x.d),cx,base+17);
+   ctx.fillText(DIAS[new Date(x.d+"T12:00:00").getDay()].slice(0,3),cx,base+31);
+   ctx.textAlign="left";
+ });
+ ctx.strokeStyle="#d98a00";ctx.lineWidth=2.5;ctx.beginPath();
+ days.forEach((x,i)=>{const cx=44+bw*i+bw/2,y=base-(base-top)*x.rec/maxR;
+   if(i===0)ctx.moveTo(cx,y);else ctx.lineTo(cx,y);});
+ ctx.stroke();
+ days.forEach((x,i)=>{const cx=44+bw*i+bw/2,y=base-(base-top)*x.rec/maxR;
+   ctx.fillStyle="#d98a00";ctx.beginPath();ctx.arc(cx,y,4,0,7);ctx.fill();});
+}
+/* ============ agenda ============ */
+const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+function nextStatus(s){return{aguardando:"confirmado",confirmado:"atendido"}[s]||null;}
+function nextLabel(s){return{aguardando:"Confirmar",confirmado:"Marcar atendido"}[s]||"";}
+function renderAgenda(){
+ const date=$("agDate").value||todayIso(),unit=$("agUnit").value,pro=$("agPro").value,st=$("agStatus").value;
+ let list=DB.appts.filter(a=>a.date===date&&(!unit||a.unit===unit)&&(!pro||a.pro===pro)&&(!st||a.status===st));
+ const totalDia=apptsOn(date,unit).filter(ativos).length;
+ $("agSummary").innerHTML="<b>"+weekday(date)+", "+fmtDate(date)+"</b> · "+list.length+" agendamento(s) no filtro · "+
+   totalDia+" ativo(s) no dia"+(unit?" em "+esc(unitById(unit).nome):" na rede")+
+   " · ocupação "+occupancy(date,unit||null)+"%";
+ $("agGrid").innerHTML=HORAS.map(h=>{
+   const slot=list.filter(a=>a.time.slice(0,2)===h.slice(0,2)).sort((a,b)=>a.time.localeCompare(b.time));
+   return '<div class="slot"><div class="hora">'+h+'</div><div class="cel">'+
+    (slot.length?slot.map(apptCard).join(""):'<span class="livre">— horário livre —</span>')+"</div></div>";
+ }).join("");
+}
+function apptCard(a){
+ const pac=pacById(a.pac),pro=proById(a.pro),proc=procById(a.proc),nx=nextStatus(a.status);
+ return '<div class="appt st-'+a.status+'"><div class="t1"><span>'+a.time+" · "+esc(pac?pac.nome:"Paciente removido")+"</span>"+tagStatus(a.status)+"</div>"+
+ '<div class="t2"><span class="dot" style="background:'+(pro?pro.cor:"#999")+'"></span>'+esc(pro?pro.nome:"—")+
+ " · "+esc(unitById(a.unit).nome)+"<br>"+esc(proc.nome)+" ("+proc.dur+" min · "+money(proc.preco)+")"+
+ (pac?" · "+esc(pac.convenio):"")+(a.obs?"<br>Obs.: "+esc(a.obs):"")+"</div>"+
+ '<div class="acts">'+(nx?'<button class="chipbtn" data-advance="'+a.id+'">▶ '+nextLabel(a.status)+"</button>":"")+
+ (a.status==="confirmado"||a.status==="aguardando"?'<button class="chipbtn red" data-noshow="'+a.id+'">Faltou</button>':"")+
+ '<button class="chipbtn" data-edit-appt="'+a.id+'">Editar</button></div></div>';
+}
+["agDate","agUnit","agPro","agStatus"].forEach(id=>$(id).addEventListener("change",renderAgenda));
+function shiftDay(n){const d=new Date(($("agDate").value||todayIso())+"T12:00:00");d.setDate(d.getDate()+n);$("agDate").value=isoOf(d);renderAgenda();}
+$("agPrev").addEventListener("click",()=>shiftDay(-1));
+$("agNext").addEventListener("click",()=>shiftDay(1));
+$("agToday").addEventListener("click",()=>{$("agDate").value=todayIso();renderAgenda();});
+document.addEventListener("click",e=>{
+ const adv=e.target.closest("[data-advance]"),ns=e.target.closest("[data-noshow]"),
+       ed=e.target.closest("[data-edit-appt]"),nw=e.target.closest("[data-new-appt]");
+ if(adv){const a=DB.appts.find(x=>x.id===adv.dataset.advance);if(a){a.status=nextStatus(a.status);save();
+   toast("<b>Status atualizado:</b> "+esc(pacById(a.pac).nome)+" → "+STATUS[a.status].l+".");refresh();}}
+ if(ns){const a=DB.appts.find(x=>x.id===ns.dataset.noshow);if(a&&confirm("Marcar falta de "+pacById(a.pac).nome+"?")){
+   a.status="faltou";save();toast("<b>Falta registrada</b> para "+esc(pacById(a.pac).nome)+".");refresh();}}
+ if(ed)openAppt(ed.dataset.editAppt);
+ if(nw)openAppt(null);
+});
+function refresh(){const v=document.querySelector(".navbtn.on").dataset.view;showView(v);}
+/* ============ modal agendamento (com bloqueio de conflito) ============ */
+let editingAppt=null,editingPac=null,histPac=null;
+function openModal(id){$(id).classList.add("on");}
+function closeModal(id){$(id).classList.remove("on");}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("on");}));
+function openAppt(id,pacId){
+ editingAppt=id;const a=id?DB.appts.find(x=>x.id===id):null;
+ $("apptTitle").textContent=a?"Editar agendamento":"Novo agendamento";
+ $("apptErro").classList.remove("on");
+ $("btnDelAppt").style.display=a?"":"none";
+ $("fApptPac").value=a?a.pac:(pacId||$("fApptPac").value);
+ $("fApptUnit").value=a?a.unit:($("agUnit").value||DB.units[0].id);
+ fillApptPros();
+ $("fApptPro").value=a?a.pro:$("fApptPro").value;
+ $("fApptProc").value=a?a.proc:"aval";
+ $("fApptStatus").value=a?a.status:"confirmado";
+ $("fApptDate").value=a?a.date:($("agDate").value||todayIso());
+ $("fApptTime").value=a?a.time:"09:00";
+ $("fApptObs").value=a?(a.obs||""):"";
+ openModal("ovAppt");
+}
+function findConflict(proId,date,time,procId,ignoreId){
+ const ini=mins(time),fim=ini+procById(procId).dur;
+ return DB.appts.find(a=>{
+   if(a.id===ignoreId||a.pro!==proId||a.date!==date||a.status==="cancelado"||a.status==="faltou")return false;
+   const ai=mins(a.time),af=ai+procById(a.proc).dur;
+   return ini<af&&ai<fim;
+ });
+}
+$("btnSaveAppt").addEventListener("click",()=>{
+ const data={pac:$("fApptPac").value,unit:$("fApptUnit").value,pro:$("fApptPro").value,proc:$("fApptProc").value,
+   status:$("fApptStatus").value,date:$("fApptDate").value,time:$("fApptTime").value,obs:$("fApptObs").value.trim()};
+ const erro=$("apptErro");
+ const fail=m=>{erro.textContent=m;erro.classList.add("on");};
+ if(!data.pac||!data.pro||!data.date||!data.time)return fail("Preencha paciente, profissional, data e horário.");
+ const pro=proById(data.pro);
+ if(pro.unit!==data.unit)return fail(pro.nome+" atende na "+unitById(pro.unit).nome+". Ajuste a unidade ou o profissional.");
+ if(data.status!=="cancelado"&&data.status!=="faltou"){
+   const c=findConflict(data.pro,data.date,data.time,data.proc,editingAppt);
+   if(c)return fail("Conflito de horário: "+pro.nome+" já tem "+procById(c.proc).nome+" com "+
+     pacById(c.pac).nome+" às "+c.time+" ("+procById(c.proc).dur+" min) em "+fmtDate(c.date)+". Escolha outro horário.");
+ }
+ if(editingAppt){Object.assign(DB.appts.find(a=>a.id===editingAppt),data);}
+ else DB.appts.push(Object.assign({id:"a"+(++DB.seq)},data));
+ save();closeModal("ovAppt");
+ $("agDate").value=data.date;
+ toast("<b>Agendamento salvo:</b> "+esc(pacById(data.pac).nome)+" · "+fmtDate(data.date)+" às "+data.time+" · "+esc(unitById(data.unit).nome)+".");
+ showView("agenda");
+});
+$("btnDelAppt").addEventListener("click",()=>{
+ if(!editingAppt||!confirm("Excluir este agendamento?"))return;
+ DB.appts=DB.appts.filter(a=>a.id!==editingAppt);save();closeModal("ovAppt");
+ toast("<b>Agendamento excluído.</b>");refresh();
+});
+/* ============ pacientes ============ */
+function renderPac(){
+ const q=$("pacSearch").value.trim().toLowerCase(),conv=$("pacConv").value,unit=$("pacUnit").value;
+ const list=DB.patients.filter(p=>
+   (!q||(p.nome+" "+p.tel+" "+p.convenio+" "+p.email).toLowerCase().includes(q))&&
+   (!conv||p.convenio===conv)&&(!unit||p.unit===unit))
+   .sort((a,b)=>a.nome.localeCompare(b.nome));
+ $("pacTable").innerHTML=list.length?
+  '<table><thead><tr><th>Paciente</th><th>Convênio</th><th>Unidade de origem</th><th>Consultas</th><th>Próxima consulta</th><th></th></tr></thead><tbody>'+
+  list.map(p=>{const hist=DB.appts.filter(a=>a.pac===p.id),nx=nextAppt(p.id);
+   return "<tr><td><b>"+esc(p.nome)+'</b><br><span class="mut">'+esc(p.tel)+" · "+esc(p.email)+"</span></td>"+
+   '<td><span class="tag t-conv">'+esc(p.convenio)+"</span></td><td>"+esc(unitById(p.unit).nome)+
+   '<br><span class="mut">via '+esc(p.origem)+"</span></td><td>"+hist.filter(a=>a.status==="atendido").length+" atendida(s)<br>"+
+   '<span class="mut">'+hist.length+" no total</span></td><td>"+
+   (nx?"<b>"+fmtDate(nx.date)+" · "+nx.time+"</b><br>"+'<span class="mut">'+esc(procById(nx.proc).nome)+" · "+esc(unitById(nx.unit).nome.replace("Unidade ",""))+"</span>"
+      :'<span class="mut">sem agendamento</span>')+
+   '</td><td style="white-space:nowrap"><button class="chipbtn" data-hist="'+p.id+'">Histórico</button> '+
+   '<button class="chipbtn" data-edit-pac="'+p.id+'">Editar</button></td></tr>';}).join("")+"</tbody></table>"
+  :'<div class="empty">Nenhum paciente encontrado com esses filtros.</div>';
+}
+["pacSearch","pacConv","pacUnit"].forEach(id=>$(id).addEventListener("input",renderPac));
+function openPac(id){
+ editingPac=id;const p=id?pacById(id):null;
+ $("pacTitle").textContent=p?"Editar paciente":"Novo paciente";
+ $("pacErro").classList.remove("on");
+ $("btnDelPac").style.display=p?"":"none";
+ $("fPacNome").value=p?p.nome:"";$("fPacTel").value=p?p.tel:"";$("fPacEmail").value=p?p.email:"";
+ $("fPacConv").value=p?p.convenio:"Particular";$("fPacUnit").value=p?p.unit:DB.units[0].id;
+ $("fPacOrigem").value=p?p.origem:"Indicação";$("fPacNasc").value=p?(p.nasc||""):"";$("fPacObs").value=p?(p.obs||""):"";
+ openModal("ovPac");
+}
+$("btnNewPac").addEventListener("click",()=>openPac(null));
+$("btnSavePac").addEventListener("click",()=>{
+ const data={nome:$("fPacNome").value.trim(),tel:$("fPacTel").value.trim(),email:$("fPacEmail").value.trim(),
+   convenio:$("fPacConv").value,unit:$("fPacUnit").value,origem:$("fPacOrigem").value,
+   nasc:$("fPacNasc").value,obs:$("fPacObs").value.trim()};
+ const erro=$("pacErro");
+ if(data.nome.length<3){erro.textContent="Informe o nome completo do paciente.";erro.classList.add("on");return;}
+ if(data.tel.replace(/\D/g,"").length<10){erro.textContent="Informe um telefone válido com DDD.";erro.classList.add("on");return;}
+ const dup=DB.patients.find(p=>p.id!==editingPac&&p.tel.replace(/\D/g,"")===data.tel.replace(/\D/g,""));
+ if(dup){erro.textContent="Já existe paciente com esse telefone: "+dup.nome+".";erro.classList.add("on");return;}
+ if(editingPac)Object.assign(pacById(editingPac),data);
+ else DB.patients.push(Object.assign({id:"c"+(++DB.seq)},data));
+ save();fillSelects();closeModal("ovPac");
+ toast("<b>Paciente salvo:</b> "+esc(data.nome)+" ("+esc(data.convenio)+").");
+ showView("pac");
+});
+$("btnDelPac").addEventListener("click",()=>{
+ if(!editingPac)return;
+ const p=pacById(editingPac),n=DB.appts.filter(a=>a.pac===editingPac).length;
+ if(!confirm("Excluir "+p.nome+"?"+(n?" Os "+n+" agendamento(s) dele também serão removidos.":"")))return;
+ DB.patients=DB.patients.filter(x=>x.id!==editingPac);
+ DB.appts=DB.appts.filter(a=>a.pac!==editingPac);
+ save();fillSelects();closeModal("ovPac");toast("<b>Paciente excluído:</b> "+esc(p.nome)+".");showView("pac");
+});
+function openHist(id){
+ histPac=id;const p=pacById(id);if(!p)return;
+ $("histTitle").textContent=p.nome;
+ $("histSub").textContent=p.convenio+" · "+p.tel+" · origem: "+p.origem+" · "+unitById(p.unit).nome+(p.obs?" · Obs.: "+p.obs:"");
+ const hist=DB.appts.filter(a=>a.pac===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ $("histList").innerHTML=hist.length?hist.map(a=>
+  "<li><b>"+fmtDate(a.date)+" · "+a.time+"</b> — "+esc(procById(a.proc).nome)+" "+tagStatus(a.status)+
+  '<span class="mut">'+esc(proById(a.pro)?proById(a.pro).nome:"—")+" · "+esc(unitById(a.unit).nome)+" · "+money(procById(a.proc).preco)+"</span></li>").join("")
+  :'<li class="mut">Nenhuma consulta registrada ainda.</li>';
+ openModal("ovHist");
+}
+$("btnHistNew").addEventListener("click",()=>{closeModal("ovHist");openAppt(null,histPac);});
+document.addEventListener("click",e=>{
+ const h=e.target.closest("[data-hist]"),ed=e.target.closest("[data-edit-pac]");
+ if(h)openHist(h.dataset.hist);
+ if(ed)openPac(ed.dataset.editPac);
+});
+/* ============ profissionais ============ */
+function renderPro(){
+ const q=$("proSearch").value.trim().toLowerCase(),unit=$("proUnit").value,esp=$("proEsp").value,t=todayIso();
+ const list=DB.pros.filter(p=>(!q||(p.nome+" "+p.esp).toLowerCase().includes(q))&&(!unit||p.unit===unit)&&(!esp||p.esp===esp));
+ $("proGrid").innerHTML=list.length?list.map(p=>{
+  const hoje=DB.appts.filter(a=>a.pro===p.id&&a.date===t&&ativos(a)).sort((a,b)=>a.time.localeCompare(b.time));
+  const mes=last30().filter(a=>a.pro===p.id);
+  const atendidos=mes.filter(a=>a.status==="atendido").length;
+  const occ=Math.min(100,Math.round(hoje.length/3*100));
+  return '<div class="pro"><div class="top"><div class="avatar" style="background:'+p.cor+'">'+initials(p.nome)+"</div>"+
+   "<div><h4>"+esc(p.nome)+'</h4><div class="esp">'+esc(p.esp)+'</div><div class="mut">'+esc(unitById(p.unit).nome)+" · "+esc(p.cro)+"</div></div></div>"+
+   '<div class="stats"><div><b>'+hoje.length+'</b><span>hoje</span></div><div><b>'+atendidos+
+   '</b><span>atend. 30 dias</span></div><div><b>'+occ+'%</b><span>ocupação hoje</span></div></div>'+
+   '<div class="bar"><i style="width:'+occ+'%;background:'+p.cor+'"></i></div>'+
+   '<div class="hoje"><b>Agenda de hoje:</b>'+(hoje.length?"<ul>"+hoje.map(a=>
+     "<li>"+a.time+" — "+esc(pacById(a.pac)?pacById(a.pac).nome:"—")+" ("+esc(procById(a.proc).nome)+") "+tagStatus(a.status)+"</li>").join("")+"</ul>"
+     :'<br><span class="mut">Sem atendimentos hoje.</span>')+"</div></div>";
+ }).join(""):'<div class="empty">Nenhum profissional encontrado.</div>';
+}
+["proSearch","proUnit","proEsp"].forEach(id=>$(id).addEventListener("input",renderPro));
+/* ============ relatórios ============ */
+function barRows(rows){ /* rows: [label, pct, textoDireita, classe] */
+ return rows.map(r=>'<div class="bar-row"><span>'+esc(r[0])+'</span><span class="bar"><i class="'+(r[3]||"")+
+  '" style="width:'+Math.max(2,Math.min(100,r[1]))+'%"></i></span><span class="num">'+esc(r[2])+"</span></div>").join("");
+}
+function renderRel(){
+ const list=last30(),ativosL=list.filter(ativos);
+ const atendidos=list.filter(a=>a.status==="atendido"),faltas=list.filter(a=>a.status==="faltou");
+ const encerrados=atendidos.length+faltas.length;
+ const noShow=encerrados?Math.round(faltas.length/encerrados*100):0;
+ $("relKpis").innerHTML=
+  kpi("Agendamentos (30 dias)",ativosL.length,atendidos.length+" atendidos · "+list.filter(a=>a.status==="cancelado").length+" cancelados")+
+  kpi("Receita estimada (30 dias)",money(revenue(list)),"Ticket médio "+money(ativosL.length?revenue(list)/ativosL.length:0))+
+  kpi("Taxa de faltas",noShow+"%",faltas.length+" faltas em "+encerrados+" encerrados")+
+  kpi("Pacientes na rede",DB.patients.length,DB.units.length+" unidades · "+DB.pros.length+" dentistas");
+ /* ocupação por unidade: ativos 30d / (capacidade diária x 26 dias úteis aprox.) */
+ $("relUnits").innerHTML=barRows(DB.units.map(u=>{
+   const n=apptsOn(todayIso(),u.id).filter(ativos).length;
+   const pct=occupancy(todayIso(),u.id);
+   return[u.nome.replace("Unidade ","")+" ("+n+"/"+capacityDay(u.id)+")",pct,pct+"%",pct>=45?"":"blue"];}).sort((a,b)=>b[1]-a[1]));
+ /* origem */
+ const origens=ORIGENS.map(o=>[o,DB.patients.filter(p=>p.origem===o).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const maxO=Math.max(1,...origens.map(x=>x[1]));
+ $("relOrigin").innerHTML=barRows(origens.map(x=>[x[0],x[1]/maxO*100,x[1]+" pac.","blue"]));
+ /* procedimentos */
+ const procs=PROCEDIMENTOS.map(p=>[p.nome,atendidos.filter(a=>a.proc===p.id).length,
+   atendidos.filter(a=>a.proc===p.id).length*p.preco]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ const maxP=Math.max(1,...procs.map(x=>x[1]));
+ $("relProc").innerHTML=procs.length?barRows(procs.map(x=>[x[0],x[1]/maxP*100,x[1]+"× · "+money(x[2])]))
+   :'<div class="empty">Sem atendimentos concluídos no período.</div>';
+ /* faltas por unidade */
+ $("relNoShow").innerHTML=barRows(DB.units.map(u=>{
+   const enc=list.filter(a=>a.unit===u.id&&(a.status==="atendido"||a.status==="faltou"));
+   const f=enc.filter(a=>a.status==="faltou").length;
+   const pct=enc.length?Math.round(f/enc.length*100):0;
+   return[u.nome.replace("Unidade ","")+" ("+f+"/"+enc.length+")",pct,pct+"%",pct>=20?"bad":pct>=10?"warn":""];
+ }).sort((a,b)=>b[1]-a[1]));
+ /* por profissional */
+ const rows=DB.pros.map(p=>{
+   const mine=list.filter(a=>a.pro===p.id);
+   const at=mine.filter(a=>a.status==="atendido").length,fa=mine.filter(a=>a.status==="faltou").length;
+   const occ=Math.min(100,Math.round(DB.appts.filter(a=>a.pro===p.id&&a.date===todayIso()&&ativos(a)).length/3*100));
+   return{p:p,at:at,fa:fa,occ:occ,rec:revenue(mine)};
+ }).sort((a,b)=>b.at-a.at);
+ $("relProTable").innerHTML='<table><thead><tr><th>Profissional</th><th>Unidade</th><th>Atendidos</th><th>Faltas</th><th>Ocupação</th><th>Receita est.</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><td><span class="dot" style="background:'+r.p.cor+'"></span><b>'+esc(r.p.nome)+'</b><br><span class="mut">'+esc(r.p.esp)+"</span></td>"+
+   "<td>"+esc(unitById(r.p.unit).nome.replace("Unidade ",""))+"</td><td>"+r.at+"</td><td>"+r.fa+"</td><td>"+r.occ+"%</td><td><b>"+money(r.rec)+"</b></td></tr>").join("")+
+  "</tbody></table>";
+}
+/* ============ exportação CSV ============ */
+function downloadCsv(nome,linhas){
+ const csv="\ufeff"+linhas.map(l=>l.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+ toast("<b>CSV exportado:</b> "+esc(nome)+" ("+(linhas.length-1)+" registros).");
+}
+$("btnCsvAppt").addEventListener("click",()=>{
+ const linhas=[["Data","Horário","Paciente","Telefone","Convênio","Profissional","Especialidade","Unidade","Procedimento","Duração (min)","Valor (R$)","Status","Observações"]];
+ DB.appts.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(a=>{
+   const pac=pacById(a.pac),pro=proById(a.pro),proc=procById(a.proc);
+   linhas.push([fmtDate(a.date),a.time,pac?pac.nome:"",pac?pac.tel:"",pac?pac.convenio:"",pro?pro.nome:"",pro?pro.esp:"",
+     unitById(a.unit).nome,proc.nome,proc.dur,proc.preco.toFixed(2).replace(".",","),STATUS[a.status].l,a.obs||""]);
+ });
+ downloadCsv("agendamentos-clinicas.csv",linhas);
+});
+$("btnCsvPac").addEventListener("click",()=>{
+ const linhas=[["Nome","Telefone","E-mail","Convênio","Unidade de origem","Origem","Nascimento","Consultas atendidas","Próxima consulta","Observações"]];
+ DB.patients.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(p=>{
+   const nx=nextAppt(p.id);
+   linhas.push([p.nome,p.tel,p.email,p.convenio,unitById(p.unit).nome,p.origem,p.nasc?fmtDate(p.nasc):"",
+     DB.appts.filter(a=>a.pac===p.id&&a.status==="atendido").length,
+     nx?fmtDate(nx.date)+" "+nx.time:"",p.obs||""]);
+ });
+ downloadCsv("pacientes-clinicas.csv",linhas);
+});
+/* ============ inicialização ============ */
+load();
+$("agDate").value=todayIso();
+fillSelects();
+renderDash();
+</script>
+</body>
+</html>
